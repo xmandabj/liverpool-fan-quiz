@@ -3,10 +3,10 @@
 // - ฝูงเป็ดอยู่ในชั้นหลังการ์ดและไม่รับการคลิก โจทย์ ตัวเลขเวลา คำใบ้ และช่องตอบจึงเห็นและกดได้ตลอด
 // - แต่ละจังหวะเล่นครั้งเดียวต่อข้อ (จำไว้ในที่จัดเก็บ จึงไม่เล่นซ้ำหลังรีเฟรช)
 // - ซากเป็ดเป็นการ์ตูน: นอนหงาย ตากากบาท เท้าชี้ฟ้า ไม่มีเลือดหรือแผล
-import { h } from './dom.js?v=20261202221616';
+import { h } from './dom.js?v=20261202225624';
 
+export const DUCK_SIGN = 'แกตายแน่ 555 …คะแนนแกอะ!';
 export const DUCK_JOKES = [
-  'แกตายแน่ 555 …คะแนนแกอะ!',
   'เหลือเจ็ดวิ ยังจะสะกดชื่อเต็มอีกเหรอ!',
   'ขอคำใบ้ได้ แต่ขอเวลาเพิ่มไม่ได้ ก๊าบ!',
   'กรรมการเป็ดเห็นคะแนนแกแล้ว ก๊าบบบ!',
@@ -141,8 +141,8 @@ export function createDucks({ store, isReduced, isMuted, mascot }) {
     if (i === lastJoke) i = (i + 1) % DUCK_JOKES.length;
     lastJoke = i;
     // ถ้ายังมีสิทธิ์เพิ่มเวลา มุกนี้ต้องไม่โกหกผู้เล่น
-    const joke = i === 2 && canExtend ? 'ขอคำใบ้ได้ ขอเวลาเพิ่มก็ได้ แต่ต้องตามใจเบญนะ ก๊าบ!' : DUCK_JOKES[i];
-    slot.replaceChildren(duck('heckler scream', 40), h('p', { class: 'duck-bubble' }, joke));
+    const joke = i === 1 && canExtend ? 'ขอคำใบ้ได้ ขอเวลาเพิ่มก็ได้ แต่ต้องตามใจเบญนะ ก๊าบ!' : DUCK_JOKES[i];
+    slot.replaceChildren(duck('heckler scream', 40), h('p', { class: 'duck-bubble' }, h('strong', {}, DUCK_SIGN), h('span', { class: 'duck-sub' }, joke)));
     slot.classList.add('on');
     play('scream');
   }

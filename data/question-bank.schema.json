@@ -14,7 +14,7 @@
       "additionalProperties": false,
       "required": ["passPercent", "pointsPerCorrect", "modeOrder", "questionsByMode", "secondsByMode"],
       "properties": {
-        "passPercent": { "const": 90 },
+        "passPercent": { "type": "integer", "minimum": 1, "maximum": 100 },
         "pointsPerCorrect": { "const": 1 },
         "modeOrder": { "const": ["player", "match", "image", "blitz"] },
         "questionsByMode": { "$ref": "#/$defs/modeNumbers" },

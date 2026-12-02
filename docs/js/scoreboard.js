@@ -1,6 +1,6 @@
 // ตัวสร้างภาพสกอร์บอร์ดต้นฉบับจากข้อมูล `visual` ในคลัง (ไม่ใช้รูปภายนอก)
 // กราฟิกซ่อนจากโปรแกรมอ่านหน้าจอ แล้วให้ข้อความ altTh ที่มีข้อมูลเท่ากันแทน
-import { h } from './dom.js?v=20261202221616';
+import { h } from './dom.js?v=20261202225624';
 
 const plate = (text, answer) => {
   if (text !== '?') return h('div', { class: 'sb-team' }, text);

@@ -23,20 +23,30 @@ function playOut(s, correctCount) {
   return core.summarize(bank, s);
 }
 
-test('คลัง: ผ่าน schema และกฎเพิ่มเติม', () => {
+test('คลัง: ผ่าน schema และกฎเพิ่มเติม ครบตามกติกาใหม่', () => {
   const r = validateBank(bank, schema);
   assert.deepEqual(r.errors, []);
-  assert.equal(r.questions, 48);
-  assert.equal(r.hints, 144);
-  assert.deepEqual(r.counts, { player: 18, match: 10, image: 12, blitz: 8 });
+  assert.ok(r.questions >= 48, `มี ${r.questions} ข้อ`);
+  assert.equal(r.hints, r.questions * 3);
+  for (const [m, need] of Object.entries(bank.match.questionsByMode)) assert.ok(r.counts[m] >= need, m);
   assert.deepEqual(r.duplicateAnswers, []);
+  // เฉพาะเหตุการณ์ตั้งแต่ปี 2003 และกระจายครบ 4 ยุค
+  const perEra = [0, 0, 0, 0];
+  for (const x of bank.questions) {
+    const years = (x.era.match(/\d{4}/g) || []).map(Number);
+    assert.ok(Math.max(...years) >= 2003, `${x.id} ${x.era}`);
+    perEra[core.eraBucket(x)] += 1;
+  }
+  assert.ok(perEra.every((n) => n >= 10), `ต่อยุค ${perEra}`);
+  // แหล่งอ้างอิงเป็นของทางการเท่านั้น
+  for (const src of Object.values(bank.sources)) assert.match(src.url, /^https:\/\/(www\.)?(liverpoolfc\.com|uefa\.com|premierleague\.com|thefa\.com)\//);
 });
 
 test('คลัง: ตัวตรวจจับ ID ซ้ำ แหล่งหาย และข้อสำรองผิด', () => {
   const bad = structuredClone(bank);
   bad.questions[1].id = bad.questions[0].id;
   bad.questions[2].sourceIds = ['no-such-source'];
-  bad.questions.push({ ...structuredClone(q('I01')), id: 'I90', visual: { kind: 'licensed_photo', assetPath: 'assets/quiz/a.webp', altTh: 'ภาพ', credit: 'c', rights: 'r', sourceUrl: 'https://example.com/a', cropAllowed: true, fallbackQuestionId: 'P01' } });
+  bad.questions.push({ ...structuredClone(q('I11')), id: 'I90', visual: { kind: 'licensed_photo', assetPath: 'assets/quiz/a.webp', altTh: 'ภาพ', credit: 'c', rights: 'r', sourceUrl: 'https://example.com/a', cropAllowed: true, fallbackQuestionId: 'P11' } });
   const r = validateBank(bad, schema);
   assert.ok(r.errors.some((e) => e.includes('ID ซ้ำ')));
   assert.ok(r.errors.some((e) => e.includes('no-such-source')));
@@ -48,16 +58,15 @@ test('ตรวจคำตอบ: ไทย อังกฤษ ตัวพิ�
   assert.ok(core.isCorrect(q('I05'), 'vladimir smicer'));
   assert.ok(core.isCorrect(q('I05'), '  SMICER  '));
   assert.ok(core.isCorrect(q('I05'), 'วลาดิเมียร์ ชมิเซอร์'));
-  assert.ok(core.isCorrect(q('P12'), 'Jan Molby'));
-  assert.ok(core.isCorrect(q('P12'), 'jan   mølby'));
-  assert.ok(core.isCorrect(q('P16'), 'Djimi Traore'));
-  assert.ok(core.isCorrect(q('M04'), 'Ian St. John'));
-  assert.ok(core.isCorrect(q('M04'), 'ian st john'));
-  assert.ok(core.isCorrect(q('I01'), 'Borussia Monchengladbach'));
-  assert.ok(core.isCorrect(q('I01'), 'Borussia Mönchengladbach'));
+  assert.ok(core.isCorrect(q('M31'), 'Martin Skrtel'));
+  assert.ok(core.isCorrect(q('M31'), 'martin   škrtel'));
+  assert.ok(core.isCorrect(q('I14'), 'Besiktas'));
+  assert.ok(core.isCorrect(q('P71'), 'darwin nunez'));
+  assert.ok(core.isCorrect(q('P54'), 'Trent Alexander Arnold')); // ขีดกลางเป็นวรรค
   assert.ok(core.isCorrect(q('B05'), 'Adrian'));
-  assert.ok(core.isCorrect(q('P06'), 'บิลลี่  ลิดเดลล์'));
+  assert.ok(core.isCorrect(q('P34'), 'จอร์แดน  เฮนเดอร์สัน'));
   assert.ok(core.isCorrect(q('B08'), 'virgil van-dijk'));
+  assert.ok(core.isCorrect(q('B51'), '99'));
 });
 
 test('ตรวจคำตอบ: คงสระและวรรณยุกต์ไทย ไม่รับค่าว่างหรือคำตอบใกล้เคียง', () => {
@@ -67,68 +76,64 @@ test('ตรวจคำตอบ: คงสระและวรรณยุก
   assert.ok(!core.isCorrect(q('M09'), '   '));
   assert.ok(!core.isCorrect(q('M09'), 'Du', bank));
   assert.ok(!core.isCorrect(q('M09'), 'Kuyt', bank));
+  assert.ok(!core.isCorrect(q('B51'), '98', bank)); // ตัวเลขต้องตรง
 });
 
 test('ตรวจคำตอบแบบค้นหา: พิมพ์ไม่ครบหรือสะกดผิดเล็กน้อยก็นับ ถ้าชี้คนเดียวกันในคลัง', () => {
   const ok = (id, t) => assert.ok(core.isCorrect(q(id), t, bank), `${id} ควรรับ "${t}"`);
   const no = (id, t) => assert.ok(!core.isCorrect(q(id), t, bank), `${id} ไม่ควรรับ "${t}"`);
-  ok('I02', 'Dalglsh');           // สะกดตก
-  ok('I02', 'Kenny Dalgish');
-  ok('I02', 'dalg');              // พิมพ์ไม่ครบ
+  ok('P31', 'Suares');            // สะกดผิด
+  ok('P33', 'Coutinyo');
+  ok('P74', 'Szobo');             // พิมพ์ไม่ครบ
   ok('B06', 'Firmno');
   ok('B06', 'Roberto');           // ชื่อต้นอย่างเดียว มีคนเดียวในคลัง
+  no('P52', 'Roberto');           // ไม่ใช่ Robertson
   ok('M09', 'Dude');
   ok('M09', 'Jerzy Dudke');       // สลับตัวอักษร
-  ok('P15', 'Biscan');
-  ok('P14', 'Westerfeld');
+  ok('P14', 'Fernando Torez');
   ok('B08', 'vandijk');           // ลืมเว้นวรรค
-  ok('B08', 'Virgil van Dijck');
-  ok('I12', 'Manchester');
-  ok('I01', 'Gladbch');
-  ok('P06', 'ลิดเดล');            // ไทยสะกดใกล้เคียง
-  ok('B06', 'ฟีร์มีโน');
+  ok('I51', 'Manchester');
+  ok('I12', 'CSKA Moskow');
+  ok('P35', 'คาราเกอร์');          // ไทยสะกดใกล้เคียง
   ok('M09', 'ดูเดค');
-  no('P07', 'Ian');               // Ian Callaghan กับ Ian St John
-  no('I12', 'United');            // Newcastle / West Ham / Manchester United
-  no('I03', 'Ray Kennedy');       // คนละคน
-  no('M09', 'Dalglish');          // คำตอบของอีกข้อ
-  no('P01', 'Al');                // สั้นเกินไป
-  no('M02', 'Ca');                // น้อยกว่า 3 ตัวอักษรต้องตรงเป๊ะ
-  ok('M02', 'Cas');               // ต้นคำของ Case มีคนเดียวในคลัง
+  no('P31', 'Luis');              // Luis Suárez / Luis García / Luis Díaz
+  no('I73', 'United');            // Newcastle / West Ham
+  no('B13', 'Madrid');            // Atlético / Real
+  no('B14', 'Milan');             // Milan Baroš / AC Milan
+  no('M09', 'Salah');             // คำตอบของอีกข้อ
+  no('P11', 'Xa');                // สั้นเกินไป
+  ok('P11', 'Xabi');
 });
 
-test('ตรวจคำตอบ: ชื่อพ้อง Kennedy และ McAllister / Mac Allister', () => {
-  assert.ok(core.isCorrect(q('I03'), 'Alan Kennedy'));
-  assert.ok(!core.isCorrect(q('I03'), 'Ray Kennedy', bank));
-  assert.ok(core.isCorrect(q('I03'), 'Kennedy', bank)); // มี Kennedy คนเดียวในคลัง
+test('ตรวจคำตอบ: ชื่อพ้องหรือคนละคนที่นามสกุลคล้ายกัน', () => {
+  assert.ok(core.isCorrect(q('M73'), 'Alexis Mac Allister', bank));
+  assert.ok(!core.isCorrect(q('M73'), 'Kevin Mac Allister', bank)); // คนละคน
+  assert.ok(!core.isCorrect(q('B11'), 'Rafael Nadal', bank));
   const gary = { answer: 'Gary McAllister', aliases: ['แกรี แม็คอัลลิสเตอร์'] };
   const alexis = { id: 'X02', answer: 'Alexis Mac Allister', aliases: ['อเล็กซิส แม็ค อัลลิสเตอร์'] };
   const both = { questions: [{ id: 'X01', ...gary }, alexis] };
   assert.ok(core.isCorrect(gary, 'gary mcallister'));
   assert.ok(!core.isCorrect(gary, 'Alexis Mac Allister'));
-  assert.ok(!core.isCorrect(gary, 'Mac Allister'));
-  assert.ok(core.isCorrect(both.questions[0], 'McAlister', both));      // สะกดผิดแต่ใกล้ Gary ที่สุด
-  assert.ok(!core.isCorrect(both.questions[0], 'Mac Allister', both));  // ตรง Alexis มากกว่า
+  assert.ok(core.isCorrect(both.questions[0], 'McAlister', both));
+  assert.ok(!core.isCorrect(both.questions[0], 'Mac Allister', both));
   assert.ok(core.isCorrect(alexis, 'Alexis', both));
 });
 
-test('เกณฑ์ผ่าน: 27/30 ผ่าน 26/30 แพ้ และไม่ใช้เปอร์เซ็นต์ปัดเศษ', () => {
-  assert.equal(core.passes(27, 30), true);
-  assert.equal(core.passes(26, 30), false);
-  assert.equal(core.passes(0, 0), false);
-  assert.equal(core.passes(6, 6), true);
-  assert.equal(core.passes(9, 10), true);
-  assert.equal(core.passes(6, 7), false);
-  // 179/200 = 89.5% ปัดเป็น 90 ได้ แต่ค่าจริงต่ำกว่า 90 ต้องแพ้ และข้อความต้องไม่ขึ้น 90
-  assert.equal(Math.round((179 / 200) * 100), 90);
-  assert.equal(core.passes(179, 200), false);
-  assert.equal(core.percentText(179, 200), '89.50');
-  assert.equal(core.passes(8999, 10000), false);
-  assert.equal(core.percentText(8999, 10000), '89.99');
-  assert.equal(core.percentText(899999, 1000000), '89.99'); // ตัดทศนิยม ไม่ปัดขึ้นเป็น 90.00
-  assert.equal(core.percentText(26, 30), '86.66');
-  assert.equal(core.neededToPass(30), 27);
-  assert.equal(core.neededToPass(7), 7);
+test('เกณฑ์ผ่าน 70%: 21/30 ผ่าน 20/30 แพ้ และไม่ใช้เปอร์เซ็นต์ปัดเศษ', () => {
+  assert.equal(bank.match.passPercent, 70);
+  assert.equal(core.passes(21, 30, 70), true);
+  assert.equal(core.passes(20, 30, 70), false);
+  assert.equal(core.passes(0, 0, 70), false);
+  assert.equal(core.passes(5, 7, 70), true);   // 71.4%
+  assert.equal(core.passes(4, 6, 70), false);  // 66.7%
+  // 139/200 = 69.5% ปัดเป็น 70 ได้ แต่ค่าจริงต่ำกว่า 70 ต้องแพ้ และข้อความต้องไม่ขึ้น 70
+  assert.equal(Math.round((139 / 200) * 100), 70);
+  assert.equal(core.passes(139, 200, 70), false);
+  assert.equal(core.percentText(139, 200), '69.50');
+  assert.equal(core.percentText(699999, 1000000), '69.99'); // ตัดทศนิยม ไม่ปัดขึ้นเป็น 70.00
+  assert.equal(core.percentText(20, 30), '66.66');
+  assert.equal(core.neededToPass(30, 70), 21);
+  assert.equal(core.neededToPass(7, 70), 5);
 });
 
 test('สุ่มแมตช์หลัก: 30 ข้อ ไม่ซ้ำ ตามโควตาและลำดับ ไม่มีคู่ที่เฉลยกัน', () => {
@@ -142,18 +147,17 @@ test('สุ่มแมตช์หลัก: 30 ข้อ ไม่ซ้ำ �
   }
 });
 
-test('สุ่ม: กระจายยุค และสลับคลังเมื่อเล่นซ้ำ', () => {
-  const first = core.pickQuestions(bank, { type: 'main', rng: core.mulberry32(1) });
-  const decades = new Set(first.filter((id) => q(id).mode === 'player').map((id) => Math.floor(Number(/\d{4}/.exec(q(id).era)[0]) / 10)));
-  assert.ok(decades.size >= 8, `กระจายได้ ${decades.size} ทศวรรษ`);
-  const second = core.pickQuestions(bank, { type: 'main', rng: core.mulberry32(2), recent: first });
-  const unseenPlayers = bank.questions.filter((x) => x.mode === 'player' && !first.includes(x.id)).map((x) => x.id);
-  // ข้อที่ยังไม่เคยเล่นถูกใช้ก่อน ยกเว้นข้อที่จะเฉลยข้ออื่นในแมตช์เดียวกัน (การเลี่ยงเฉลยสำคัญกว่า)
-  const { conflicts } = core.indexBank(bank);
-  for (const id of unseenPlayers) {
-    assert.ok(second.includes(id) || second.some((x) => conflicts.get(id).has(x)), `${id} ควรถูกใช้ก่อนข้อที่เพิ่งเล่น`);
+test('สุ่ม: กระจายครบ 4 ยุค และสลับคลังเมื่อเล่นซ้ำ', () => {
+  for (let seed = 1; seed <= 50; seed++) {
+    const ids = core.pickQuestions(bank, { type: 'main', rng: core.mulberry32(seed) });
+    const perEra = [0, 0, 0, 0];
+    ids.forEach((id) => { perEra[core.eraBucket(q(id))] += 1; });
+    assert.ok(perEra.every((n) => n >= 4), `seed ${seed}: ${perEra}`);
   }
-  assert.ok(unseenPlayers.some((id) => second.includes(id)));
+  const first = core.pickQuestions(bank, { type: 'main', rng: core.mulberry32(1) });
+  const second = core.pickQuestions(bank, { type: 'main', rng: core.mulberry32(2), recent: first });
+  const overlap = second.filter((id) => first.includes(id)).length;
+  assert.ok(overlap <= 8, `ซ้ำกับรอบก่อน ${overlap} ข้อ`);
 });
 
 test('คำใบ้: เปิดทีละขั้น ไม่รั่วล่วงหน้า กดครั้งที่สี่ไม่มีผล ไม่รีเซ็ตเวลา ไม่หักคะแนน', () => {
@@ -247,35 +251,32 @@ test('เวลาตามโหมด และตัวเลือกเว�
   assert.throws(() => newSession({ type: 'practice', mode: 'nope' }));
 });
 
-test('สรุปผล: 27/30 ผ่าน 26/30 แพ้ นับข้ามและหมดเวลาเป็นตัวหาร', () => {
-  const pass = playOut(newSession(), 27);
-  assert.equal(pass.correct, 27);
+test('สรุปผล: 21/30 ผ่าน 20/30 แพ้ นับข้ามและหมดเวลาเป็นตัวหาร', () => {
+  const pass = playOut(newSession(), 21);
+  assert.equal(pass.correct, 21);
   assert.equal(pass.total, 30);
   assert.equal(pass.passed, true);
-  assert.equal(pass.percent, '90.00');
-  const fail = playOut(newSession(), 26);
+  assert.equal(pass.percent, '70.00');
+  assert.equal(pass.needed, 21);
+  const fail = playOut(newSession(), 20);
   assert.equal(fail.passed, false);
-  assert.equal(fail.items.filter((i) => i.outcome !== 'correct').length, 4);
+  assert.equal(fail.items.filter((i) => i.outcome !== 'correct').length, 10);
   assert.deepEqual(Object.fromEntries(Object.entries(fail.byMode).map(([m, v]) => [m, v.total])), { player: 10, match: 7, image: 7, blitz: 6 });
 
   const s = newSession();
   let t = T0;
-  while (s.phase !== 'done') { // 27 ถูก + ข้าม 1 + หมดเวลา 2
+  while (s.phase !== 'done') { // 21 ถูก + ข้าม 1 + หมดเวลา 8
     t += 1000;
-    if (s.index < 27) core.submit(bank, s, current(s).answer, t);
-    else if (s.index === 27) core.skip(bank, s, t);
+    if (s.index < 21) core.submit(bank, s, current(s).answer, t);
+    else if (s.index === 21) core.skip(bank, s, t);
     else t = s.deadline + 5;
     core.next(bank, s, t);
   }
   const sum = core.summarize(bank, s);
   assert.equal(sum.total, 30);
-  assert.equal(sum.correct, 27);
+  assert.equal(sum.correct, 21);
   assert.equal(sum.passed, true);
-  assert.deepEqual(sum.items.slice(27).map((i) => i.outcome), ['skip', 'timeout', 'timeout']);
-
-  const practice = playOut(newSession({ type: 'practice', mode: 'match' }), 6); // 6/7 = 85.71% แพ้
-  assert.equal(practice.passed, false);
-  assert.equal(practice.type, 'practice');
+  assert.deepEqual(sum.items.slice(21).map((i) => i.outcome), ['skip', ...Array(8).fill('timeout')]);
 });
 
 test('รายงาน: ข้อมูลที่ส่งไม่มีคำตอบที่ผู้เล่นพิมพ์', () => {
@@ -283,7 +284,7 @@ test('รายงาน: ข้อมูลที่ส่งไม่มีค
   assert.equal(s.nickname, 'bเบน/b');
   const sum = playOut(s, 5);
   const p = core.reportPayload(sum);
-  assert.deepEqual(Object.keys(p).sort(), ['byMode', 'correct', 'finishedAt', 'hints', 'nickname', 'passed', 'percent', 'total']);
+  assert.deepEqual(Object.keys(p).sort(), ['byMode', 'correct', 'extends', 'finishedAt', 'hints', 'nickname', 'passed', 'percent', 'total']);
   assert.ok(!JSON.stringify(p).includes('ไม่รู้'));
 });
 
@@ -291,10 +292,10 @@ test('รายงาน: ข้อมูลที่ส่งไม่มีค
 function bankWithPhoto() {
   const b = structuredClone(bank);
   b.questions.push({
-    id: 'I13', mode: 'image', era: '1990', difficulty: 'hard', prompt: 'นักเตะในภาพคือใคร?',
+    id: 'I99', mode: 'image', era: '2010', difficulty: 'hard', prompt: 'นักเตะในภาพคือใคร?',
     hints: ['ใบ้หนึ่ง', 'ใบ้สอง', 'ใบ้สาม'], answer: 'Test Player', aliases: ['ผู้เล่นทดสอบ'],
-    explanation: 'คำอธิบายทดสอบ', sourceIds: ['honours'],
-    visual: { kind: 'licensed_photo', assetPath: 'assets/quiz/photo-13.webp', altTh: 'ภาพครอปนักเตะเสื้อแดง', credit: 'ช่างภาพทดสอบ', rights: 'ได้รับอนุญาต', sourceUrl: 'https://example.com/p', cropAllowed: true, fallbackQuestionId: 'I01' },
+    explanation: 'คำอธิบายทดสอบ', sourceIds: [Object.keys(bank.sources)[0]],
+    visual: { kind: 'licensed_photo', assetPath: 'assets/quiz/photo-99.webp', altTh: 'ภาพครอปนักเตะเสื้อแดง', credit: 'ช่างภาพทดสอบ', rights: 'ได้รับอนุญาต', sourceUrl: 'https://example.com/p', cropAllowed: true, fallbackQuestionId: 'I11' },
   });
   return b;
 }
@@ -306,16 +307,16 @@ test('รูปถ่าย: schema ผ่าน จองข้อสำรอ�
   for (let seed = 1; seed <= 200; seed++) {
     const ids = core.pickQuestions(b, { type: 'main', rng: core.mulberry32(seed) });
     assert.equal(ids.filter((id) => b.questions.find((x) => x.id === id).mode === 'image').length, 7);
-    if (ids.includes('I13')) { withPhoto++; assert.ok(!ids.includes('I01'), 'ข้อสำรองต้องไม่ถูกสุ่มซ้ำ'); }
+    if (ids.includes('I99')) { withPhoto++; assert.ok(!ids.includes('I11'), 'ข้อสำรองต้องไม่ถูกสุ่มซ้ำ'); }
   }
   assert.ok(withPhoto > 0);
 });
 
 test('รูปถ่าย: รอรูปก่อนเริ่มเวลา รูปหายสลับข้อสำรองก่อนเริ่มเวลาและนับเป็นช่องเดียว', () => {
   const b = bankWithPhoto();
-  const only = { ...b, questions: b.questions.filter((x) => x.mode !== 'image' || ['I13', 'I01'].includes(x.id)) };
-  const s = core.createSession(only, { id: 'p', type: 'practice', mode: 'image', recent: ['I01'] }, T0, core.mulberry32(3));
-  assert.equal(s.slots.length, 1); // I13 จอง I01 ไว้ จึงเหลือช่องเดียว
+  const only = { ...b, questions: b.questions.filter((x) => x.mode !== 'image' || ['I99', 'I11'].includes(x.id)) };
+  const s = core.createSession(only, { id: 'p', type: 'practice', mode: 'image', recent: ['I11'] }, T0, core.mulberry32(3));
+  assert.equal(s.slots.length, 1); // I99 จอง I11 ไว้ จึงเหลือช่องเดียว
   assert.equal(s.phase, 'prepare');
   assert.equal(s.deadline, null);
   let v = core.view(only, s, T0 + 60000); // รอนานแค่ไหนเวลาก็ยังไม่เริ่ม
@@ -331,12 +332,12 @@ test('รูปถ่าย: รอรูปก่อนเริ่มเวล
   assert.equal(v.question.visual.kind, 'scoreboard');
   assert.equal(v.remainingMs, 60000);
   assert.equal(core.begin(only, missing, T0 + 62000, { assetOk: true }).ok, false); // สลับได้ก่อนเริ่มเวลาเท่านั้น
-  core.submit(only, missing, 'Gladbach', T0 + 63000);
+  core.submit(only, missing, 'AC Milan', T0 + 63000);
   core.next(only, missing, T0 + 64000);
   const sum = core.summarize(only, missing);
   assert.equal(sum.total, 1);
   assert.equal(sum.correct, 1);
-  assert.deepEqual([sum.items[0].qid, sum.items[0].plannedQid, sum.items[0].usedFallback], ['I01', 'I13', true]);
+  assert.deepEqual([sum.items[0].qid, sum.items[0].plannedQid, sum.items[0].usedFallback], ['I11', 'I99', true]);
 
   core.begin(only, s, T0 + 61000, { assetOk: true });
   v = core.view(only, s, T0 + 61000);
@@ -344,36 +345,40 @@ test('รูปถ่าย: รอรูปก่อนเริ่มเวล
   assert.equal(v.question.prompt, 'นักเตะในภาพคือใคร?');
 });
 
-test('เพิ่มเวลา: +30 วิ ข้อละครั้ง รวม 3 ครั้งต่อแมตช์ ไม่กระทบคะแนน', () => {
+test('เพิ่มเวลา: +30 วิ สูงสุด 5 ครั้งต่อข้อ ครั้งที่ 6 ถูกปฏิเสธ ขึ้นข้อใหม่ได้สิทธิ์ใหม่ ไม่กระทบคะแนน', () => {
   const s = newSession();
   let t = T0;
-  assert.equal(core.view(bank, s, t).canExtend, true);
-  for (let i = 0; i < 4; i++) {
+  assert.equal(s.deadline, T0 + 60000);
+  for (let i = 1; i <= 5; i++) {
     const d = s.deadline;
-    const r = core.extendTime(bank, s, t + 1000);
-    if (i < 3) {
-      assert.equal(r.ok, true);
-      assert.equal(s.deadline, d + 30000);
-      assert.deepEqual(core.extendTime(bank, s, t + 1100), { ok: false, reason: 'already' }); // ข้อละครั้ง
-      const v = core.view(bank, s, t + 1200);
-      assert.equal(v.question.limitMs, 90000);
-      assert.equal(v.extendsLeft, 2 - i);
-      // ตอบหลังเส้นตายเดิมแต่ก่อนเส้นตายใหม่ยังนับ
-      assert.equal(core.submit(bank, s, current(s).answer, t + 75000).ok, true);
-      assert.equal(s.results.at(-1).outcome, 'correct');
-      assert.equal(s.results.at(-1).ms, 75000);
-      assert.equal(s.results.at(-1).extended, true);
-    } else {
-      assert.deepEqual(r, { ok: false, reason: 'max' });
-      assert.equal(core.view(bank, s, t + 1200).canExtend, false);
-      core.submit(bank, s, current(s).answer, t + 2000);
-    }
-    t += 100000;
-    core.next(bank, s, t);
+    assert.equal(core.extendTime(bank, s, t + i * 1000).ok, true, `ครั้งที่ ${i}`);
+    assert.equal(s.deadline, d + 30000); // บวกจากเวลาที่เหลือ
+    const v = core.view(bank, s, t + i * 1000);
+    assert.equal(v.extendsUsed, i);
+    assert.equal(v.extendsLeft, 5 - i);
   }
-  assert.equal(core.extendTime(bank, s, t + 60000).ok, false); // หลังเส้นตายเพิ่มไม่ได้
-  assert.equal(s.extendsUsed, 3);
+  assert.deepEqual(core.extendTime(bank, s, t + 6000), { ok: false, reason: 'max' }); // ครั้งที่ 6
+  assert.equal(s.deadline, T0 + 210000); // สูงสุด 3 นาที 30 วิ ต่อข้อ
+  let v = core.view(bank, s, t + 6000);
+  assert.equal(v.question.limitMs, 210000);
+  assert.equal(v.canExtend, false);
+  // รีเฟรช (อ่านสถานะกลับจากที่จัดเก็บ) แล้วยังกดเกิน 5 ไม่ได้
+  const restored = JSON.parse(JSON.stringify(s));
+  assert.equal(core.extendTime(bank, restored, t + 7000).ok, false);
+  // ตอบหลังเส้นตายเดิม (60 วิ) แต่ก่อนเส้นตายใหม่ยังนับ
+  assert.equal(core.submit(bank, s, current(s).answer, t + 200000).ok, true);
+  assert.equal(s.results[0].outcome, 'correct');
+  assert.equal(s.results[0].ms, 200000);
+  assert.equal(s.results[0].extends, 5);
+  assert.equal(core.extendTime(bank, s, t + 200001).ok, false); // หลังล็อกคำตอบเพิ่มไม่ได้
+  t += 300000;
+  core.next(bank, s, t);
+  v = core.view(bank, s, t);
+  assert.equal(v.extendsLeft, 5); // ข้อใหม่สิทธิ์ใหม่
+  assert.equal(v.remainingMs, 60000);
+  assert.equal(core.extendTime(bank, s, t + 60000).ok, false); // หลังหมดเวลาเพิ่มไม่ได้
+  assert.equal(s.results[1].outcome, 'timeout');
   const sum = playOut(s, 0);
-  assert.equal(sum.extendsUsed, 3);
-  assert.equal(sum.correct, 4);
+  assert.equal(sum.extendsUsed, 5);
+  assert.equal(sum.correct, 1);
 });

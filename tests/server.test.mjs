@@ -136,11 +136,11 @@ test('รายงานจำลอง: ต้องยินยอม ใช�
   const s = await boot({ env: MOCK, stateFile });
   try {
     const c = await s.client();
-    const { id, summary } = await playMain(c, s.clock, 26);
+    const { id, summary } = await playMain(c, s.clock, 20);
     assert.equal(summary.passed, false);
     const prev = await c.call(`results/${id}/preview`);
     assert.equal(prev.body.status, 'none');
-    assert.deepEqual(Object.keys(prev.body.payload).sort(), ['byMode', 'correct', 'finishedAt', 'hints', 'nickname', 'passed', 'percent', 'total']);
+    assert.deepEqual(Object.keys(prev.body.payload).sort(), ['byMode', 'correct', 'extends', 'finishedAt', 'hints', 'nickname', 'passed', 'percent', 'total']);
 
     assert.equal((await c.call(`results/${id}/report`, 'POST', {})).status, 400);
     assert.equal((await c.call(`results/${id}/report`, 'POST', { consent: 'yes' })).status, 400);
@@ -154,7 +154,7 @@ test('รายงานจำลอง: ต้องยินยอม ใช�
     const mail = s.app.outbox[0];
     assert.equal(mail.idempotencyKey, `lfcq-${id}`);
     assert.equal(mail.subject, 'ผลเกมลิเวอร์พูลแฟนพันธุ์แท้');
-    assert.match(mail.text, /คะแนนรวม: 26\/30 \(86\.66%\)/);
+    assert.match(mail.text, /คะแนนรวม: 20\/30 \(66\.66%\)/);
     assert.match(mail.text, /ผล: ไม่ผ่าน/);
     assert.ok(!mail.text.includes('HACK') && !mail.text.includes('evil') && !mail.text.includes('ไม่รู้'));
 

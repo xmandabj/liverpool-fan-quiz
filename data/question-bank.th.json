@@ -4,7 +4,7 @@
   "language": "th",
   "checkedOn": "2026-12-02",
   "match": {
-    "passPercent": 90,
+    "passPercent": 70,
     "pointsPerCorrect": 1,
     "modeOrder": [
       "player",
@@ -26,241 +26,6 @@
     }
   },
   "sources": {
-    "raisbeck": {
-      "publisher": "Liverpool FC",
-      "title": "Alex Raisbeck",
-      "url": "https://www.liverpoolfc.com/past-players/alex-raisbeck"
-    },
-    "honours": {
-      "publisher": "Liverpool FC",
-      "title": "Honours",
-      "url": "https://www.liverpoolfc.com/history/honours"
-    },
-    "longworth": {
-      "publisher": "Liverpool FC",
-      "title": "Ephraim Longworth",
-      "url": "https://www.liverpoolfc.com/ephraim-longworth"
-    },
-    "longworth-greatest": {
-      "publisher": "Liverpool FC",
-      "title": "Liverpool's Greatest – No.60: Ephraim Longworth",
-      "url": "https://www.liverpoolfc.com/news/liverpools-greatest-no60-ephraim-longworth"
-    },
-    "scott": {
-      "publisher": "Liverpool FC",
-      "title": "Elisha Scott",
-      "url": "https://www.liverpoolfc.com/past-players/elisha-scott"
-    },
-    "scott-birth": {
-      "publisher": "Royal Irish Academy",
-      "title": "Scott, Elisha (‘Leesh’, ‘Lee’)",
-      "url": "https://www.dib.ie/biography/scott-elisha-leesh-lee-a7948"
-    },
-    "hodgson": {
-      "publisher": "Liverpool FC",
-      "title": "Gordon Hodgson",
-      "url": "https://www.liverpoolfc.com/info/gordon-hodgson"
-    },
-    "hodgson-home": {
-      "publisher": "Liverpool FC",
-      "title": "Gordon Hodgson – 159 goals",
-      "url": "https://www.liverpoolfc.com/news/first-team/238333-3-gordon-hodgson-159-goals"
-    },
-    "stubbins": {
-      "publisher": "Liverpool FC",
-      "title": "Albert Stubbins",
-      "url": "https://www.liverpoolfc.com/albert-stubbins"
-    },
-    "stubbins-cover": {
-      "publisher": "Liverpool FC",
-      "title": "Ian Rush and nine more players who returned to the Reds",
-      "url": "https://www.liverpoolfc.com/news/features/312208-ian-rush-liverpool-fc-return-feature"
-    },
-    "liddell": {
-      "publisher": "Liverpool FC",
-      "title": "Billy Liddell",
-      "url": "https://www.liverpoolfc.com/info/billy-liddell/"
-    },
-    "appearances": {
-      "publisher": "Liverpool FC",
-      "title": "Most appearances for Liverpool FC",
-      "url": "https://www.liverpoolfc.com/history/liverpool-fc-all-time-most-appearances"
-    },
-    "callaghan": {
-      "publisher": "Liverpool FC",
-      "title": "Ian Callaghan",
-      "url": "https://www.liverpoolfc.com/info/ian-callaghan"
-    },
-    "byrne": {
-      "publisher": "Liverpool FC",
-      "title": "Gerry Byrne",
-      "url": "https://www.liverpoolfc.com/gerry-byrne"
-    },
-    "byrne-final": {
-      "publisher": "Liverpool FC",
-      "title": "Ee-Aye-Addio: Remembering 1965",
-      "url": "https://www.liverpoolfc.com/news/first-team/183187-ee-aye-addio-remembering-1965"
-    },
-    "lawler": {
-      "publisher": "Liverpool FC",
-      "title": "Chris Lawler",
-      "url": "https://www.liverpoolfc.com/past-players/chris-lawler"
-    },
-    "yeats": {
-      "publisher": "Liverpool FC",
-      "title": "Ron Yeats",
-      "url": "https://www.liverpoolfc.com/ron-yeats"
-    },
-    "fairclough": {
-      "publisher": "Liverpool FC",
-      "title": "David Fairclough",
-      "url": "https://www.liverpoolfc.com/info/david-fairclough"
-    },
-    "fairclough-goal": {
-      "publisher": "Liverpool FC",
-      "title": "Supersub Fairclough strikes against Saint-Étienne",
-      "url": "https://www.liverpoolfc.com/news/first-team/219547-no-5-supersub-fairclough-strikes-against-saint-etienne"
-    },
-    "molby": {
-      "publisher": "Liverpool FC",
-      "title": "Jan Molby",
-      "url": "https://www.liverpoolfc.com/past-players/jan-molby"
-    },
-    "molby-ajax": {
-      "publisher": "Liverpool FC",
-      "title": "Three things we learned from Jan Molby on the 'We are Liverpool' podcast",
-      "url": "https://www.liverpoolfc.com/news/three-things-we-learned-jan-molby-we-are-liverpool-podcast"
-    },
-    "whelan": {
-      "publisher": "Liverpool FC",
-      "title": "Ronnie Whelan",
-      "url": "https://www.liverpoolfc.com/past-players/ronnie-whelan"
-    },
-    "westerveld": {
-      "publisher": "Liverpool FC",
-      "title": "Sander Westerveld",
-      "url": "https://www.liverpoolfc.com/info/sander-westerveld/"
-    },
-    "biscan": {
-      "publisher": "Liverpool FC",
-      "title": "Igor Biscan",
-      "url": "https://www.liverpoolfc.com/info/igor-biscan"
-    },
-    "traore": {
-      "publisher": "Liverpool FC",
-      "title": "Djimi Traore",
-      "url": "https://www.liverpoolfc.com/info/djimi-traore"
-    },
-    "baros": {
-      "publisher": "Liverpool FC",
-      "title": "Milan Baros",
-      "url": "https://www.liverpoolfc.com/info/milan-baros"
-    },
-    "litmanen": {
-      "publisher": "Liverpool FC",
-      "title": "Jari Litmanen",
-      "url": "https://www.liverpoolfc.com/jari-litmanen"
-    },
-    "litmanen-shirt": {
-      "publisher": "Liverpool FC",
-      "title": "I wanted to wear 77 for Liverpool… but 37 was perfect",
-      "url": "https://www.liverpoolfc.com/news/i-wanted-wear-77-liverpool-37-was-perfect"
-    },
-    "litmanen-signing": {
-      "publisher": "Liverpool FC",
-      "title": "Jari Litmanen (January 2001)",
-      "url": "https://www.liverpoolfc.com/news/first-team/286038-10-jari-litmanen-january-2001"
-    },
-    "uefa-cup": {
-      "publisher": "Liverpool FC",
-      "title": "UEFA Cup",
-      "url": "https://www.liverpoolfc.com/history/honours/uefa-cup"
-    },
-    "brugge-uefa": {
-      "publisher": "UEFA",
-      "title": "1975/76: Keegan lifts Liverpool again",
-      "url": "https://www.uefa.com/uefaeuropaleague/news/004e-0e6a07b4a2b7-2cb62806e092-1000--1975-76-keegan-lifts-liverpool-again/"
-    },
-    "brugge-lfc": {
-      "publisher": "Liverpool FC",
-      "title": "Liverpool regain control in 1976 UEFA Cup final",
-      "url": "https://www.liverpoolfc.com/news/first-team/219548-no-4-liverpool-regain-control-in-1976-uefa-cup-final"
-    },
-    "fa-cup": {
-      "publisher": "Liverpool FC",
-      "title": "FA Cup",
-      "url": "https://www.liverpoolfc.com/history/honours/fa-cups"
-    },
-    "fa-88": {
-      "publisher": "The Football Association",
-      "title": "Vote for your Emirates FA Cup Final of Finals",
-      "url": "https://www.thefa.com/news/2020/may/20/emirates-fa-cup-the-final-of-finals-vote-200520"
-    },
-    "fa-88-scorer": {
-      "publisher": "The Football Association",
-      "title": "The FA Cup Fourth Round draw was made on Monday evening",
-      "url": "https://www.thefa.com/news/2015/jan/05/fa-cup-fourth-round-draw"
-    },
-    "fa-06": {
-      "publisher": "Liverpool FC",
-      "title": "Cardiff connections: No.4",
-      "url": "https://www.liverpoolfc.com/news/first-team/116206-cardiff-connections-no-4"
-    },
-    "fa-22": {
-      "publisher": "Liverpool FC",
-      "title": "Liverpool win the FA Cup for the eighth time",
-      "url": "https://www.liverpoolfc.com/news/liverpool-win-fa-cup-eighth-time"
-    },
-    "league-cup": {
-      "publisher": "Liverpool FC",
-      "title": "League Cup",
-      "url": "https://www.liverpoolfc.com/history/honours/league-cups"
-    },
-    "league-retro": {
-      "publisher": "Liverpool FC",
-      "title": "History makers: How Liverpool became League Cup kings",
-      "url": "https://www.liverpoolfc.com/news/features/391207-history-makers-how-liverpool-became-league-cup-kings"
-    },
-    "league-82": {
-      "publisher": "Liverpool FC",
-      "title": "A history of LFC's League Cup finals: 1982 and 1983",
-      "url": "https://www.liverpoolfc.com/news/first-team/208172-a-history-of-lfc-s-league-cup-finals-1982-and-1983"
-    },
-    "league-84": {
-      "publisher": "Liverpool FC",
-      "title": "League Cup final memories: 1984",
-      "url": "https://www.liverpoolfc.com/news/first-team/115878-league-cup-final-memories-1984"
-    },
-    "league-95": {
-      "publisher": "Liverpool FC",
-      "title": "A history of LFC's League Cup finals: 1995 and 2001",
-      "url": "https://www.liverpoolfc.com/news/first-team/208478-a-history-of-lfc-s-league-cup-finals-1995-and-2001"
-    },
-    "league-95-retro": {
-      "publisher": "Liverpool FC",
-      "title": "25 years on: Remembering the 1995 League Cup triumph",
-      "url": "https://www.liverpoolfc.com/news/features/391916-25-years-on-remembering-the-1995-league-cup-triumph"
-    },
-    "league-03": {
-      "publisher": "Liverpool FC",
-      "title": "League Cup final memories: 2003",
-      "url": "https://www.liverpoolfc.com/news/first-team/115940-league-cup-final-memories-2003"
-    },
-    "league-24": {
-      "publisher": "Liverpool FC",
-      "title": "Carabao Cup final: Five things we loved in Liverpool's Wembley victory",
-      "url": "https://www.liverpoolfc.com/news/carabao-cup-final-five-things-we-loved-liverpools-wembley-victory"
-    },
-    "europe": {
-      "publisher": "Liverpool FC",
-      "title": "European Cup & Champions League",
-      "url": "https://www.liverpoolfc.com/history/honours/european-cup-champions-league"
-    },
-    "ucl-uefa": {
-      "publisher": "UEFA",
-      "title": "Liverpool and Real Madrid's previous European Cup/Champions League finals",
-      "url": "https://www.uefa.com/news/0275-15201acb75e7-c57250f46a12-1000--liverpool-and-real-madrid-s-finals/"
-    },
     "istanbul-uefa": {
       "publisher": "UEFA",
       "title": "Liverpool triumph in Turkey",
@@ -271,10 +36,25 @@
       "title": "History: Milan 3–3 Liverpool",
       "url": "https://www.uefa.com/uefachampionsleague/match/80813--ac-milan-vs-liverpool/"
     },
-    "founding": {
+    "ucl-uefa": {
+      "publisher": "UEFA",
+      "title": "Liverpool and Real Madrid's previous European Cup/Champions League finals",
+      "url": "https://www.uefa.com/news/0275-15201acb75e7-c57250f46a12-1000--liverpool-and-real-madrid-s-finals/"
+    },
+    "europe": {
       "publisher": "Liverpool FC",
-      "title": "How Liverpool FC was founded in 1892",
-      "url": "https://www.liverpoolfc.com/history/how-liverpool-fc-was-founded-in-1892"
+      "title": "European Cup & Champions League",
+      "url": "https://www.liverpoolfc.com/history/honours/european-cup-champions-league"
+    },
+    "fa-cup": {
+      "publisher": "Liverpool FC",
+      "title": "FA Cup",
+      "url": "https://www.liverpoolfc.com/history/honours/fa-cups"
+    },
+    "fa-06": {
+      "publisher": "Liverpool FC",
+      "title": "Cardiff connections: No.4",
+      "url": "https://www.liverpoolfc.com/news/first-team/116206-cardiff-connections-no-4"
     },
     "barca-retro": {
       "publisher": "Liverpool FC",
@@ -305,613 +85,907 @@
       "publisher": "Liverpool FC",
       "title": "Report: Firmino scores late Monterrey winner to send Reds into final",
       "url": "https://www.liverpoolfc.com/news/first-team/378811-liverpool-monterrey-club-world-cup-match-report"
+    },
+    "fa-22": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool win the FA Cup for the eighth time",
+      "url": "https://www.liverpoolfc.com/news/liverpool-win-fa-cup-eighth-time"
+    },
+    "league-24": {
+      "publisher": "Liverpool FC",
+      "title": "Carabao Cup final: Five things we loved in Liverpool's Wembley victory",
+      "url": "https://www.liverpoolfc.com/news/carabao-cup-final-five-things-we-loved-liverpools-wembley-victory"
+    },
+    "e1-lfc-alonso": {
+      "publisher": "Liverpool FC",
+      "title": "Xabi Alonso - Past players",
+      "url": "https://www.liverpoolfc.com/info/xabi-alonso"
+    },
+    "e1-lfc-crouch": {
+      "publisher": "Liverpool FC",
+      "title": "Peter Crouch - Past players",
+      "url": "https://www.liverpoolfc.com/info/peter-crouch"
+    },
+    "e1-lfc-reina": {
+      "publisher": "Liverpool FC",
+      "title": "Pepe Reina - Past players",
+      "url": "https://www.liverpoolfc.com/info/pepe-reina"
+    },
+    "e1-lfc-torres": {
+      "publisher": "Liverpool FC",
+      "title": "Fernando Torres - Past players",
+      "url": "https://www.liverpoolfc.com/info/fernando-torres"
+    },
+    "e1-lfc-benayoun": {
+      "publisher": "Liverpool FC",
+      "title": "Yossi Benayoun - Past players",
+      "url": "https://www.liverpoolfc.com/info/yossi-benayoun"
+    },
+    "e1-lfc-cisse": {
+      "publisher": "Liverpool FC",
+      "title": "Djibril Cisse - Past players",
+      "url": "https://www.liverpoolfc.com/info/djibril-cisse"
+    },
+    "e1-lfc-dossena": {
+      "publisher": "Liverpool FC",
+      "title": "Andrea Dossena - Past players",
+      "url": "https://www.liverpoolfc.com/info/andrea-dossena"
+    },
+    "e1-lfc-riise": {
+      "publisher": "Liverpool FC",
+      "title": "John Arne Riise - Past players",
+      "url": "https://www.liverpoolfc.com/info/john-arne-riise"
+    },
+    "e1-lfc-hamann": {
+      "publisher": "Liverpool FC",
+      "title": "Dietmar Hamann - Past players",
+      "url": "https://www.liverpoolfc.com/info/dietmar-hamann"
+    },
+    "e1-lfc-finnan": {
+      "publisher": "Liverpool FC",
+      "title": "Steve Finnan - Past players",
+      "url": "https://www.liverpoolfc.com/info/steve-finnan"
+    },
+    "e1-lfc-luisgarcia": {
+      "publisher": "Liverpool FC",
+      "title": "Luis Garcia - Past players",
+      "url": "https://www.liverpoolfc.com/info/luis-garcia"
+    },
+    "e1-lfc-agger": {
+      "publisher": "Liverpool FC",
+      "title": "Daniel Agger - Past players",
+      "url": "https://www.liverpoolfc.com/info/daniel-agger"
+    },
+    "e1-lfc-kewell": {
+      "publisher": "Liverpool FC",
+      "title": "Harry Kewell - Past players",
+      "url": "https://www.liverpoolfc.com/info/harry-kewell"
+    },
+    "e1-lfc-bellamy": {
+      "publisher": "Liverpool FC",
+      "title": "Craig Bellamy - Past players",
+      "url": "https://www.liverpoolfc.com/info/craig-bellamy"
+    },
+    "e1-lfc-mellor": {
+      "publisher": "Liverpool FC",
+      "title": "Neil Mellor - Past players",
+      "url": "https://www.liverpoolfc.com/info/neil-mellor"
+    },
+    "e1-lfc-gerrard": {
+      "publisher": "Liverpool FC",
+      "title": "Steven Gerrard - Past players",
+      "url": "https://www.liverpoolfc.com/info/steven-gerrard"
+    },
+    "e1-lfc-aurelio": {
+      "publisher": "Liverpool FC",
+      "title": "Fabio Aurelio - Past players",
+      "url": "https://www.liverpoolfc.com/info/fabio-aurelio"
+    },
+    "e1-lfc-baros": {
+      "publisher": "Liverpool FC",
+      "title": "Milan Baros - Past players",
+      "url": "https://www.liverpoolfc.com/info/milan-baros"
+    },
+    "e1-lfc-hyypia": {
+      "publisher": "Liverpool FC",
+      "title": "Sami Hyypia - Past players",
+      "url": "https://www.liverpoolfc.com/info/sami-hyypia"
+    },
+    "e1-lfc-pongolle": {
+      "publisher": "Liverpool FC",
+      "title": "Florent Sinama-Pongolle - Past players",
+      "url": "https://www.liverpoolfc.com/info/florent-sinama-pongolle"
+    },
+    "e1-lfc-babel": {
+      "publisher": "Liverpool FC",
+      "title": "Ryan Babel - Past players",
+      "url": "https://www.liverpoolfc.com/info/ryan-babel"
+    },
+    "e1-lfc-benitez": {
+      "publisher": "Liverpool FC",
+      "title": "Rafael Benitez - Past managers",
+      "url": "https://www.liverpoolfc.com/info/rafael-benitez"
+    },
+    "e2-suarez": {
+      "publisher": "Liverpool FC",
+      "title": "Luis Suarez – Past players",
+      "url": "https://www.liverpoolfc.com/info/luis-suarez"
+    },
+    "e2-sturridge": {
+      "publisher": "Liverpool FC",
+      "title": "Daniel Sturridge – Past players",
+      "url": "https://www.liverpoolfc.com/info/daniel-sturridge"
+    },
+    "e2-coutinho": {
+      "publisher": "Liverpool FC",
+      "title": "Philippe Coutinho – Past players",
+      "url": "https://www.liverpoolfc.com/info/philippe-coutinho"
+    },
+    "e2-henderson": {
+      "publisher": "Liverpool FC",
+      "title": "Jordan Henderson – Past players",
+      "url": "https://www.liverpoolfc.com/info/jordan-henderson"
+    },
+    "e2-carragher": {
+      "publisher": "Liverpool FC",
+      "title": "Jamie Carragher – Past players",
+      "url": "https://www.liverpoolfc.com/info/jamie-carragher"
+    },
+    "e2-skrtel": {
+      "publisher": "Liverpool FC",
+      "title": "Martin Skrtel – Past players",
+      "url": "https://www.liverpoolfc.com/info/martin-skrtel"
+    },
+    "e2-carroll": {
+      "publisher": "Liverpool FC",
+      "title": "Andy Carroll – Past players",
+      "url": "https://www.liverpoolfc.com/info/andy-carroll"
+    },
+    "e2-dalglish2": {
+      "publisher": "Liverpool FC",
+      "title": "Kenny Dalglish (second spell) – Past managers",
+      "url": "https://www.liverpoolfc.com/info/kenny-dalglish-second-spell"
+    },
+    "e2-hodgson": {
+      "publisher": "Liverpool FC",
+      "title": "Roy Hodgson – Past managers",
+      "url": "https://www.liverpoolfc.com/info/roy-hodgson"
+    },
+    "e2-rodgers": {
+      "publisher": "Liverpool FC",
+      "title": "Brendan Rodgers – Past managers",
+      "url": "https://www.liverpoolfc.com/info/brendan-rodgers"
+    },
+    "e2-arsenal-5-1": {
+      "publisher": "Liverpool FC",
+      "title": "Watch classic highlights: Liverpool 5-1 Arsenal (2014)",
+      "url": "https://www.liverpoolfc.com/news/watch-classic-highlights-liverpool-5-1-arsenal-2014"
+    },
+    "e2-fulham-2-3": {
+      "publisher": "Liverpool FC",
+      "title": "Classic Highlights: Fulham 2-3 Liverpool (2014)",
+      "url": "https://www.liverpoolfc.com/news/classic-highlights-fulham-2-3-liverpool-2014"
+    },
+    "e2-gerrard": {
+      "publisher": "Liverpool FC",
+      "title": "Steven Gerrard – Past players",
+      "url": "https://www.liverpoolfc.com/info/steven-gerrard"
+    },
+    "e3-lfc-mane": {
+      "publisher": "Liverpool FC",
+      "title": "Sadio Mane – Past Players",
+      "url": "https://www.liverpoolfc.com/sadio-mane"
+    },
+    "e3-lfc-mane-greatest": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool's Greatest - No.19: Sadio Mane",
+      "url": "https://www.liverpoolfc.com/news/liverpools-greatest-no19-sadio-mane"
+    },
+    "e3-lfc-robertson": {
+      "publisher": "Liverpool FC",
+      "title": "Andy Robertson – Past Players",
+      "url": "https://www.liverpoolfc.com/andy-robertson"
+    },
+    "e3-lfc-shaqiri": {
+      "publisher": "Liverpool FC",
+      "title": "Xherdan Shaqiri – Past Players",
+      "url": "https://www.liverpoolfc.com/xherdan-shaqiri"
+    },
+    "e3-lfc-trent": {
+      "publisher": "Liverpool FC",
+      "title": "Trent Alexander-Arnold – Past Players",
+      "url": "https://www.liverpoolfc.com/trent-alexander-arnold"
+    },
+    "e3-lfc-milner": {
+      "publisher": "Liverpool FC",
+      "title": "James Milner – Past Players",
+      "url": "https://www.liverpoolfc.com/james-milner"
+    },
+    "e3-lfc-lovren": {
+      "publisher": "Liverpool FC",
+      "title": "Dejan Lovren – Past Players",
+      "url": "https://www.liverpoolfc.com/dejan-lovren"
+    },
+    "e3-lfc-karius": {
+      "publisher": "Liverpool FC",
+      "title": "Loris Karius – Past Players",
+      "url": "https://www.liverpoolfc.com/loris-karius"
+    },
+    "e3-lfc-klopp": {
+      "publisher": "Liverpool FC",
+      "title": "Jürgen Klopp (2015-2024) – Past Managers",
+      "url": "https://www.liverpoolfc.com/history/past-managers/jurgen-klopp-2015-2024"
+    },
+    "e3-lfc-honours-ucl": {
+      "publisher": "Liverpool FC",
+      "title": "Honours: European Cup / Champions League",
+      "url": "https://www.liverpoolfc.com/history/honours/european-cup-champions-league"
+    },
+    "e3-lfc-honours-league": {
+      "publisher": "Liverpool FC",
+      "title": "Honours: League titles",
+      "url": "https://www.liverpoolfc.com/history/honours/league-titles"
+    },
+    "e3-lfc-honours-cwc": {
+      "publisher": "Liverpool FC",
+      "title": "Honours: FIFA Club World Cup",
+      "url": "https://www.liverpoolfc.com/history/honours/fifa-club-world-cup"
+    },
+    "e3-lfc-honours-uefacup": {
+      "publisher": "Liverpool FC",
+      "title": "Honours: UEFA Cup",
+      "url": "https://www.liverpoolfc.com/history/honours/uefa-cup"
+    },
+    "e3-lfc-kop10-lc": {
+      "publisher": "Liverpool FC",
+      "title": "Kop 10: Liverpool's best League Cup final goals",
+      "url": "https://www.liverpoolfc.com/news/kop-10-liverpools-best-league-cup-final-goals"
+    },
+    "e3-lfc-m-mufc-2018": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool / Manchester United - Premier League - Anfield (16 Dec 2018)",
+      "url": "https://www.liverpoolfc.com/matches/mens-team/liverpool-v-manchester-united-english-premier-league-20181216"
+    },
+    "e3-lfc-m-roma-2018": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool / Roma - Champions League semi-final 1st leg - Anfield (24 Apr 2018)",
+      "url": "https://www.liverpoolfc.com/matches/mens-team/liverpool-v-roma-champions-league-20180424"
+    },
+    "e3-lfc-m-dortmund-2016": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool / Borussia Dortmund - Europa League quarter-final - Anfield (14 Apr 2016)",
+      "url": "https://www.liverpoolfc.com/matches/mens-team/liverpool-v-borussia-dortmund-uefa-europa-league-20160414"
+    },
+    "e3-lfc-m-sevilla-2016": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool / Sevilla - Europa League final - St. Jakob-Park, Basel (18 May 2016)",
+      "url": "https://www.liverpoolfc.com/matches/mens-team/liverpool-v-sevilla-uefa-europa-league-20160518"
+    },
+    "e3-lfc-m-realmadrid-2018": {
+      "publisher": "Liverpool FC",
+      "title": "Real Madrid / Liverpool - Champions League final - NSC Olimpiyskiy, Kyiv (26 May 2018)",
+      "url": "https://www.liverpoolfc.com/matches/mens-team/real-madrid-v-liverpool-champions-league-20180526"
+    },
+    "e3-lfc-m-flamengo-2019": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool / Flamengo - FIFA Club World Cup - Khalifa International Stadium",
+      "url": "https://www.liverpoolfc.com/matches/mens-team/liverpool-v-flamengo-2019-20-fifa-club-world-cup"
+    },
+    "e3-lfc-m-mancity-lc-2016": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool / Manchester City - League Cup final - Wembley Stadium (28 Feb 2016)",
+      "url": "https://www.liverpoolfc.com/matches/mens-team/liverpool-v-manchester-city-english-league-cup-20160228"
+    },
+    "e3-lfc-m-monterrey-2019": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool / CF Monterrey - FIFA Club World Cup - Khalifa International Stadium",
+      "url": "https://www.liverpoolfc.com/matches/mens-team/liverpool-v-cf-monterrey-2019-20-fifa-club-world-cup"
+    },
+    "e4-diaz-info": {
+      "publisher": "Liverpool FC",
+      "title": "Luis Diaz – Past players",
+      "url": "https://www.liverpoolfc.com/info/luis-diaz"
+    },
+    "e4-nunez-info": {
+      "publisher": "Liverpool FC",
+      "title": "Darwin Nunez – Past players",
+      "url": "https://www.liverpoolfc.com/info/darwin-nunez"
+    },
+    "e4-nunez-signing": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool FC complete signing of Darwin Nunez",
+      "url": "https://www.liverpoolfc.com/news/liverpool-fc-complete-signing-darwin-nunez"
+    },
+    "e4-thiago-info": {
+      "publisher": "Liverpool FC",
+      "title": "Thiago Alcantara – Past players",
+      "url": "https://www.liverpoolfc.com/info/thiago-alcantara"
+    },
+    "e4-szoboszlai-contract": {
+      "publisher": "Liverpool FC",
+      "title": "Dominik Szoboszlai signs new long-term Liverpool contract",
+      "url": "https://www.liverpoolfc.com/news/dominik-szoboszlai-signs-new-long-term-liverpool-contract"
+    },
+    "e4-kelleher-info": {
+      "publisher": "Liverpool FC",
+      "title": "Caoimhin Kelleher – Past players",
+      "url": "https://www.liverpoolfc.com/info/caoimhin-kelleher"
+    },
+    "e4-kelleher-moments": {
+      "publisher": "Liverpool FC",
+      "title": "Shootout specialist, penalty prowess and leaving champion: Caoimhin Kelleher's best LFC moments",
+      "url": "https://www.liverpoolfc.com/news/shootout-specialist-penalty-prowess-and-leaving-champion-caoimhin-kellehers-best-lfc-moments"
+    },
+    "e4-slot-info": {
+      "publisher": "Liverpool FC",
+      "title": "Arne Slot – Past managers",
+      "url": "https://www.liverpoolfc.com/info/arne-slot"
+    },
+    "e4-slot-appointed": {
+      "publisher": "Liverpool FC",
+      "title": "Arne Slot to become Liverpool FC's new head coach",
+      "url": "https://www.liverpoolfc.com/news/arne-slot-become-liverpool-fcs-new-head-coach"
+    },
+    "e4-iraola-appointed": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool FC appoint Andoni Iraola as new head coach",
+      "url": "https://www.liverpoolfc.com/news/liverpool-fc-appoint-andoni-iraola-new-head-coach"
+    },
+    "e4-lcf2025-report": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool beaten at Wembley by Newcastle in Carabao Cup final",
+      "url": "https://www.liverpoolfc.com/news/liverpool-beaten-wembley-newcastle-carabao-cup-final"
+    },
+    "e4-spurs-title-report": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool seal Premier League title at Anfield with 5-1 win over Tottenham",
+      "url": "https://www.liverpoolfc.com/news/liverpool-seal-premier-league-title-anfield-5-1-win-over-tottenham"
+    },
+    "e4-title-official": {
+      "publisher": "Liverpool FC",
+      "title": "Official: Liverpool are the 2024-25 Premier League champions",
+      "url": "https://www.liverpoolfc.com/news/official-liverpool-are-2024-25-premier-league-champions"
+    },
+    "e4-ucl2022-report": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool beaten by Real Madrid in Champions League final",
+      "url": "https://www.liverpoolfc.com/news/liverpool-beaten-real-madrid-champions-league-final"
+    },
+    "e4-facup2022-report": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool beat Chelsea on pens to win eighth FA Cup",
+      "url": "https://www.liverpoolfc.com/news/liverpool-beat-chelsea-pens-win-eighth-fa-cup"
+    },
+    "e4-mu70-highlights": {
+      "publisher": "Liverpool FC",
+      "title": "Classic Highlights: Liverpool 7-0 Manchester United - 2023",
+      "url": "https://www.liverpoolfc.com/news/classic-highlights-liverpool-7-0-manchester-united-2023"
+    },
+    "e4-gakpo-agreement": {
+      "publisher": "Liverpool FC",
+      "title": "Liverpool reach agreement for Cody Gakpo transfer",
+      "url": "https://www.liverpoolfc.com/news/liverpool-reach-agreement-cody-gakpo-transfer"
+    },
+    "e4-alisson-wba": {
+      "publisher": "Liverpool FC",
+      "title": "'What a header!' - Alternative commentary on Alisson's West Brom winner",
+      "url": "https://www.liverpoolfc.com/news/what-header-alternative-commentary-alissons-west-brom-winner"
     }
   },
   "questions": [
     {
-      "id": "P01",
-      "mode": "player",
-      "era": "1898–1909",
-      "difficulty": "expert",
-      "prompt": "เซ็นเตอร์ฮาล์ฟยุคบุกเบิกที่ลงเล่นให้ลิเวอร์พูล 341 นัดคือใคร?",
-      "hints": [
-        "เขามาจากสกอตแลนด์",
-        "เขาลงเล่นให้ทีมในช่วงคาบเกี่ยวศตวรรษที่ 19 และ 20",
-        "เขาเป็นกัปตันตอนลิเวอร์พูลคว้าแชมป์ลีกครั้งแรก"
-      ],
-      "answer": "Alex Raisbeck",
-      "aliases": [
-        "อเล็กซ์ เรสเบ็ก",
-        "อเล็กซ์ ไรส์เบ็ค",
-        "Raisbeck"
-      ],
-      "explanation": "ดาวเด่นยุคก่อตั้งรายนี้นำลิเวอร์พูลคว้าแชมป์ลีกฤดูกาล 1900–01",
-      "sourceIds": [
-        "raisbeck",
-        "honours"
-      ]
-    },
-    {
-      "id": "P02",
-      "mode": "player",
-      "era": "1910–1928",
-      "difficulty": "expert",
-      "prompt": "แบ็กขวาคนใดอยู่กับลิเวอร์พูลนาน 18 ปีโดยยิงให้ทีมไม่ได้เลย?",
-      "hints": [
-        "เขาลงเล่นให้ทีมชาติอังกฤษ 5 นัด",
-        "เขาเคยเป็นกัปตันลิเวอร์พูล",
-        "ช่วงอาชีพของเขากับสโมสรคือ 1910–1928"
-      ],
-      "answer": "Ephraim Longworth",
-      "aliases": [
-        "เอฟราอิม ลองเวิร์ธ",
-        "เอฟราอิม ลองเวิร์ท",
-        "Longworth"
-      ],
-      "explanation": "Longworth อยู่ในแนวรับลิเวอร์พูลตั้งแต่ 1910 ถึง 1928 โดยไม่มีประตูให้ทีม",
-      "sourceIds": [
-        "longworth",
-        "longworth-greatest"
-      ]
-    },
-    {
-      "id": "P03",
-      "mode": "player",
-      "era": "1913–1934",
-      "difficulty": "expert",
-      "prompt": "ผู้รักษาประตูชาวเบลฟาสต์ที่เกิดในปี 1893 คนนี้คือใคร?",
-      "hints": [
-        "เขาลงนัดแรกวันขึ้นปีใหม่ ค.ศ. 1913",
-        "เกมประเดิมสนามเขาเก็บคลีนชีตในเกมเสมอนิวคาสเซิล 0–0",
-        "หลังลงนัดที่ 468 ให้หงส์แดง เขาไปรับบทผู้เล่นควบผู้จัดการกับ Belfast Celtic"
-      ],
-      "answer": "Elisha Scott",
-      "aliases": [
-        "เอลิชา สกอตต์",
-        "เอลิชา สก็อตต์",
-        "เอลิชา สกอต",
-        "Elisha"
-      ],
-      "explanation": "Scott ประเดิมสนามที่นิวคาสเซิลและลงเล่นนัดสุดท้ายให้ลิเวอร์พูลในปี 1934",
-      "sourceIds": [
-        "scott",
-        "scott-birth"
-      ]
-    },
-    {
-      "id": "P04",
-      "mode": "player",
-      "era": "1920s–1930s",
-      "difficulty": "expert",
-      "prompt": "กองหน้าคนไหนยิงให้ลิเวอร์พูล 159 ประตูเฉพาะที่แอนฟิลด์?",
-      "hints": [
-        "เขาเล่นให้สโมสรในยุคก่อนสงครามโลกครั้งที่สอง",
-        "เขาลงเล่นให้ทีม 377 นัด",
-        "ยอดรวมในทุกรายการอยู่ที่ 241 ประตู"
-      ],
-      "answer": "Gordon Hodgson",
-      "aliases": [
-        "กอร์ดอน ฮอดจ์สัน",
-        "กอร์ดอน ฮอดจ์ซัน"
-      ],
-      "explanation": "จาก 241 ประตูของ Hodgson มี 159 ประตูที่แอนฟิลด์ตามสถิติสโมสร",
-      "sourceIds": [
-        "hodgson",
-        "hodgson-home"
-      ]
-    },
-    {
-      "id": "P05",
-      "mode": "player",
-      "era": "1940s–1950s",
-      "difficulty": "expert",
-      "prompt": "กองหน้าที่ลิเวอร์พูลทุ่มค่าตัวเป็นสถิติสโมสรเพื่อซื้อตัวในปี 1946 คือใคร?",
-      "hints": [
-        "เขาย้ายมาจาก Newcastle United",
-        "เขาเป็นส่วนหนึ่งของทีมแชมป์ลีกฤดูกาล 1946–47",
-        "ภาพของเขาปรากฏบนปกอัลบั้ม Sgt. Pepper’s Lonely Hearts Club Band ของ The Beatles"
-      ],
-      "answer": "Albert Stubbins",
-      "aliases": [
-        "อัลเบิร์ต สตับบินส์",
-        "อัลเบิร์ต สตับบิ้นส์",
-        "Stubbins"
-      ],
-      "explanation": "Stubbins ย้ายจากนิวคาสเซิลมาสู่ลิเวอร์พูลช่วงหลังสงครามและมีภาพบนปกอัลบั้มดังกล่าว",
-      "sourceIds": [
-        "stubbins",
-        "stubbins-cover"
-      ]
-    },
-    {
-      "id": "P06",
-      "mode": "player",
-      "era": "1946–1960",
-      "difficulty": "expert",
-      "prompt": "นักเตะสกอตคนใดทำ 228 ประตูจาก 534 นัดให้ลิเวอร์พูล?",
-      "hints": [
-        "เขาได้แชมป์ลีกฤดูกาล 1946–47",
-        "เขายิงในรอบก่อนรองและรอบรองของ FA Cup เส้นทางสู่ชิงปี 1950",
-        "แฟนบอลเรียกทีมยุคนั้นว่า Liddellpool ตามชื่อเขา"
-      ],
-      "answer": "Billy Liddell",
-      "aliases": [
-        "บิลลี ลิดเดลล์",
-        "บิลลี่ ลิดเดลล์",
-        "บิลลี ลิดเดล",
-        "Liddell"
-      ],
-      "explanation": "Liddell เป็นตัวรุกคนสำคัญของลิเวอร์พูลหลังสงครามและมีสถิติลงสนาม 534 นัด",
-      "sourceIds": [
-        "liddell",
-        "appearances"
-      ]
-    },
-    {
-      "id": "P07",
-      "mode": "player",
-      "era": "1960–1978",
-      "difficulty": "expert",
-      "prompt": "ใครประเดิมทีมชุดใหญ่ลิเวอร์พูลในฐานะตัวจริงเมื่อเดือนเมษายน 1960?",
-      "hints": [
-        "คู่แข่งนัดประเดิมสนามคือ Bristol Rovers",
-        "เขาสร้างชื่อในตำแหน่งปีก ก่อนขยับมาเล่นในแดนกลาง",
-        "เขาลงเล่นให้ลิเวอร์พูล 857 นัดรวมทุกรายการ"
-      ],
-      "answer": "Ian Callaghan",
-      "aliases": [
-        "เอียน คัลลาแกน",
-        "เอียน คัลลาแฮน",
-        "เอียน คัลลาฮาน",
-        "Callaghan"
-      ],
-      "explanation": "Callaghan เริ่มอาชีพกับทีมชุดใหญ่ในปี 1960 และลงเล่นรวม 857 นัดตามสถิติสโมสร",
-      "sourceIds": [
-        "callaghan",
-        "appearances"
-      ]
-    },
-    {
-      "id": "P08",
-      "mode": "player",
-      "era": "1957–1969",
-      "difficulty": "expert",
-      "prompt": "แบ็กซ้ายคนไหนช่วยให้ลิเวอร์พูลได้แชมป์ FA Cup ครั้งแรกทั้งที่บาดเจ็บตั้งแต่ต้นเกม?",
-      "hints": [
-        "เกมนั้นเล่นที่เวมบลีย์ในปี 1965",
-        "คู่แข่งคือลีดส์ ยูไนเต็ด",
-        "เขาเปิดบอลให้ Roger Hunt ทำประตูขึ้นนำในช่วงต่อเวลา"
-      ],
-      "answer": "Gerry Byrne",
-      "aliases": [
-        "เจอร์รี เบิร์น",
-        "เจอร์รี่ เบิร์น",
-        "เจอร์รี เบิร์นส์",
-        "Byrne"
-      ],
-      "explanation": "Byrne เล่นต่อหลังบาดเจ็บที่ไหปลาร้าและมีส่วนสร้างประตูแรกในนัดชิง",
-      "sourceIds": [
-        "byrne",
-        "byrne-final"
-      ]
-    },
-    {
-      "id": "P09",
-      "mode": "player",
-      "era": "1963–1975",
-      "difficulty": "expert",
-      "prompt": "กองหลังคนใดทำ 61 ประตูจาก 549 นัดให้ลิเวอร์พูล?",
-      "hints": [
-        "เขาขึ้นมาจากทีมเยาวชนของสโมสร",
-        "เขาประเดิมสนามกับ West Bromwich Albion ในเดือนมีนาคม 1963",
-        "เขาลงหลักที่แบ็กขวาและได้แชมป์ UEFA Cup ปี 1973"
-      ],
-      "answer": "Chris Lawler",
-      "aliases": [
-        "คริส ลอว์เลอร์",
-        "คริส ลอว์เล่อร์",
-        "Lawler"
-      ],
-      "explanation": "Lawler ทำประตูได้มากสำหรับกองหลัง และลงสนามให้สโมสร 549 นัด",
-      "sourceIds": [
-        "lawler",
-        "appearances"
-      ]
-    },
-    {
-      "id": "P10",
-      "mode": "player",
-      "era": "1961–1971",
-      "difficulty": "expert",
-      "prompt": "กองหลังผู้เป็นต้นแบบตอน Bill Shankly ทดลองชุดแข่งแดงทั้งชุดคือใคร?",
-      "hints": [
-        "เขาย้ายจาก Dundee United ในเดือนกรกฎาคม 1961",
-        "ฉายาของเขาคือ Rowdy",
-        "ตอนอำลาทีมในฐานะผู้เล่น เขาลงให้สโมสรไปแล้ว 454 นัด"
-      ],
-      "answer": "Ron Yeats",
-      "aliases": [
-        "รอน เยตส์",
-        "รอน ยีตส์",
-        "รอน เยตซ์",
-        "Yeats"
-      ],
-      "explanation": "Yeats เป็นกองหลังคนสำคัญของการสร้างทีมยุค Shankly และถูกเลือกให้ลองชุดแดงทั้งชุด",
-      "sourceIds": [
-        "yeats"
-      ]
-    },
-    {
       "id": "P11",
       "mode": "player",
-      "era": "1970s–1980s",
-      "difficulty": "expert",
-      "prompt": "ใครลงเป็นตัวสำรองให้ลิเวอร์พูล 62 นัดจากการลงเล่นรวม 154 นัด?",
+      "era": "2004–2009",
+      "difficulty": "hard",
+      "prompt": "กองกลางคนนี้ย้ายมาจาก Real Sociedad ในปี 2004 และยิงประตูจากในแดนตัวเองได้ถึงสองครั้งในเสื้อ Liverpool เขาคือใคร?",
       "hints": [
-        "เขาได้ลงตัวจริงให้ลิเวอร์พูล 92 นัด",
-        "แฟนบอลรู้จักเขาในฉายา Supersub",
-        "เขาลงจากม้านั่งมายิงประตูสำคัญใส่ Saint-Étienne ในเดือนมีนาคม 1977"
+        "มาถึง Anfield พร้อมเพื่อนร่วมชาติ Luis Garcia ในซัมเมอร์แรกของ Benítez",
+        "ในนัดชิงที่ Istanbul เขายิงลูกจุดโทษไม่เข้า แต่ตามซ้ำเข้าไปตีเสมอ 3–3",
+        "ประตูจากแดนตัวเองเกิดขึ้นที่ Luton ใน FA Cup และที่ Anfield ใส่ Newcastle"
       ],
-      "answer": "David Fairclough",
+      "answer": "Xabi Alonso",
       "aliases": [
-        "เดวิด แฟร์คลัฟ",
-        "เดวิด แฟร์คลัฟฟ์",
-        "Fairclough"
+        "Alonso",
+        "ชาบี อลอนโซ",
+        "ซาบี อลอนโซ",
+        "Xabi"
       ],
-      "explanation": "ประตูที่แอนฟิลด์กับ Saint-Étienne ทำให้ฉายา Supersub ติดตัว Fairclough",
+      "explanation": "Xabi Alonso ยิงจากแดนตัวเองใส่ Luton Town (FA Cup) และ Newcastle United (ลีก) ก่อนย้ายไป Real Madrid ในปี 2009",
       "sourceIds": [
-        "fairclough",
-        "fairclough-goal"
+        "e1-lfc-alonso"
       ]
     },
     {
       "id": "P12",
       "mode": "player",
-      "era": "1984–1995",
-      "difficulty": "expert",
-      "prompt": "กองกลางคนใดลง 292 นัดให้ลิเวอร์พูลหลังย้ายมาในยุค 1980?",
+      "era": "2005–2008",
+      "difficulty": "hard",
+      "prompt": "กองหน้าร่างสูงคนนี้ต้องลงเล่นถึง 19 นัดกว่าจะยิงประตูแรกให้ Liverpool ได้ แต่ต่อมาทำ 'แฮตทริกสมบูรณ์แบบ' ใส่ Arsenal เขาคือใคร?",
       "hints": [
-        "เขาเป็นทีมชาติเดนมาร์ก",
-        "เขาเคยร่วมทีมกับ Johan Cruyff ที่ Ajax",
-        "ลิเวอร์พูลเซ็นเขาก่อนฤดูกาล 1984–85"
+        "Benítez ซื้อมาจาก Southampton ในซัมเมอร์ปี 2005",
+        "ประตูแรกเป็นลูกเบียดเฉียดๆ ใส่ Wigan ที่ Anfield เดือนธันวาคม 2005",
+        "แฮตทริกเท้าซ้าย เท้าขวา และหัว ในเกมชนะ Arsenal 4–1 เดือนมีนาคม 2007"
       ],
-      "answer": "Jan Mølby",
+      "answer": "Peter Crouch",
       "aliases": [
-        "ยาน โมลบี้",
-        "ยาน โมลบี",
-        "แจน โมลบี้",
-        "Molby"
+        "Crouch",
+        "ปีเตอร์ เคร้าช์",
+        "เคร้าช์",
+        "Crouchy"
       ],
-      "explanation": "Mølby เคยเป็นแชมป์ลีกกับ Ajax ก่อนย้ายมาเล่นให้ลิเวอร์พูล",
+      "explanation": "Peter Crouch ยิงครบเท้าซ้าย เท้าขวา และหัว ในเกมถล่ม Arsenal 4–1 เมื่อมีนาคม 2007",
       "sourceIds": [
-        "molby",
-        "molby-ajax"
+        "e1-lfc-crouch"
       ]
     },
     {
       "id": "P13",
       "mode": "player",
-      "era": "1981–1994",
-      "difficulty": "expert",
-      "prompt": "กองกลางไอร์แลนด์คนใดได้แชมป์ลีกสูงสุด 6 ครั้งกับลิเวอร์พูลในช่วงปี 1981–1990?",
+      "era": "2005–2013",
+      "difficulty": "hard",
+      "prompt": "ผู้รักษาประตูคนนี้เซฟจุดโทษ West Ham ได้ 3 จาก 4 ลูกในนัดชิง FA Cup 2006 และคว้ารางวัล Golden Glove ของพรีเมียร์ลีกสามปีติด เขาคือใคร?",
       "hints": [
-        "เขาอยู่ในชุดแชมป์ European Cup ปี 1984",
-        "เขาได้แชมป์ FA Cup ทั้งปี 1986 และ 1989",
-        "เขายิงสองประตูในนัดชิง League Cup ปี 1982 ที่ชนะ Tottenham 3–1 หลังต่อเวลา"
+        "Benítez เซ็นมาในเดือนกรกฎาคม 2005 แม้ผู้รักษาประตูคนเดิมเพิ่งเป็นฮีโร่ที่ Istanbul",
+        "เกมเดบิวต์คือรอบคัดเลือก Champions League พบ TNS",
+        "พ่อของเขาเคยเฝ้าเสาให้ Atlético Madrid และเคยลงเล่นนัดชิงถ้วยยุโรปเช่นกัน"
       ],
-      "answer": "Ronnie Whelan",
+      "answer": "Pepe Reina",
       "aliases": [
-        "รอนนี วีแลน",
-        "รอนนี่ วีแลน",
-        "รอนนี วีแลนน์",
-        "Whelan"
+        "Reina",
+        "เปเป้ เรย์น่า",
+        "José Reina",
+        "เรย์น่า"
       ],
-      "explanation": "Whelan ยิงทั้งลูกตีเสมอและลูกขึ้นนำในนัดชิง League Cup ปี 1982",
+      "explanation": "Pepe Reina เซฟจุดโทษ 3 ใน 4 ลูกในนัดชิง FA Cup 2006 และได้ Golden Glove เป็นปีที่สามติดต่อกันในฤดูกาล 2007–08",
       "sourceIds": [
-        "whelan",
-        "league-82"
+        "e1-lfc-reina"
       ]
     },
     {
       "id": "P14",
       "mode": "player",
-      "era": "1999–2001",
-      "difficulty": "expert",
-      "prompt": "ผู้รักษาประตูคนใดลง 103 นัดให้ลิเวอร์พูลในยุค Gérard Houllier?",
+      "era": "2007–2011",
+      "difficulty": "hard",
+      "prompt": "กองหน้าค่าตัวสถิติสโมสรราว 20 ล้านปอนด์ในปี 2007 ที่ยิงในลีก 24 ประตูในซีซั่นแรก มากที่สุดสำหรับนักเตะต่างชาติในซีซั่นแรกในอังกฤษ เขาคือใคร?",
       "hints": [
-        "เขาย้ายจาก Vitesse Arnhem ในปี 1999",
-        "เขาอยู่ในทีมที่ได้แชมป์บอลถ้วยสามรายการในฤดูกาล 2000–01",
-        "เขาย้ายออกไปเล่นให้ Real Sociedad"
+        "เขาได้เสื้อหมายเลขที่ Robbie Fowler เคยใส่",
+        "ประตูแรกอย่างเป็นทางการคือการเร่งสปีดเข้าไปยิงใส่ Chelsea ที่ Anfield",
+        "ก่อนย้ายมาเคยเขียนข้อความ 'We'll Never Walk Alone' ไว้ด้านในปลอกแขนกัปตัน"
       ],
-      "answer": "Sander Westerveld",
+      "answer": "Fernando Torres",
       "aliases": [
-        "ซานเดอร์ เวสเตอร์เฟลด์",
-        "ซานเดอร์ เวสเตอร์เวลด์",
-        "ซานเดอร์ เวสเตอร์เฟลท์",
-        "Westerveld"
+        "Torres",
+        "เฟร์นันโด ตอร์เรส",
+        "ตอร์เรส",
+        "El Niño"
       ],
-      "explanation": "Westerveld เฝ้าเสาในฤดูกาลทริปเปิลแชมป์บอลถ้วย ก่อนย้ายไปสเปนปลายปี 2001",
+      "explanation": "Fernando Torres ยิง 24 ประตูในลีกฤดูกาล 2007–08 แซงสถิติของ Ruud van Nistelrooy",
       "sourceIds": [
-        "westerveld"
+        "e1-lfc-torres"
       ]
     },
     {
       "id": "P15",
       "mode": "player",
-      "era": "2000–2005",
+      "era": "2007–2010",
       "difficulty": "expert",
-      "prompt": "ใครลงตัวจริงครบหกเกมรอบน็อกเอาต์ Champions League 2004–05 ก่อนนัดชิง แต่ไม่ได้ลงในนัดชิง?",
+      "prompt": "ปีกคนนี้เคยลงเล่นฝั่งตรงข้ามกับ Liverpool ในนัดชิง FA Cup 2006 ก่อนย้ายมาอยู่ Anfield ในปีถัดมา เขาคือใคร?",
       "hints": [
-        "เขาเป็นชาวโครเอเชีย",
-        "เขาเล่นกองกลางและเซ็นเตอร์แบ็กได้",
-        "เขาย้ายจาก Dinamo Zagreb มาร่วมทีมกลางฤดูกาล 2000–01"
+        "เดบิวต์ในรอบคัดเลือก Champions League พบ Toulouse เดือนสิงหาคม 2007",
+        "ประตูแรกของเขาเป็นการเลี้ยงเดี่ยวเข้าไปยิงในเกมชนะ Reading 4–2 ใน League Cup",
+        "ซีซั่น 2009–10 เขาทำแฮตทริกใส่ Burnley ก่อนย้ายไป Chelsea"
       ],
-      "answer": "Igor Bišćan",
+      "answer": "Yossi Benayoun",
       "aliases": [
-        "อิกอร์ บิสคาน",
-        "อิกอร์ บิชคาน",
-        "บิสคาน",
-        "Biscan"
+        "Benayoun",
+        "โยสซี่ เบนายูน",
+        "เบนายูน",
+        "Yossi"
       ],
-      "explanation": "Bišćan ลงตัวจริงตลอดรอบน็อกเอาต์ก่อนนัดชิง และจบนัดชิงในฐานะตัวสำรองที่ไม่ได้ลง",
+      "explanation": "Yossi Benayoun เคยอยู่ West Ham ในนัดชิง FA Cup 2006 ก่อนย้ายมา Liverpool ในปี 2007 และยิงไป 29 ประตู",
       "sourceIds": [
-        "biscan"
+        "e1-lfc-benayoun"
       ]
     },
     {
       "id": "P16",
       "mode": "player",
-      "era": "1999–2006",
-      "difficulty": "expert",
-      "prompt": "กองหลังคนใดลง 141 นัดและยิง 1 ประตูให้หงส์แดง?",
+      "era": "2004–2006",
+      "difficulty": "hard",
+      "prompt": "กองหน้าค่าตัวสถิติสโมสร 14 ล้านปอนด์ในปี 2004 ขาหักในเดือนตุลาคมปีเดียวกัน แต่ฟื้นกลับมายิงจุดโทษในดวลจุดโทษที่ Istanbul ได้ทัน เขาคือใคร?",
       "hints": [
-        "เขาย้ายจาก Laval ในยุค Gérard Houllier",
-        "เขาเคยถูกยืมตัวไปเล่นให้ Lens",
-        "ลิเวอร์พูลขายเขาให้ Charlton Athletic ในปี 2006"
+        "เป็นนักเตะที่ Houllier เป็นคนดึงมา แต่มาถึงหลัง Houllier พ้นตำแหน่งไปแล้ว",
+        "ขาหักในเกมเยือน Blackburn Rovers",
+        "เกมสุดท้ายของเขาคือนัดชิง FA Cup 2006 ซึ่งเขายิงได้หนึ่งประตู"
       ],
-      "answer": "Djimi Traoré",
+      "answer": "Djibril Cissé",
       "aliases": [
-        "จิมี ตราโอเร",
-        "จิมี่ ตราโอเร่",
-        "ฌิมี ตราโอเร",
-        "ฌิมี ตราโอเร่"
+        "Cisse",
+        "Cissé",
+        "จิบริล ซิสเซ่",
+        "ซิสเซ่"
       ],
-      "explanation": "Traoré เล่นได้ทั้งแบ็กซ้ายและเซ็นเตอร์แบ็ก ก่อนย้ายไปชาร์ลตันในปี 2006",
+      "explanation": "Djibril Cissé ยิงจุดโทษในดวลที่ Istanbul และยิงในนัดชิง FA Cup 2006 ซึ่งเป็นเกมสุดท้ายของเขากับ Liverpool",
       "sourceIds": [
-        "traore"
+        "e1-lfc-cisse"
       ]
     },
     {
       "id": "P17",
       "mode": "player",
-      "era": "2002–2005",
+      "era": "2008–2010",
       "difficulty": "expert",
-      "prompt": "กองหน้าคนไหนประเดิมสนามให้ลิเวอร์พูลในฐานะตัวสำรองที่คัมป์นู เดือนมีนาคม 2002?",
+      "prompt": "แบ็กซ้ายทีมชาติอิตาลีคนนี้ยิงประตูช่วงท้ายเกมในสัปดาห์เดียวกับที่ Liverpool ยิงสี่ประตูใส่ทั้ง Real Madrid และ Manchester United เขาคือใคร?",
       "hints": [
-        "เขาเป็นกองหน้าทีมชาติเช็ก",
-        "เขายิง 5 ประตูในยูโร 2004",
-        "เขาลงเล่นให้ลิเวอร์พูล 108 นัดก่อนย้ายไป Aston Villa"
+        "ย้ายมาจาก Udinese ในเดือนกรกฎาคม 2008",
+        "ถูกซื้อมาแทนแบ็กซ้ายชาวนอร์เวย์ที่ย้ายออกไป",
+        "เสียตำแหน่งให้ Emiliano Insua และย้ายไป Napoli ในเดือนมกราคม 2010"
       ],
-      "answer": "Milan Baroš",
+      "answer": "Andrea Dossena",
       "aliases": [
-        "มิลาน บารอส",
-        "มิลาน บาโรช",
-        "มิลาน บารอช",
-        "Baros"
+        "Dossena",
+        "อันเดรีย ดอสเซน่า",
+        "ดอสเซน่า"
       ],
-      "explanation": "Baroš ประเดิมสนามในเกมยุโรปที่บาร์เซโลนาและยิงรวม 27 ประตูให้ลิเวอร์พูล",
+      "explanation": "Andrea Dossena ยิงสองประตูให้ Liverpool ทั้งคู่เป็นประตูท้ายเกมที่ถล่ม Real Madrid 4–0 และ Manchester United 4–1",
       "sourceIds": [
-        "baros"
+        "e1-lfc-dossena"
       ]
     },
     {
       "id": "P18",
       "mode": "player",
-      "era": "2001–2002",
-      "difficulty": "expert",
-      "prompt": "นักเตะคนไหนอยากได้เสื้อเบอร์ 77 ให้ลิเวอร์พูล แต่สุดท้ายสวมเบอร์ 37?",
+      "era": "2001–2008",
+      "difficulty": "hard",
+      "prompt": "ผู้เล่นฝั่งซ้ายคนนี้ยิงประตูได้ภายในหนึ่งนาทีแรกของนัดชิง League Cup 2005 และเป็นคนจ่ายให้ Gerrard โหม่งที่ Istanbul เขาคือใคร?",
       "hints": [
-        "เขาเป็นนักเตะฟินแลนด์",
-        "เขาเคยได้แชมป์ Champions League ก่อนมาลิเวอร์พูล",
-        "เขาย้ายฟรีมาจาก Barcelona ในปี 2001"
+        "ย้ายมาจาก Monaco ก่อนฤดูกาล 2001–02",
+        "แฟนๆ ร้องเพลง 'I want to know how you scored that goal' ให้เขา",
+        "เขายิงจุดโทษไม่เข้าในดวลที่ Istanbul และย้ายไป Roma ในปี 2008"
       ],
-      "answer": "Jari Litmanen",
+      "answer": "John Arne Riise",
       "aliases": [
-        "ยารี ลิตมาเนน",
-        "ยารี่ ลิตมาเน่น",
-        "จารี ลิตมาเนน",
-        "Litmanen"
+        "Riise",
+        "จอห์น อาร์เน่ รีเซ่",
+        "รีเซ่",
+        "JAR"
       ],
-      "explanation": "Litmanen เล่าเรื่องเบอร์ 37 ของตัวเองในบทสัมภาษณ์กับสโมสร",
+      "explanation": "John Arne Riise ยิงในนาทีแรกของนัดชิง League Cup 2005 กับ Chelsea และจ่ายให้ Gerrard ทำประตูแรกในนัดชิงที่ Istanbul",
       "sourceIds": [
-        "litmanen",
-        "litmanen-shirt",
-        "litmanen-signing"
+        "e1-lfc-riise"
       ]
     },
     {
-      "id": "M01",
-      "mode": "match",
-      "era": "1973",
-      "difficulty": "expert",
-      "prompt": "ใครโหม่งให้ลิเวอร์พูลนำ 3–0 ใน UEFA Cup นัดชิงเลกแรกปี 1973?",
+      "id": "P31",
+      "mode": "player",
+      "era": "2011–2014",
+      "difficulty": "hard",
+      "prompt": "กองหน้าคนนี้ย้ายมาในวันปิดตลาดเดือนมกราคม 2011 เป็นนักเตะใหม่รายใหญ่คนแรกในยุคที่ Kenny Dalglish กลับมาคุมทีม และยิงในลีกไป 31 ประตูในฤดูกาล 2013–14 เขาคือใคร?",
       "hints": [
-        "เกมเล่นที่แอนฟิลด์",
-        "เกมนี้อยู่ในยุคของ Bill Shankly",
-        "Kevin Keegan ยิงสองประตูแรกก่อนที่กองหลังคนนี้จะยิงปิดสกอร์"
+        "ใส่เสื้อหมายเลข 7 ของลิเวอร์พูลอยู่ราวสามปีครึ่ง",
+        "ย้ายมาจากสโมสรในเนเธอร์แลนด์ และเคยยิงสี่ประตูในเกมเดียวใส่ Norwich City",
+        "ทีมชาติอุรุกวัย ก่อนย้ายไป Barcelona ในปี 2014"
       ],
-      "answer": "Larry Lloyd",
+      "answer": "Luis Suárez",
       "aliases": [
-        "แลร์รี ลอยด์",
-        "แลร์รี่ ลอยด์",
-        "Lloyd"
+        "Luis Suarez",
+        "Suárez",
+        "Suarez",
+        "หลุยส์ ซัวเรซ",
+        "ซัวเรซ"
       ],
-      "explanation": "ลูกโหม่งของ Lloyd ทำให้ลิเวอร์พูลชนะเลกแรก 3–0 ก่อนคว้าแชมป์ด้วยสกอร์รวม 3–2",
+      "explanation": "Luis Suárez ย้ายจาก Ajax มาในเดือนมกราคม 2011 และยิงในลีก 31 ประตูในฤดูกาล 2013–14 ก่อนย้ายไป Barcelona ในเดือนกรกฎาคม 2014",
       "sourceIds": [
-        "uefa-cup"
+        "e2-suarez"
       ]
     },
     {
-      "id": "M02",
-      "mode": "match",
-      "era": "1976",
-      "difficulty": "expert",
-      "prompt": "ใครลงจากม้านั่งมายิง 2–2 ใน UEFA Cup นัดชิงเลกแรกปี 1976?",
+      "id": "P32",
+      "mode": "player",
+      "era": "2013–2019",
+      "difficulty": "hard",
+      "prompt": "กองหน้าเท้าซ้ายคนนี้ย้ายมาในเดือนมกราคม 2013 ยิงประตูได้ภายในเจ็ดนาทีของเกมเดบิวต์ และยิงในลีก 21 ประตูในฤดูกาล 2013–14 ซึ่งเป็นรองแค่เพื่อนร่วมทีมคนเดียวในลีก เขาคือใคร?",
       "hints": [
-        "ลิเวอร์พูลตาม 0–2 ที่แอนฟิลด์",
-        "คู่แข่งคือ Club Brugge",
-        "Ray Kennedy ยิงลูกแรกและ Kevin Keegan ยิงลูกที่สามให้ลิเวอร์พูล"
+        "เป็นทีมชาติอังกฤษ ยิงให้ลิเวอร์พูลรวม 67 ประตู",
+        "เป็นคนยิงประตูแรกในนัดชิง Europa League ปี 2016",
+        "ย้ายมาจาก Chelsea และอยู่กับทีมจนได้แชมป์ยุโรปในปี 2019"
       ],
-      "answer": "Jimmy Case",
+      "answer": "Daniel Sturridge",
       "aliases": [
-        "จิมมี เคส",
-        "จิมมี่ เคส",
-        "Case"
+        "Sturridge",
+        "Studge",
+        "แดเนียล สเตอร์ริดจ์",
+        "สเตอร์ริดจ์"
       ],
-      "explanation": "Case ยิงคั่นระหว่างประตูของ Kennedy และ Keegan ในเกมที่ลิเวอร์พูลพลิกชนะ 3–2",
+      "explanation": "Daniel Sturridge ย้ายจาก Chelsea มาในเดือนมกราคม 2013 และยิงในลีก 21 ประตูในฤดูกาล 2013–14 เป็นรองแค่ Luis Suárez",
       "sourceIds": [
-        "uefa-cup",
-        "brugge-uefa",
-        "brugge-lfc"
+        "e2-sturridge"
       ]
     },
     {
-      "id": "M03",
-      "mode": "match",
-      "era": "2001",
-      "difficulty": "expert",
-      "prompt": "นักเตะคนใดทำเข้าประตูตัวเองเป็นโกลเดนโกลใน UEFA Cup นัดชิงปี 2001?",
+      "id": "P33",
+      "mode": "player",
+      "era": "2013–2018",
+      "difficulty": "hard",
+      "prompt": "เพลย์เมกเกอร์ชาวบราซิลคนนี้ย้ายมาในเดือนมกราคม 2013 ได้เสื้อหมายเลข 10 เดบิวต์ในฐานะตัวสำรองเจอ West Bromwich Albion และยิงประตูแรกในเกมที่ได้ลงตัวจริงครั้งแรกเจอ Swansea City เขาคือใคร?",
       "hints": [
-        "เขาลงเล่นให้ Alavés",
-        "เกมเล่นที่ดอร์ทมุนด์และจบ 5–4",
-        "บอลมาจากลูกฟรีคิกของ Gary McAllister"
+        "เคยเล่นให้ Vasco da Gama และเคยไปยืมตัวอยู่กับ Espanyol",
+        "ยิงตีเสมอในนัดชิง League Cup ปี 2016 ที่แพ้จุดโทษ",
+        "ย้ายมาจาก Inter และถูกขายให้ Barcelona ในเดือนมกราคม 2018"
       ],
-      "answer": "Delfí Geli",
+      "answer": "Philippe Coutinho",
       "aliases": [
-        "เดลฟี เกลี",
-        "เดลฟี่ เกลี่",
-        "เดลฟี เคลี",
-        "เดลฟี เจลี",
-        "Geli"
+        "Coutinho",
+        "Phil Coutinho",
+        "ฟิลิปเป้ คูตินโญ่",
+        "คูตินโญ่"
       ],
-      "explanation": "Geli โหม่งเปลี่ยนทางเข้าประตูตัวเองในช่วงต่อเวลา ส่งแชมป์ให้ลิเวอร์พูลด้วยกฎโกลเดนโกล",
+      "explanation": "Philippe Coutinho ย้ายจาก Internazionale มาในเดือนมกราคม 2013 และย้ายไป Barcelona ในเดือนมกราคม 2018 หลังลงเล่น 201 นัด ยิงได้ 54 ประตู",
       "sourceIds": [
-        "uefa-cup"
+        "e2-coutinho"
       ]
     },
     {
-      "id": "M04",
-      "mode": "match",
-      "era": "1965",
-      "difficulty": "expert",
-      "prompt": "ใครยิงประตูชัยนัดชิง FA Cup ครั้งแรกที่ลิเวอร์พูลชนะ?",
+      "id": "P34",
+      "mode": "player",
+      "era": "2011–2023",
+      "difficulty": "hard",
+      "prompt": "มิดฟิลด์ชาวอังกฤษคนนี้ย้ายมาในซัมเมอร์ปี 2011 ตามความต้องการของ Kenny Dalglish ลงเล่นมากที่สุดในทีมตั้งแต่ฤดูกาลแรกและคว้าแชมป์ League Cup ปี 2012 เขาคือใคร?",
       "hints": [
-        "ลิเวอร์พูลเจอ Leeds United",
-        "สกอร์ 0–0 เมื่อครบ 90 นาที",
-        "เขาทำประตูในนาที 111 จากลูกเปิดของ Ian Callaghan"
+        "เคยเป็นรองกัปตันในยุค Brendan Rodgers",
+        "รับปลอกแขนกัปตันต่อจาก Steven Gerrard ในปี 2015",
+        "ย้ายมาจาก Sunderland และย้ายไป Al-Ettifaq ในปี 2023"
       ],
-      "answer": "Ian St John",
+      "answer": "Jordan Henderson",
       "aliases": [
-        "เอียน เซนต์ จอห์น",
-        "เอียน เซนต์จอห์น",
-        "Ian Saint John",
-        "St John"
+        "Henderson",
+        "Hendo",
+        "จอร์แดน เฮนเดอร์สัน",
+        "เฮนเดอร์สัน",
+        "เฮนโด้"
       ],
-      "explanation": "St John ยิงประตูให้ลิเวอร์พูลชนะ 2–1 หลังต่อเวลาในนัดชิงปี 1965",
+      "explanation": "Jordan Henderson ย้ายจาก Sunderland มาในซัมเมอร์ปี 2011 และคว้าแชมป์ League Cup ปี 2012 ในฤดูกาลแรก",
       "sourceIds": [
-        "fa-cup"
+        "e2-henderson"
       ]
     },
     {
-      "id": "M05",
-      "mode": "match",
-      "era": "1986",
-      "difficulty": "expert",
-      "prompt": "ใครยิงประตูให้ลิเวอร์พูลในนัดชิง FA Cup 1986 นอกเหนือจาก Ian Rush?",
+      "id": "P35",
+      "mode": "player",
+      "era": "2012–2013",
+      "difficulty": "hard",
+      "prompt": "กองหลังคนนี้นั่งสำรองในนัดชิง League Cup ปี 2012 แต่กลับมาเป็นตัวจริงในยุค Brendan Rodgers ช่วงกลางฤดูกาล 2012–13 ก่อนแขวนสตั๊ดเมื่อจบฤดูกาลนั้นด้วยการลงเล่นรวม 737 นัด เขาคือใคร?",
       "hints": [
-        "นัดชิงเล่นกับ Everton",
-        "ลิเวอร์พูลตามอยู่เมื่อจบครึ่งแรก",
-        "Kenny Dalglish คุมทีมลิเวอร์พูลในนัดนั้น"
+        "เป็นเด็กท้องถิ่นจาก Bootle และเล่นให้สโมสรเดียวตลอดอาชีพ",
+        "ลงเล่นมากที่สุดเป็นอันดับสองในประวัติศาสตร์สโมสร และลงเล่นเกมยุโรปมากที่สุด",
+        "สวมเสื้อหมายเลข 23 และเป็นคู่หูเซนเตอร์แบ็กกับ Sami Hyypiä ในปี 2005"
       ],
-      "answer": "Craig Johnston",
+      "answer": "Jamie Carragher",
       "aliases": [
-        "เครก จอห์นสตัน",
-        "เครก จอห์นสตั้น",
-        "เคร็ก จอห์นสตัน",
-        "Johnston"
+        "Carragher",
+        "Carra",
+        "เจมี่ คาร์ราเกอร์",
+        "คาร์ราเกอร์"
       ],
-      "explanation": "Johnston ยิงหนึ่งลูกในเกมที่ลิเวอร์พูลพลิกชนะเอฟเวอร์ตัน 3–1 คว้าแชมป์ FA Cup",
+      "explanation": "Jamie Carragher แขวนสตั๊ดเมื่อจบฤดูกาล 2012–13 ด้วยการลงเล่น 737 นัด มากที่สุดเป็นอันดับสองของสโมสร",
       "sourceIds": [
-        "fa-cup"
+        "e2-carragher"
       ]
     },
     {
-      "id": "M06",
-      "mode": "match",
-      "era": "1992",
-      "difficulty": "expert",
-      "prompt": "ลิเวอร์พูลชนะทีมใด 2–0 ในนัดชิง FA Cup ปี 1992?",
+      "id": "P51",
+      "mode": "player",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "นักเตะคนนี้คือใคร? ย้ายมาลิเวอร์พูลช่วงซัมเมอร์ 2016 และกลายเป็นหนึ่งในสามประสานแนวรุกยุค Klopp",
       "hints": [
-        "เกมเล่นที่เวมบลีย์",
-        "นัดชิงแข่งวันที่ 9 พฤษภาคม",
-        "Michael Thomas และ Ian Rush ยิงคนละประตู"
+        "ยิงประตูได้ในนัดเปิดตัวที่ไปเยือน Arsenal ซึ่งลิเวอร์พูลชนะ 4–3",
+        "ยิงประตูตีไข่แตกให้ลิเวอร์พูลในนัดชิง UCL 2018 ที่เคียฟ",
+        "ได้รองเท้าทองคำพรีเมียร์ลีก 2018–19 ร่วมกับ Salah และ Aubameyang ด้วย 22 ประตู"
       ],
-      "answer": "Sunderland",
+      "answer": "Sadio Mané",
       "aliases": [
-        "ซันเดอร์แลนด์",
-        "ซันเดอร์แลน",
-        "Sunderland AFC"
+        "Sadio Mane",
+        "Mané",
+        "Mane",
+        "ซาดิโอ มาเน่",
+        "มาเน่"
       ],
-      "explanation": "ลิเวอร์พูลชนะซันเดอร์แลนด์ 2–0 ที่เวมบลีย์เมื่อ 9 พฤษภาคม 1992",
+      "explanation": "Sadio Mané ย้ายมาจาก Southampton ในซัมเมอร์ 2016 และคว้ารองเท้าทองคำร่วมในฤดูกาล 2018–19 ด้วย 22 ประตู",
       "sourceIds": [
-        "fa-cup"
+        "e3-lfc-mane",
+        "e3-lfc-mane-greatest"
       ]
     },
     {
-      "id": "M07",
-      "mode": "match",
-      "era": "1981",
-      "difficulty": "expert",
-      "prompt": "สนามไหนจัดเกมนัดรีเพลย์ที่ลิเวอร์พูลคว้า League Cup ครั้งแรก?",
+      "id": "P52",
+      "mode": "player",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "นักเตะคนนี้คือใคร? กองหลังที่ย้ายมาแบบเงียบๆ ในปี 2017 แต่จากไปในฐานะตำนานของสโมสร",
       "hints": [
-        "นัดแรกที่เวมบลีย์จบ 1–1 หลังต่อเวลา",
-        "เกมรีเพลย์แข่งวันที่ 1 เมษายน 1981",
-        "เกมรีเพลย์ชนะ 2–1 จากประตูของ Kenny Dalglish กับ Alan Hansen"
+        "เป็นชาวกลาสโกว์ และต่อมาได้เป็นกัปตันทีมชาติ",
+        "ช่วงแรกแทบไม่ได้ลงสนาม ก่อนแจ้งเกิดราวครึ่งทางของฤดูกาลแรก",
+        "ย้ายมาจาก Hull City"
       ],
-      "answer": "Villa Park",
+      "answer": "Andy Robertson",
       "aliases": [
-        "วิลลา พาร์ก",
-        "วิลล่า พาร์ค",
-        "วิลลาพาร์ก"
+        "Andrew Robertson",
+        "Robertson",
+        "แอนดี้ โรเบิร์ตสัน",
+        "โรเบิร์ตสัน",
+        "Robbo"
       ],
-      "explanation": "นัดรีเพลย์จัดที่วิลลาพาร์กเมื่อ 1 เมษายน 1981 และลิเวอร์พูลชนะ 2–1",
+      "explanation": "Andy Robertson ย้ายจาก Hull City มาลิเวอร์พูลในปี 2017 และลงเล่น 36 จาก 38 นัดในฤดูกาลแชมป์ 2019–20",
       "sourceIds": [
-        "league-cup",
-        "league-retro"
+        "e3-lfc-robertson"
       ]
     },
     {
-      "id": "M08",
-      "mode": "match",
-      "era": "1984",
-      "difficulty": "expert",
-      "prompt": "ใครยิงประตูเดียวใน League Cup นัดชิงรีเพลย์ปี 1984?",
+      "id": "P53",
+      "mode": "player",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "นักเตะคนนี้คือใคร? ปีกทีมชาติสวิตเซอร์แลนด์ที่ย้ายมาในซัมเมอร์ 2018",
       "hints": [
-        "เกมแรกที่เวมบลีย์เสมอ 0–0",
-        "คู่แข่งรอบชิงคือ Everton",
-        "ประตูเกิดขึ้นในครึ่งแรกของเกมที่ Maine Road"
+        "สวมเสื้อหมายเลข 23",
+        "ย้ายมาจาก Stoke City",
+        "ลงมาจากม้านั่งสำรองแล้วยิงสองประตูหน้า Kop ช่วยให้ชนะ Manchester United 3–1 ในเดือนธันวาคม 2018"
       ],
-      "answer": "Graeme Souness",
+      "answer": "Xherdan Shaqiri",
       "aliases": [
-        "แกรม ซูเนสส์",
-        "แกรม ซูเนส",
-        "เกรแฮม ซูเนสส์",
-        "Souness"
+        "Shaqiri",
+        "เชอร์ดาน ชากิรี่",
+        "ชากิรี่",
+        "ชาคิรี"
       ],
-      "explanation": "Souness ยิงในเกมรีเพลย์ พาทีมชนะเอฟเวอร์ตัน 1–0 และได้แชมป์รายการนี้สี่ปีติด",
+      "explanation": "Xherdan Shaqiri ลงมาเป็นตัวสำรองและยิงสองประตูช่วยลิเวอร์พูลชนะ Manchester United 3–1 ที่แอนฟิลด์เมื่อ 16 ธันวาคม 2018",
       "sourceIds": [
-        "league-84",
-        "league-retro"
+        "e3-lfc-shaqiri",
+        "e3-lfc-m-mufc-2018"
+      ]
+    },
+    {
+      "id": "P54",
+      "mode": "player",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "นักเตะคนนี้คือใคร? เด็กปั้นอะคาเดมีจาก West Derby ที่ขึ้นมาเป็นแบ็กขวาตัวหลักในยุค Klopp",
+      "hints": [
+        "ลงเล่นนัดแรกในทีมชุดใหญ่ในเกมลีกคัพชนะ Tottenham 2–1 เมื่อตุลาคม 2016",
+        "ประตูแรกให้สโมสรคือลูกฟรีคิกในเกมเยือน Hoffenheim",
+        "เป็นคนเตะ 'corner taken quickly' ให้ Origi ยิงในเกมชนะ Barcelona 4–0"
+      ],
+      "answer": "Trent Alexander-Arnold",
+      "aliases": [
+        "Alexander-Arnold",
+        "Trent",
+        "TAA",
+        "เทรนต์ อเล็กซานเดอร์-อาร์โนลด์",
+        "เทรนต์"
+      ],
+      "explanation": "Trent Alexander-Arnold เป็นคนเตะมุมเร็วให้ Divock Origi ยิงประตูที่สี่ในเกมพลิกชนะ Barcelona 4–0 ที่แอนฟิลด์ปี 2019",
+      "sourceIds": [
+        "e3-lfc-trent",
+        "e3-lfc-klopp"
+      ]
+    },
+    {
+      "id": "P55",
+      "mode": "player",
+      "era": "2016–2020",
+      "difficulty": "expert",
+      "prompt": "นักเตะคนนี้คือใคร? ย้ายมาจาก Manchester City ในซัมเมอร์ 2015 และได้เป็นรองกัปตันทันที",
+      "hints": [
+        "ลงเล่นให้ลิเวอร์พูล 332 นัด และคว้าโทรฟี่ใหญ่ 6 รายการ",
+        "เป็นคนแอสซิสต์ให้ Lovren โหม่งประตูชัยเหนือ Dortmund ในยูโรปาลีก 2016",
+        "ทำ 9 แอสซิสต์ใน UCL 2017–18 ซึ่งเป็นสถิติสูงสุดในฤดูกาลเดียว"
+      ],
+      "answer": "James Milner",
+      "aliases": [
+        "Milner",
+        "เจมส์ มิลเนอร์",
+        "มิลเนอร์"
+      ],
+      "explanation": "James Milner ทำ 9 แอสซิสต์ในแชมเปียนส์ลีก 2017–18 ซึ่งเป็นสถิติสูงสุดของรายการในฤดูกาลเดียว",
+      "sourceIds": [
+        "e3-lfc-milner"
+      ]
+    },
+    {
+      "id": "P71",
+      "mode": "player",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "กองหน้าทีมชาติอุรุกวัยคนนี้ย้ายมาจาก Benfica ในซัมเมอร์ 2022 และยิงประตูได้ในนัดทางการนัดแรก เขาคือใคร?",
+      "hints": [
+        "เขาเคยเล่นงานลิเวอร์พูลในฐานะคู่แข่งในแชมเปียนส์ลีกก่อนย้ายมา",
+        "ต่อมาสวมเสื้อหมายเลข 9 และยิง 2 ลูกจากม้านั่งสำรองในเกมพลิกชนะ Newcastle",
+        "ยิงสองประตูช่วงทดเจ็บพาทีมชนะ Brentford ในฤดูกาลคว้าแชมป์ 2024–25 ก่อนย้ายไป Al-Hilal"
+      ],
+      "answer": "Darwin Núñez",
+      "aliases": [
+        "ดาร์วิน นูเญซ",
+        "นูเญซ",
+        "Darwin Nunez",
+        "Nunez",
+        "Núñez"
+      ],
+      "explanation": "Darwin Núñez ย้ายจาก Benfica ปี 2022 ยิงในนัด Community Shield นัดแรก และจบช่วงเวลากับลิเวอร์พูลด้วยแชมป์พรีเมียร์ลีก 2024–25 ก่อนย้ายไป Al-Hilal",
+      "sourceIds": [
+        "e4-nunez-info",
+        "e4-nunez-signing"
+      ]
+    },
+    {
+      "id": "P72",
+      "mode": "player",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "ปีกชาวโคลอมเบียที่ Jürgen Klopp เซ็นเข้ามาช่วงต้นปี 2022 และเล่นให้ลิเวอร์พูลถึงปี 2025 คือใคร?",
+      "hints": [
+        "ลงตัวจริงทั้งสองนัดชิงที่ Wembley ปี 2022 ซึ่งชนะ Chelsea ด้วยการดวลจุดโทษทั้งคู่",
+        "ซัมเมอร์ 2023 เปลี่ยนมาสวมเสื้อหมายเลข 7",
+        "ทำแฮตทริกครึ่งหลังถล่ม Bayer Leverkusen 4–0 ก่อนย้ายไป Bayern Munich"
+      ],
+      "answer": "Luis Díaz",
+      "aliases": [
+        "หลุยส์ ดิอาซ",
+        "ดิอาซ",
+        "Luis Diaz",
+        "Diaz",
+        "Díaz"
+      ],
+      "explanation": "Luis Díaz คว้าครบทุกถ้วยใหญ่ในอังกฤษกับลิเวอร์พูล ทั้งพรีเมียร์ลีก เอฟเอคัพ และลีกคัพ ก่อนย้ายไป Bayern Munich ก่อนฤดูกาล 2025–26",
+      "sourceIds": [
+        "e4-diaz-info"
+      ]
+    },
+    {
+      "id": "P73",
+      "mode": "player",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "expert",
+      "prompt": "มิดฟิลด์ชาวสเปนที่ย้ายมาในเดือนกันยายน 2020 หลังเพิ่งคว้าแชมเปียนส์ลีกกับ Bayern คือใคร?",
+      "hints": [
+        "นัดเปิดตัวลงมาครึ่งหลังที่ Chelsea และจ่ายบอลสำเร็จ 75 ครั้งในครึ่งเดียว",
+        "เจ็บตอนวอร์มอัปจนพลาดนัดชิง Carabao Cup กับ Chelsea เดือนกุมภาพันธ์ 2022",
+        "กลับมายิงจุดโทษเข้าในการดวลจุดโทษ 6–5 นัดชิง FA Cup ปีเดียวกัน ก่อนแขวนสตั๊ดปี 2024"
+      ],
+      "answer": "Thiago Alcântara",
+      "aliases": [
+        "เตียโก้ อัลคันทารา",
+        "เตียโก้",
+        "Thiago",
+        "Thiago Alcantara"
+      ],
+      "explanation": "Thiago Alcântara อยู่กับลิเวอร์พูล 4 ฤดูกาล ลงเล่น 98 นัด และพลาดนัดชิงลีกคัพ 2022 เพราะเจ็บตอนวอร์มอัป ก่อนกลับมายิงจุดโทษในนัดชิงเอฟเอคัพ",
+      "sourceIds": [
+        "e4-thiago-info"
+      ]
+    },
+    {
+      "id": "P74",
+      "mode": "player",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "มิดฟิลด์ทีมชาติฮังการีที่ย้ายมาจาก RB Leipzig ในซัมเมอร์ 2023 คือใคร?",
+      "hints": [
+        "ฤดูกาลแรกคว้าแชมป์ Carabao Cup และเป็นกำลังสำคัญตอนได้แชมป์ลีก 2024–25",
+        "สวมเสื้อหมายเลข 8",
+        "ได้รับโหวตเป็นนักเตะยอดเยี่ยมประจำฤดูกาลของทีมชุดใหญ่ชาย ก่อนต่อสัญญาระยะยาวในปี 2026"
+      ],
+      "answer": "Dominik Szoboszlai",
+      "aliases": [
+        "โดมินิก โซบอสซไล",
+        "โซบอสซไล",
+        "Szoboszlai",
+        "Dominik Szoboszlai"
+      ],
+      "explanation": "Dominik Szoboszlai ย้ายจาก RB Leipzig ปี 2023 และต่อสัญญาระยะยาวก่อนฤดูกาล 2026–27 ซึ่งเป็นฤดูกาลแรกภายใต้ Andoni Iraola",
+      "sourceIds": [
+        "e4-szoboszlai-contract"
       ]
     },
     {
@@ -964,142 +1038,514 @@
       ]
     },
     {
-      "id": "I01",
-      "mode": "image",
-      "era": "1977",
+      "id": "M11",
+      "mode": "match",
+      "era": "2005",
       "difficulty": "hard",
-      "prompt": "พิมพ์ชื่อคู่ชิงที่ถูกปิดบนสกอร์บอร์ด",
+      "prompt": "นัดชิง Champions League 2005 ที่ Istanbul: Steve Finnan เจ็บต้องออกตอนพักครึ่ง ใครคือกองกลางที่ลงมาเปลี่ยนตัวตอนพักครึ่งและช่วยหยุด Kaká ได้?",
       "hints": [
-        "นัดนี้เล่นที่กรุงโรม",
-        "ทีมปริศนามาจากเยอรมนีตะวันตก",
-        "Allan Simonsen ยิงประตูเดียวให้ฝั่งนั้น"
+        "เป็นนักเตะยุค Houllier ที่ย้ายมาจาก Newcastle ในปี 1999",
+        "กองกลางตัวรับทีมชาติเยอรมนี",
+        "ปีถัดมาเขาลงเป็นตัวสำรองในนัดชิง FA Cup และยิงจุดโทษลูกแรกของการดวล"
       ],
-      "answer": "Borussia Mönchengladbach",
+      "answer": "Dietmar Hamann",
       "aliases": [
-        "โบรุสเซีย มึนเชนกลัดบัค",
-        "โบรุสเซีย มึนเช่นกลัดบัค",
-        "มึนเช่นกลัดบัค",
-        "Gladbach",
-        "Monchengladbach",
-        "Mönchengladbach"
+        "Hamann",
+        "Didi Hamann",
+        "ดีทมาร์ ฮามันน์",
+        "ฮามันน์"
       ],
-      "explanation": "ลิเวอร์พูลชนะกลัดบัค 3–1 คว้า European Cup ครั้งแรกในปี 1977",
+      "explanation": "Dietmar Hamann ลงมาตอนพักครึ่งขณะตามหลัง Milan 0–3 และช่วยพลิกเกมจนคว้าแชมป์ยุโรปสมัยที่ห้า",
       "sourceIds": [
-        "europe",
-        "ucl-uefa"
-      ],
-      "visual": {
-        "kind": "scoreboard",
-        "competition": "European Cup · นัดชิง",
-        "year": 1977,
-        "left": "Liverpool",
-        "score": "3–1",
-        "right": "?",
-        "caption": "คู่ชิงฝั่งขวาถูกปิด",
-        "altTh": "European Cup · นัดชิง ปี 1977 Liverpool 3 ต่อ 1 ปิดชื่อฝั่งขวา คู่ชิงฝั่งขวาถูกปิด"
-      }
+        "e1-lfc-hamann",
+        "e1-lfc-finnan"
+      ]
     },
     {
-      "id": "I02",
-      "mode": "image",
-      "era": "1978",
+      "id": "M12",
+      "mode": "match",
+      "era": "2005",
       "difficulty": "hard",
-      "prompt": "ชื่อผู้ยิงประตูเดียวที่ถูกปิดบนภาพคือใคร?",
+      "prompt": "รอบรองชนะเลิศ Champions League 2005 นัดที่สองที่ Anfield พบ Chelsea ใครยิงประตูเดียวของเกมที่ยังถกเถียงกันว่า 'บอลข้ามเส้นหรือยัง'?",
       "hints": [
-        "เกมเล่นที่เวมบลีย์",
-        "เขายิงด้วยลูกชิป",
-        "กุนซือของทีมคือ Bob Paisley และนี่คือแชมป์ยุโรปสมัยที่สองติดต่อกัน"
+        "เป็นชาวสเปนที่เคยเล่นให้ Benítez ที่ Tenerife",
+        "ยิงสวยใส่ Juventus ที่ Anfield ในรอบก่อนหน้า",
+        "พลาดนัดชิง FA Cup 2006 เพราะโดนใบแดงในเกมลีกกับ West Ham"
       ],
-      "answer": "Kenny Dalglish",
+      "answer": "Luis García",
       "aliases": [
-        "เคนนี ดัลกลิช",
-        "เคนนี่ ดัลกลิช",
-        "ดัลกลิช",
-        "Dalglish"
+        "Luis Garcia",
+        "หลุยส์ การ์เซีย",
+        "การ์เซีย",
+        "Garcia"
       ],
-      "explanation": "Dalglish ชิปบอลให้ลิเวอร์พูลชนะ Club Brugge 1–0 ในนัดชิงปี 1978",
+      "explanation": "ประตูของ Luis García ส่ง Liverpool เข้านัดชิงที่ Istanbul และกลายเป็น 'ประตูผี' ที่ถกเถียงกันมาหลายปี",
       "sourceIds": [
-        "europe",
-        "ucl-uefa"
-      ],
-      "visual": {
-        "kind": "scoreboard",
-        "competition": "European Cup · นัดชิง",
-        "year": 1978,
-        "left": "Liverpool",
-        "score": "1–0",
-        "right": "Club Brugge",
-        "caption": "ผู้ยิงประตูชัย: ?",
-        "altTh": "European Cup · นัดชิง ปี 1978 Liverpool 1 ต่อ 0 Club Brugge ผู้ยิงประตูชัย: ปิดชื่อ"
-      }
+        "e1-lfc-luisgarcia"
+      ]
     },
     {
-      "id": "I03",
-      "mode": "image",
-      "era": "1981",
+      "id": "M13",
+      "mode": "match",
+      "era": "2007",
       "difficulty": "hard",
-      "prompt": "พิมพ์ชื่อผู้ยิงประตูชัยที่ถูกปิด",
+      "prompt": "รอบรองชนะเลิศ Champions League 2007 นัดที่สองพบ Chelsea ที่ Anfield ใครยิงลูกเรียดตีเสมอสกอร์รวมจนเกมต้องไปดวลจุดโทษ?",
       "hints": [
-        "นัดชิงเล่นที่ปารีส",
-        "นักเตะคนนี้เล่นแบ็กซ้าย",
-        "เขายิงจุดโทษตัดสินให้อีกครั้งในนัดชิงปี 1984"
+        "เป็นเซ็นเตอร์แบ็กเท้าซ้ายที่ย้ายมาในเดือนมกราคม 2006",
+        "เคยยิงไกล 35 หลาใส่ West Ham จนได้รางวัลประตูยอดเยี่ยมของสโมสร",
+        "ทีมชาติเดนมาร์ก ย้ายมาจาก Brøndby"
       ],
-      "answer": "Alan Kennedy",
+      "answer": "Daniel Agger",
       "aliases": [
-        "อลัน เคนเนดี",
-        "อลัน เคนเนดี้",
-        "อะลัน เคนเนดี"
+        "Agger",
+        "ดาเนียล อักเกอร์",
+        "อักเกอร์"
       ],
-      "explanation": "Alan Kennedy ยิงประตูชัยเหนือเรอัล มาดริดในปี 1981 และยิงจุดโทษที่ปิดการดวลในปี 1984",
+      "explanation": "Daniel Agger ยิงตีเสมอสกอร์รวม 1–1 ก่อน Liverpool ชนะจุดโทษ Chelsea และเข้าชิงที่ Athens",
       "sourceIds": [
-        "europe",
-        "ucl-uefa"
-      ],
-      "visual": {
-        "kind": "scoreboard",
-        "competition": "European Cup · นัดชิง",
-        "year": 1981,
-        "left": "Liverpool",
-        "score": "1–0",
-        "right": "Real Madrid",
-        "caption": "ผู้ยิงประตูชัย: ?",
-        "altTh": "European Cup · นัดชิง ปี 1981 Liverpool 1 ต่อ 0 Real Madrid ผู้ยิงประตูชัย: ปิดชื่อ"
-      }
+        "e1-lfc-agger"
+      ]
     },
     {
-      "id": "I04",
-      "mode": "image",
-      "era": "1984",
+      "id": "M14",
+      "mode": "match",
+      "era": "2005",
       "difficulty": "hard",
-      "prompt": "พิมพ์ชื่อทีมที่หายไปจากภาพ",
+      "prompt": "นัดชิง Champions League 2005: ปีกคนไหนที่ได้ลงตัวจริงแบบเซอร์ไพรส์ แต่เจ็บต้องเปลี่ยนตัวออกหลังเล่นไปเพียง 23 นาที?",
       "hints": [
-        "นัดชิงเล่นที่ Stadio Olimpico",
-        "คู่แข่งได้เล่นที่สนามเหย้าของตนเอง",
-        "Roberto Pruzzo ยิงให้ทีมปริศนา"
+        "ย้ายมาจาก Leeds United ในปี 2003",
+        "เคยได้รางวัลนักเตะดาวรุ่งยอดเยี่ยมของ PFA ปี 2000",
+        "ทีมชาติออสเตรเลีย ปีต่อมาก็เจ็บออกกลางทางในนัดชิง FA Cup 2006 อีก"
+      ],
+      "answer": "Harry Kewell",
+      "aliases": [
+        "Kewell",
+        "แฮร์รี่ คีเวลล์",
+        "คีเวลล์"
+      ],
+      "explanation": "Harry Kewell ออกจากสนามที่ Istanbul หลัง 23 นาที โดย Vladimír Šmicer ลงมาแทน",
+      "sourceIds": [
+        "e1-lfc-kewell"
+      ]
+    },
+    {
+      "id": "M15",
+      "mode": "match",
+      "era": "2007",
+      "difficulty": "expert",
+      "prompt": "นัดชิง Champions League 2007 ที่ Athens: Benítez ส่งใครลงแทน Steve Finnan ในนาทีที่ 88?",
+      "hints": [
+        "เป็นแบ็กขวาชาวสเปน",
+        "ย้ายมาจาก Deportivo La Coruña กลางฤดูกาล 2006–07",
+        "การเปลี่ยนตัวครั้งนี้เป็นสัญญาณว่าเขาจะยึดตำแหน่งแบ็กขวาต่อจาก Finnan"
+      ],
+      "answer": "Álvaro Arbeloa",
+      "aliases": [
+        "Arbeloa",
+        "Alvaro Arbeloa",
+        "อัลบาโร่ อาร์เบลัว",
+        "อาร์เบลัว"
+      ],
+      "explanation": "Finnan เล่นไป 88 นาทีก่อน Álvaro Arbeloa ลงมาแทนในเกมที่แพ้ AC Milan 1–2",
+      "sourceIds": [
+        "e1-lfc-finnan"
+      ]
+    },
+    {
+      "id": "M16",
+      "mode": "match",
+      "era": "2003",
+      "difficulty": "hard",
+      "prompt": "นัดชิง League Cup 2003 ที่ Liverpool ชนะ Manchester United 2–0 จัดขึ้นที่สนามใด?",
+      "hints": [
+        "ตอนนั้นนัดชิงถ้วยในประเทศย้ายไปเล่นนอกอังกฤษระหว่างที่ Wembley กำลังสร้างใหม่",
+        "Gerrard ยิงไกลเปิดสกอร์ในเกมนี้",
+        "เป็นสนามแห่งชาติของเวลส์"
+      ],
+      "answer": "Millennium Stadium",
+      "aliases": [
+        "Principality Stadium",
+        "มิลเลนเนียม สเตเดียม",
+        "มิลเลนเนียม",
+        "Millennium"
+      ],
+      "explanation": "Liverpool ชนะ Manchester United 2–0 ในนัดชิง League Cup 2003 ที่ Millennium Stadium โดย Hyypiä เป็นคนชูถ้วย",
+      "sourceIds": [
+        "e1-lfc-gerrard",
+        "e1-lfc-riise"
+      ]
+    },
+    {
+      "id": "M17",
+      "mode": "match",
+      "era": "2007",
+      "difficulty": "hard",
+      "prompt": "กุมภาพันธ์ 2007 Liverpool บุกชนะแชมป์ยุโรปเก่า Barcelona 2–1 ที่ Camp Nou ใครโหม่งตีเสมอและเป็นคนจ่ายให้ Riise ยิงประตูชัย?",
+      "hints": [
+        "เป็นกองหน้าที่เคยเล่นให้ Newcastle, Celtic และ Blackburn",
+        "อยู่กับ Liverpool สองช่วง คือ 2006–07 และ 2011–12",
+        "ทีมชาติเวลส์ เกิดที่ Cardiff"
+      ],
+      "answer": "Craig Bellamy",
+      "aliases": [
+        "Bellamy",
+        "เคร็ก เบลลามี่",
+        "เบลลามี่"
+      ],
+      "explanation": "Craig Bellamy โหม่งตีเสมอและจ่ายให้ Riise ยิงประตูชัยในเกมชนะ Barcelona 2–1 ที่ Camp Nou",
+      "sourceIds": [
+        "e1-lfc-bellamy",
+        "e1-lfc-benitez"
+      ]
+    },
+    {
+      "id": "M18",
+      "mode": "match",
+      "era": "2004",
+      "difficulty": "expert",
+      "prompt": "ซีซั่นแรกของ Benítez: ดาวรุ่งจากอะคาเดมีคนไหนยิงไกลเป็นประตูชัยในช่วงทดเวลาใส่ Arsenal ที่ Anfield?",
+      "hints": [
+        "พ่อของเขาเคยค้าแข้งกับ Manchester City",
+        "ซีซั่นเดียวกันเขายิงและจ่ายในเกมพลิกชนะ Olympiacos 3–1",
+        "เจ็บเข่าในรอบรองฯ League Cup กับ Watford จนพลาดนัดชิงที่ Istanbul"
+      ],
+      "answer": "Neil Mellor",
+      "aliases": [
+        "Mellor",
+        "นีล เมลเลอร์",
+        "เมลเลอร์"
+      ],
+      "explanation": "Neil Mellor ยิงไกลเป็นประตูชัยใส่ Arsenal ในช่วงทดเวลา ก่อนมีส่วนกับ 2 ประตูในเกมชนะ Olympiacos",
+      "sourceIds": [
+        "e1-lfc-mellor"
+      ]
+    },
+    {
+      "id": "M31",
+      "mode": "match",
+      "era": "2012",
+      "difficulty": "hard",
+      "prompt": "นัดชิง League Cup ปี 2012 ที่ Wembley ลิเวอร์พูลตามหลัง Cardiff City ก่อน ใครเป็นคนยิงตีเสมอให้ลิเวอร์พูลในช่วงต้นครึ่งหลัง?",
+      "hints": [
+        "เป็นกองหลังตัวกลาง",
+        "ทีมชาติสโลวาเกีย ย้ายมาจาก Zenit St. Petersburg ในปี 2008",
+        "นี่เป็นแชมป์รายการเดียวของเขากับลิเวอร์พูล"
+      ],
+      "answer": "Martin Škrtel",
+      "aliases": [
+        "Martin Skrtel",
+        "Škrtel",
+        "Skrtel",
+        "มาร์ติน สเคอร์เทล",
+        "สเคอร์เทล"
+      ],
+      "explanation": "Martin Škrtel ซัดตีเสมอต้นครึ่งหลัง เกมจบ 2–2 หลังต่อเวลา และลิเวอร์พูลชนะจุดโทษคว้าแชมป์",
+      "sourceIds": [
+        "e2-skrtel"
+      ]
+    },
+    {
+      "id": "M32",
+      "mode": "match",
+      "era": "2012",
+      "difficulty": "hard",
+      "prompt": "นัดชิง FA Cup ปี 2012 ลิเวอร์พูลตามหลัง Chelsea 0–2 ก่อนที่ผู้เล่นที่ลงมาจากม้านั่งสำรองจะยิงตีไข่แตกได้หนึ่งลูกและเกือบได้อีกลูก เขาคือใคร?",
+      "hints": [
+        "เป็นกองหน้าชาวอังกฤษตัวสูง",
+        "ยิงประตูชัยใส่ Everton ในรอบรองชนะเลิศ FA Cup ปีเดียวกัน",
+        "ย้ายมาจาก Newcastle United ด้วยค่าตัวสถิติสโมสรในเดือนมกราคม 2011"
+      ],
+      "answer": "Andy Carroll",
+      "aliases": [
+        "Carroll",
+        "แอนดี้ แคร์โรลล์",
+        "แคร์โรลล์",
+        "แอนดี้ คาร์โรลล์"
+      ],
+      "explanation": "Andy Carroll ลงมาเป็นตัวสำรองในนัดชิง FA Cup ปี 2012 ยิงได้หนึ่งลูก แต่ลิเวอร์พูลแพ้ Chelsea 1–2",
+      "sourceIds": [
+        "e2-carroll"
+      ]
+    },
+    {
+      "id": "M33",
+      "mode": "match",
+      "era": "2014",
+      "difficulty": "expert",
+      "prompt": "ลิเวอร์พูลถล่ม Arsenal 5–1 ที่ Anfield เมื่อเดือนกุมภาพันธ์ 2014 หลัง Martin Škrtel ยิงสองลูกแรก ใครคือผู้เล่นอีกคนที่ยิงได้สองประตูในเกมนี้ รวมถึงลูกที่ห้าช่วงต้นครึ่งหลัง?",
+      "hints": [
+        "เป็นปีกดาวรุ่งชาวอังกฤษในยุค Brendan Rodgers",
+        "ยิงลูกที่สามในครึ่งแรกก่อน Daniel Sturridge จะยิงลูกที่สี่",
+        "ย้ายไป Manchester City ในปี 2015"
+      ],
+      "answer": "Raheem Sterling",
+      "aliases": [
+        "Sterling",
+        "ราฮีม สเตอร์ลิ่ง",
+        "สเตอร์ลิ่ง"
+      ],
+      "explanation": "Raheem Sterling ยิงสองประตูในเกมที่ลิเวอร์พูลนำ 4–0 ภายใน 20 นาทีและชนะ Arsenal 5–1",
+      "sourceIds": [
+        "e2-arsenal-5-1"
+      ]
+    },
+    {
+      "id": "M34",
+      "mode": "match",
+      "era": "2014",
+      "difficulty": "expert",
+      "prompt": "เกมเยือน Fulham ชนะ 3–2 เดือนกุมภาพันธ์ 2014 ที่ Steven Gerrard ยิงจุดโทษชัยนาทีสุดท้าย ประตูแรกของเกมเป็นการทำเข้าประตูตัวเองของกองหลังลิเวอร์พูลคนใด?",
+      "hints": [
+        "เป็นกองหลังตัวกลางที่ย้ายมาแบบไม่มีค่าตัวในซัมเมอร์ปี 2013",
+        "เคยเล่นให้ทั้ง Arsenal และ Manchester City มาก่อน",
+        "ทีมชาติไอวอรีโคสต์ น้องชายของเขาเป็นกองกลางชื่อดังของ City"
+      ],
+      "answer": "Kolo Touré",
+      "aliases": [
+        "Kolo Toure",
+        "Touré",
+        "Toure",
+        "โคโล ตูเร่",
+        "ตูเร่"
+      ],
+      "explanation": "Kolo Touré ทำเข้าประตูตัวเองเปิดสกอร์ ก่อนที่ Sturridge, Coutinho และ Gerrard จะช่วยกันพลิกกลับมาชนะ 3–2",
+      "sourceIds": [
+        "e2-fulham-2-3"
+      ]
+    },
+    {
+      "id": "M51",
+      "mode": "match",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "ยูโรปาลีกรอบ 8 ทีม นัดสอง เมษายน 2016: ลิเวอร์พูลแซงชนะ Borussia Dortmund 4–3 ที่แอนฟิลด์ ใครเป็นคนยิงประตูชัยนาทีสุดท้าย?",
+      "hints": [
+        "เป็นกองหลังตัวกลาง",
+        "ทีมชาติโครเอเชีย ย้ายมาจาก Southampton ในปี 2014",
+        "โหม่งเข้าจากการแอสซิสต์ของ James Milner"
+      ],
+      "answer": "Dejan Lovren",
+      "aliases": [
+        "Lovren",
+        "เดยัน ลอฟเรน",
+        "ลอฟเรน"
+      ],
+      "explanation": "Dejan Lovren ยิงประตูนาทีสุดท้ายให้ลิเวอร์พูลชนะ Dortmund 4–3 ในรอบ 8 ทีมยูโรปาลีก 2016",
+      "sourceIds": [
+        "e3-lfc-lovren",
+        "e3-lfc-milner",
+        "e3-lfc-m-dortmund-2016"
+      ]
+    },
+    {
+      "id": "M52",
+      "mode": "match",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "แชมเปียนส์ลีก 2017–18 รอบรองชนะเลิศ: ลิเวอร์พูลชนะนัดแรกที่แอนฟิลด์ 5–2 ก่อนเข้าชิงที่เคียฟ คู่แข่งคือสโมสรใด?",
+      "hints": [
+        "เป็นสโมสรจากอิตาลี",
+        "รอบก่อนหน้าลิเวอร์พูลเพิ่งเขี่ย Manchester City ตกรอบ",
+        "เคยเจอลิเวอร์พูลในนัดชิงถ้วยยุโรปยุคก่อน โดยได้เล่นในสนามเหย้าของตัวเอง"
       ],
       "answer": "AS Roma",
       "aliases": [
-        "อาแอส โรมา",
-        "เอเอส โรมา",
+        "Roma",
         "โรมา",
-        "โรม่า",
-        "Roma"
+        "เอเอส โรมา"
       ],
-      "explanation": "ลิเวอร์พูลชนะโรมา 4–2 ในการดวลจุดโทษ หลังเสมอ 1–1 ในนัดชิง",
+      "explanation": "ลิเวอร์พูลเขี่ย AS Roma ในรอบรองชนะเลิศ UCL 2017–18 หลังชนะนัดแรกที่แอนฟิลด์ 5–2",
       "sourceIds": [
-        "europe",
-        "ucl-uefa"
+        "e3-lfc-m-roma-2018",
+        "e3-lfc-lovren",
+        "e3-lfc-honours-ucl"
+      ]
+    },
+    {
+      "id": "M53",
+      "mode": "match",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "นัดชิงแชมเปียนส์ลีก 2019 ที่ Estadio Metropolitano: ใครยิงจุดโทษนาทีที่ 2 ให้ลิเวอร์พูลขึ้นนำ Tottenham?",
+      "hints": [
+        "เป็นกองหน้าตัวเท้าซ้าย",
+        "ย้ายมาลิเวอร์พูลในซัมเมอร์ 2017",
+        "เป็นหนึ่งในสามประสานแนวรุกร่วมกับ Firmino และ Mané"
       ],
-      "visual": {
-        "kind": "scoreboard",
-        "competition": "European Cup · นัดชิง",
-        "year": 1984,
-        "left": "Liverpool",
-        "score": "1–1",
-        "right": "?",
-        "caption": "ลิเวอร์พูลชนะจุดโทษ 4–2",
-        "altTh": "European Cup · นัดชิง ปี 1984 Liverpool 1 ต่อ 1 ปิดชื่อฝั่งขวา ลิเวอร์พูลชนะจุดโทษ 4–2"
-      }
+      "answer": "Mohamed Salah",
+      "aliases": [
+        "Salah",
+        "Mo Salah",
+        "โมฮาเหม็ด ซาลาห์",
+        "ซาลาห์"
+      ],
+      "explanation": "Mohamed Salah ยิงจุดโทษนาทีที่สองในนัดชิง UCL 2019 ก่อนที่ Origi จะปิดท้ายชนะ Tottenham 2–0",
+      "sourceIds": [
+        "e3-lfc-honours-ucl",
+        "e3-lfc-klopp"
+      ]
+    },
+    {
+      "id": "M54",
+      "mode": "match",
+      "era": "2016–2020",
+      "difficulty": "expert",
+      "prompt": "นัดชิงแชมเปียนส์ลีก 2018 ที่เคียฟ: ผู้รักษาประตูลิเวอร์พูลคนใดทำพลาดสำคัญสองครั้งในเกมแพ้ Real Madrid 1–3?",
+      "hints": [
+        "เป็นผู้รักษาประตูชาวเยอรมัน",
+        "ฤดูกาล 2016–17 ผลัดกันเฝ้าเสากับ Simon Mignolet",
+        "หลังจากนั้นถูกปล่อยยืมไป Besiktas และ Union Berlin"
+      ],
+      "answer": "Loris Karius",
+      "aliases": [
+        "Karius",
+        "ลอริส คาริอุส",
+        "คาริอุส"
+      ],
+      "explanation": "Loris Karius ทำพลาดสองครั้งในนัดชิง UCL 2018 ที่ลิเวอร์พูลแพ้ Real Madrid 3–1 และนั่นเป็นนัดสุดท้ายของเขากับสโมสร",
+      "sourceIds": [
+        "e3-lfc-karius",
+        "e3-lfc-m-realmadrid-2018"
+      ]
+    },
+    {
+      "id": "M55",
+      "mode": "match",
+      "era": "2016–2020",
+      "difficulty": "expert",
+      "prompt": "ฟีฟ่า คลับเวิลด์คัพ 2019 ที่กาตาร์: ลิเวอร์พูลชนะทีมใด 2–1 ในรอบรองชนะเลิศก่อนเข้าชิงกับ Flamengo?",
+      "hints": [
+        "เป็นสโมสรจากทวีปอเมริกาเหนือ",
+        "แข่งที่ Khalifa International Stadium",
+        "เป็นสโมสรจากเม็กซิโก"
+      ],
+      "answer": "CF Monterrey",
+      "aliases": [
+        "Monterrey",
+        "มอนเตร์เรย์",
+        "มอนเตอร์เรย์",
+        "C.F. Monterrey"
+      ],
+      "explanation": "ลิเวอร์พูลชนะ CF Monterrey จากเม็กซิโก 2–1 ในรอบรองชนะเลิศคลับเวิลด์คัพ 2019",
+      "sourceIds": [
+        "e3-lfc-honours-cwc",
+        "e3-lfc-m-monterrey-2019"
+      ]
+    },
+    {
+      "id": "M71",
+      "mode": "match",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "นัดชิง Carabao Cup 2025 ที่ Wembley ลิเวอร์พูลแพ้ 1–2 ใครคือผู้ยิงประตูตีไข่แตกให้ลิเวอร์พูลในช่วงทดเจ็บ?",
+      "hints": [
+        "เป็นผู้เล่นที่ลงมาจากม้านั่งสำรอง",
+        "ลงมาแทน Ryan Gravenberch ในนาทีที่ 74 และประตูนี้ได้รับหลังการตรวจ VAR เรื่องล้ำหน้า",
+        "กองหน้าทีมชาติอิตาลีที่ย้ายมาจาก Juventus ในปี 2024"
+      ],
+      "answer": "Federico Chiesa",
+      "aliases": [
+        "เฟเดริโก้ คิเอซ่า",
+        "คิเอซ่า",
+        "Chiesa",
+        "Federico Chiesa"
+      ],
+      "explanation": "Federico Chiesa ตัวสำรองยิงเรียดในช่วงทดเจ็บ แต่ลิเวอร์พูลยังแพ้ Newcastle 1–2 ในนัดชิง Carabao Cup 2025",
+      "sourceIds": [
+        "e4-lcf2025-report"
+      ]
+    },
+    {
+      "id": "M72",
+      "mode": "match",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "expert",
+      "prompt": "นัดที่ลิเวอร์พูลการันตีแชมป์พรีเมียร์ลีก 2024–25 ด้วยชัยชนะ 5–1 ที่ Anfield ทีมเยือนเป็นฝ่ายขึ้นนำก่อน ใครคือผู้ยิงประตูนั้น?",
+      "hints": [
+        "ประตูเกิดขึ้นในนาทีที่ 12",
+        "มาจากลูกเตะมุมของ James Maddison",
+        "กองหน้าทีมชาติอังกฤษที่โหม่งเข้าประตู Alisson"
+      ],
+      "answer": "Dominic Solanke",
+      "aliases": [
+        "โดมินิก โซลันเก้",
+        "โซลันเก้",
+        "Solanke",
+        "Dom Solanke"
+      ],
+      "explanation": "Dominic Solanke โหม่งให้ Tottenham ขึ้นนำก่อน แต่ลิเวอร์พูลแซงชนะ 5–1 และคว้าแชมป์ลีกสมัยที่ 20",
+      "sourceIds": [
+        "e4-spurs-title-report"
+      ]
+    },
+    {
+      "id": "M73",
+      "mode": "match",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "ในนัดฉลองแชมป์ลีก 2024–25 ที่ชนะ 5–1 ที่ Anfield ใครยิงประตูไกลสุดสวยเข้ามุมบน ทำให้ลิเวอร์พูลขึ้นนำ 2–1?",
+      "hints": [
+        "ประตูเกิดขึ้นในนาทีที่ 24",
+        "เก็บบอลที่หลุดมาบริเวณหน้ากรอบเขตโทษแล้วซัดเต็มข้อ",
+        "มิดฟิลด์ชาวอาร์เจนตินา"
+      ],
+      "answer": "Alexis Mac Allister",
+      "aliases": [
+        "อเล็กซิส แม็คอัลลิสเตอร์",
+        "แม็คอัลลิสเตอร์",
+        "Mac Allister",
+        "Macca"
+      ],
+      "explanation": "Alexis Mac Allister ยิงไกลเข้ามุมบนในนาทีที่ 24 ทำให้ลิเวอร์พูลแซงนำ 2–1 ระหว่างทางสู่ชัยชนะ 5–1",
+      "sourceIds": [
+        "e4-spurs-title-report"
+      ]
+    },
+    {
+      "id": "M74",
+      "mode": "match",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "นัดชิง Carabao Cup 2025 ใครคือผู้ยิงประตูแรกของ Newcastle?",
+      "hints": [
+        "ประตูเกิดขึ้นช่วงใกล้หมดครึ่งแรก",
+        "มาจากลูกเตะมุมของ Kieran Trippier",
+        "กองหลังที่โหม่งพุ่งเข้ามุมล่าง"
+      ],
+      "answer": "Dan Burn",
+      "aliases": [
+        "แดน เบิร์น",
+        "เบิร์น",
+        "Burn",
+        "Daniel Burn"
+      ],
+      "explanation": "กองหลัง Dan Burn โหม่งเปิดสกอร์ก่อนหมดครึ่งแรก ก่อนที่ Alexander Isak จะยิงเพิ่มให้ Newcastle ชนะ 2–1",
+      "sourceIds": [
+        "e4-lcf2025-report"
+      ]
+    },
+    {
+      "id": "M75",
+      "mode": "match",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "expert",
+      "prompt": "นัดชิง FA Cup 2022 กับ Chelsea ในช่วงดวลจุดโทษแบบซัดเดนเดธ Alisson เซฟลูกยิงของนักเตะ Chelsea คนใด ก่อนที่ลิเวอร์พูลจะยิงลูกชี้ขาด?",
+      "hints": [
+        "เป็นมิดฟิลด์ทีมชาติอังกฤษ",
+        "เป็นผลผลิตจากอคาเดมีของ Chelsea",
+        "ในจังหวะเปิดเกมช่วงต่อเวลาพิเศษ เขาคือผู้ยิงเพียงคนเดียวของครึ่งแรก"
+      ],
+      "answer": "Mason Mount",
+      "aliases": [
+        "เมสัน เมาท์",
+        "เมาท์",
+        "Mount",
+        "Mason Mount"
+      ],
+      "explanation": "Alisson เซฟจุดโทษของ Mason Mount ในซัดเดนเดธ ทำให้ลิเวอร์พูลชนะ 6–5 และคว้าแชมป์ FA Cup สมัยที่ 8",
+      "sourceIds": [
+        "e4-facup2022-report"
+      ]
     },
     {
       "id": "I05",
@@ -1174,107 +1620,6 @@
       }
     },
     {
-      "id": "I07",
-      "mode": "image",
-      "era": "1974",
-      "difficulty": "hard",
-      "prompt": "พิมพ์ชื่อคู่ชิงที่ถูกปิดในภาพ",
-      "hints": [
-        "ลิเวอร์พูลทำทั้งสามประตูในครึ่งหลัง",
-        "Kevin Keegan ยิงสองประตู คั่นด้วยประตูของ Steve Heighway",
-        "เป็นแชมป์ FA Cup สมัยที่สองของทีมในยุค Bill Shankly"
-      ],
-      "answer": "Newcastle United",
-      "aliases": [
-        "นิวคาสเซิล ยูไนเต็ด",
-        "นิวคาสเซิ่ล ยูไนเต็ด",
-        "นิวคาสเซิล",
-        "Newcastle"
-      ],
-      "explanation": "ลิเวอร์พูลชนะนิวคาสเซิล 3–0 ในรอบชิง FA Cup ปี 1974",
-      "sourceIds": [
-        "fa-cup"
-      ],
-      "visual": {
-        "kind": "scoreboard",
-        "competition": "FA Cup · นัดชิง",
-        "year": 1974,
-        "left": "Liverpool",
-        "score": "3–0",
-        "right": "?",
-        "caption": "คู่ชิงฝั่งขวาถูกปิด",
-        "altTh": "FA Cup · นัดชิง ปี 1974 Liverpool 3 ต่อ 0 ปิดชื่อฝั่งขวา คู่ชิงฝั่งขวาถูกปิด"
-      }
-    },
-    {
-      "id": "I08",
-      "mode": "image",
-      "era": "1988",
-      "difficulty": "hard",
-      "prompt": "พิมพ์ชื่อทีมที่เอาชนะลิเวอร์พูลในภาพ",
-      "hints": [
-        "เป็นนัดชิง FA Cup ที่ลิเวอร์พูลแพ้แบบพลิกความคาดหมาย",
-        "เกิดขึ้นคั่นระหว่างปีที่ลิเวอร์พูลชนะ Everton ในรอบชิงปี 1986 และ 1989",
-        "Lawrie Sanchez ยิงประตูชัยให้ทีมปริศนา"
-      ],
-      "answer": "Wimbledon",
-      "aliases": [
-        "วิมเบิลดัน",
-        "วิมเบิลดอน",
-        "Wimbledon FC"
-      ],
-      "explanation": "ลิเวอร์พูลพลาดแชมป์ FA Cup ปี 1988 จากการแพ้วิมเบิลดัน 0–1",
-      "sourceIds": [
-        "fa-cup",
-        "fa-88",
-        "fa-88-scorer"
-      ],
-      "visual": {
-        "kind": "scoreboard",
-        "competition": "FA Cup · นัดชิง",
-        "year": 1988,
-        "left": "Liverpool",
-        "score": "0–1",
-        "right": "?",
-        "caption": "ทีมชนะฝั่งขวาถูกปิด",
-        "altTh": "FA Cup · นัดชิง ปี 1988 Liverpool 0 ต่อ 1 ปิดชื่อฝั่งขวา ทีมชนะฝั่งขวาถูกปิด"
-      }
-    },
-    {
-      "id": "I09",
-      "mode": "image",
-      "era": "2001",
-      "difficulty": "hard",
-      "prompt": "พิมพ์ชื่อคู่ชิงที่ถูกปิดในภาพ",
-      "hints": [
-        "เกมจัดที่ Millennium Stadium เมืองคาร์ดิฟฟ์",
-        "ลิเวอร์พูลตาม 0–1 ตอนเหลือไม่ถึงสิบนาที",
-        "Michael Owen ยิงสองประตูในช่วงท้ายเกม"
-      ],
-      "answer": "Arsenal",
-      "aliases": [
-        "อาร์เซนอล",
-        "อาร์เซน่อล",
-        "อาเซนอล",
-        "อาร์เซนัล",
-        "Arsenal FC"
-      ],
-      "explanation": "สองประตูของ Owen พาลิเวอร์พูลพลิกชนะอาร์เซนอล 2–1 คว้าแชมป์ FA Cup ปี 2001",
-      "sourceIds": [
-        "fa-cup"
-      ],
-      "visual": {
-        "kind": "scoreboard",
-        "competition": "FA Cup · นัดชิง",
-        "year": 2001,
-        "left": "Liverpool",
-        "score": "2–1",
-        "right": "?",
-        "caption": "คู่ชิงฝั่งขวาถูกปิด",
-        "altTh": "FA Cup · นัดชิง ปี 2001 Liverpool 2 ต่อ 1 ปิดชื่อฝั่งขวา คู่ชิงฝั่งขวาถูกปิด"
-      }
-    },
-    {
       "id": "I10",
       "mode": "image",
       "era": "2006",
@@ -1311,143 +1656,541 @@
     {
       "id": "I11",
       "mode": "image",
-      "era": "1995",
+      "era": "2007",
       "difficulty": "hard",
-      "prompt": "พิมพ์ชื่อคู่ชิงที่ถูกปิดในภาพ",
+      "prompt": "กราฟิกสกอร์บอร์ดนัดชิง Champions League 2007 ที่ Athens ทีมไหนถูกซ่อนไว้?",
       "hints": [
-        "Roy Evans เป็นผู้จัดการของลิเวอร์พูล",
-        "Steve McManaman ยิงทั้งสองประตูให้ลิเวอร์พูล",
-        "Alan Thompson ยิงประตูเดียวให้ทีมปริศนา"
+        "เป็นนัดชิงที่ซ้ำคู่กับนัดชิงครั้งก่อนของ Liverpool",
+        "Crouch ได้ลงเล่นแค่ 12 นาทีท้ายเกม",
+        "สองปีก่อนหน้า ทีมนี้นำ Liverpool อยู่ 3–0 ตอนพักครึ่ง"
       ],
-      "answer": "Bolton Wanderers",
+      "answer": "AC Milan",
       "aliases": [
-        "โบลตัน วันเดอเรอร์ส",
-        "โบลตัน วันเดอเรอส์",
-        "โบลตัน",
-        "Bolton"
+        "Milan",
+        "เอซี มิลาน",
+        "มิลาน",
+        "A.C. Milan"
       ],
-      "explanation": "ลิเวอร์พูลชนะโบลตัน 2–1 ในนัดชิง League Cup ปี 1995",
+      "explanation": "AC Milan ล้างแค้นนัดชิงปี 2005 ด้วยการชนะ Liverpool 2–1 ที่ Athens",
       "sourceIds": [
-        "league-95",
-        "league-95-retro"
+        "e1-lfc-alonso",
+        "e1-lfc-finnan"
       ],
       "visual": {
         "kind": "scoreboard",
-        "competition": "League Cup · นัดชิง",
-        "year": 1995,
+        "competition": "UEFA Champions League · นัดชิง",
+        "year": 2007,
         "left": "Liverpool",
-        "score": "2–1",
+        "score": "1–2",
         "right": "?",
-        "caption": "คู่ชิงฝั่งขวาถูกปิด",
-        "altTh": "League Cup · นัดชิง ปี 1995 Liverpool 2 ต่อ 1 ปิดชื่อฝั่งขวา คู่ชิงฝั่งขวาถูกปิด"
+        "caption": "Athens · Arbeloa ลงแทน Finnan นาที 88",
+        "altTh": "สกอร์บอร์ดนัดชิง UEFA Champions League ปี 2007: Liverpool 1–2 ทีมที่ถูกซ่อน (?) เล่นที่ Athens, Arbeloa ลงแทน Finnan นาที 88"
       }
     },
     {
       "id": "I12",
       "mode": "image",
-      "era": "2003",
+      "era": "2005",
       "difficulty": "hard",
-      "prompt": "พิมพ์ชื่อคู่ชิงที่ถูกปิดในภาพ",
+      "prompt": "กราฟิกสกอร์บอร์ด UEFA Super Cup 2005 ทีมคู่แข่งที่ถูกซ่อนคือทีมใด?",
       "hints": [
-        "เกมเล่นที่ Millennium Stadium เมืองคาร์ดิฟฟ์",
-        "Steven Gerrard กับ Michael Owen ยิงให้ลิเวอร์พูล",
-        "เป็นคู่ปรับที่ลิเวอร์พูลเคยชนะในนัดชิงรายการเดียวกันปี 1983"
+        "เป็นทีมจากยุโรปตะวันออกที่เพิ่งได้แชมป์ UEFA Cup",
+        "Liverpool ต้องเล่นต่อเวลาพิเศษก่อนชนะ",
+        "เป็นสโมสรจากเมืองหลวงของรัสเซีย"
       ],
-      "answer": "Manchester United",
+      "answer": "CSKA Moscow",
       "aliases": [
-        "แมนเชสเตอร์ ยูไนเต็ด",
-        "แมนยู",
-        "แมนฯ ยูไนเต็ด",
-        "แมนยูไนเต็ด",
-        "Man United",
-        "Man Utd"
+        "CSKA",
+        "ซีเอสเคเอ มอสโก",
+        "ซีเอสเคเอ",
+        "CSKA Moskva"
       ],
-      "explanation": "ลิเวอร์พูลชนะยูไนเต็ด 2–0 และได้แชมป์ League Cup ปี 2003",
+      "explanation": "Liverpool ชนะ CSKA Moscow 3–1 คว้า UEFA Super Cup 2005 โดย Cissé ลงจากม้านั่งยิงสองประตู",
       "sourceIds": [
-        "league-cup",
-        "league-03",
-        "league-82"
+        "e1-lfc-cisse",
+        "e1-lfc-benitez"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "UEFA Super Cup",
+        "year": 2005,
+        "left": "Liverpool",
+        "score": "3–1",
+        "right": "?",
+        "caption": "Cissé ลงสำรองยิง 2 · Luis García 1",
+        "altTh": "สกอร์บอร์ด UEFA Super Cup ปี 2005: Liverpool 3–1 ทีมที่ถูกซ่อน (?), Cissé ลงจากม้านั่งยิงสองประตู และ Luis García ยิงหนึ่งประตู"
+      }
+    },
+    {
+      "id": "I13",
+      "mode": "image",
+      "era": "2004",
+      "difficulty": "hard",
+      "prompt": "กราฟิกสกอร์บอร์ดเกมนัดสุดท้ายรอบแบ่งกลุ่ม Champions League ปี 2004 ที่ Anfield ซึ่ง Gerrard ยิงไกลเข้าประตูฝั่ง Kop ทีมที่ถูกซ่อนคือทีมใด?",
+      "hints": [
+        "Liverpool ตามหลังก่อน แล้วพลิกกลับมาชนะ",
+        "ทีมนี้มาจากกรีซ",
+        "สโมสรจากเมือง Piraeus"
+      ],
+      "answer": "Olympiacos",
+      "aliases": [
+        "Olympiakos",
+        "โอลิมเปียกอส",
+        "Olympiacos Piraeus"
+      ],
+      "explanation": "Liverpool พลิกชนะ Olympiacos 3–1 จากประตูของ Sinama-Pongolle, Mellor และ Gerrard จนผ่านเข้ารอบน็อกเอาต์",
+      "sourceIds": [
+        "e1-lfc-mellor",
+        "e1-lfc-gerrard",
+        "e1-lfc-pongolle"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "UEFA Champions League · รอบแบ่งกลุ่ม",
+        "year": 2004,
+        "left": "Liverpool",
+        "score": "3–1",
+        "right": "?",
+        "caption": "Anfield · Sinama-Pongolle, Mellor, Gerrard",
+        "altTh": "สกอร์บอร์ดรอบแบ่งกลุ่ม UEFA Champions League ปี 2004 ที่ Anfield: Liverpool 3–1 ทีมที่ถูกซ่อน (?) ผู้ทำประตูคือ Sinama-Pongolle, Mellor และ Gerrard"
+      }
+    },
+    {
+      "id": "I14",
+      "mode": "image",
+      "era": "2007",
+      "difficulty": "expert",
+      "prompt": "กราฟิกสกอร์บอร์ดเกมรอบแบ่งกลุ่ม Champions League เดือนพฤศจิกายน 2007 ที่ Liverpool ชนะขาดลอย ทีมที่ถูกซ่อนคือทีมใด?",
+      "hints": [
+        "เป็นสโมสรจากตุรกี",
+        "Babel ยิงด้วยการแตะข้างเท้าด้านในแบบกวนๆ ในเกมนี้",
+        "สโมสรจากอิสตันบูลที่ใช้สีขาวดำ"
+      ],
+      "answer": "Beşiktaş",
+      "aliases": [
+        "Besiktas",
+        "เบซิคตัส",
+        "เบซิกตัส"
+      ],
+      "explanation": "Liverpool ถล่ม Beşiktaş 8–0 ในเดือนพฤศจิกายน 2007 โดย Benayoun ทำแฮตทริก",
+      "sourceIds": [
+        "e1-lfc-benayoun",
+        "e1-lfc-babel"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "UEFA Champions League · รอบแบ่งกลุ่ม",
+        "year": 2007,
+        "left": "Liverpool",
+        "score": "8–0",
+        "right": "?",
+        "caption": "Benayoun แฮตทริก",
+        "altTh": "สกอร์บอร์ดรอบแบ่งกลุ่ม UEFA Champions League ปี 2007: Liverpool 8–0 ทีมที่ถูกซ่อน (?), Benayoun ทำแฮตทริก"
+      }
+    },
+    {
+      "id": "I31",
+      "mode": "image",
+      "era": "2012",
+      "difficulty": "hard",
+      "prompt": "นัดชิงฟุตบอลถ้วยที่ Wembley จบ 2–2 หลังต่อเวลา และลิเวอร์พูลชนะจุดโทษคว้าแชมป์ คู่แข่งคือใคร?",
+      "hints": [
+        "เป็นสโมสรจากเวลส์",
+        "ตอนนั้นเล่นอยู่ในลีกระดับ Championship",
+        "ฉายา The Bluebirds"
+      ],
+      "answer": "Cardiff City",
+      "aliases": [
+        "Cardiff",
+        "คาร์ดิฟฟ์",
+        "คาร์ดิฟฟ์ ซิตี้"
+      ],
+      "explanation": "ลิเวอร์พูลเสมอ Cardiff City 2–2 ในนัดชิง League Cup ปี 2012 แล้วชนะจุดโทษ จบการรอคอยแชมป์ 6 ปี",
+      "sourceIds": [
+        "e2-skrtel",
+        "e2-dalglish2"
       ],
       "visual": {
         "kind": "scoreboard",
         "competition": "League Cup · นัดชิง",
-        "year": 2003,
+        "year": 2012,
         "left": "Liverpool",
-        "score": "2–0",
+        "score": "2–2",
         "right": "?",
-        "caption": "คู่ชิงฝั่งขวาถูกปิด",
-        "altTh": "League Cup · นัดชิง ปี 2003 Liverpool 2 ต่อ 0 ปิดชื่อฝั่งขวา คู่ชิงฝั่งขวาถูกปิด"
+        "caption": "หลังต่อเวลา · ลิเวอร์พูลชนะจุดโทษ",
+        "altTh": "สกอร์บอร์ดนัดชิง League Cup ปี 2012: Liverpool 2–2 ทีมปริศนา หลังต่อเวลา ลิเวอร์พูลชนะจุดโทษ"
       }
     },
     {
-      "id": "B01",
-      "mode": "blitz",
-      "era": "1892",
+      "id": "I32",
+      "mode": "image",
+      "era": "2012",
       "difficulty": "hard",
-      "prompt": "ใครเป็นผู้นำการก่อตั้ง Liverpool FC ในปี 1892?",
+      "prompt": "นัดชิง FA Cup ปี 2012 ลิเวอร์พูลแพ้ 1–2 ทั้งที่ไล่ตีกลับมาได้หนึ่งลูกจากตัวสำรอง คู่แข่งคือใคร?",
       "hints": [
-        "เขาเคยเป็นประธานของ Everton",
-        "เขาแยกทางกับ Everton พร้อมผู้สนับสนุนของเขา",
-        "เขามีสนามแอนฟิลด์อยู่แล้วตอนตั้งทีมใหม่"
+        "เป็นสโมสรจากลอนดอน",
+        "ได้แชมป์ยุโรปในซีซันเดียวกันนั้น",
+        "เล่นที่ Stamford Bridge"
       ],
-      "answer": "John Houlding",
+      "answer": "Chelsea",
       "aliases": [
-        "จอห์น โฮลดิง",
-        "จอห์น โฮลดิ้ง",
-        "จอห์น ฮูลดิง",
-        "Houlding"
+        "Chelsea FC",
+        "เชลซี",
+        "The Blues"
       ],
-      "explanation": "Houlding กับผู้ร่วมก่อตั้งเริ่มสโมสรใหม่ในปี 1892 หลังแยกจากเอฟเวอร์ตัน",
+      "explanation": "ลิเวอร์พูลของ Kenny Dalglish แพ้ Chelsea 1–2 ในนัดชิง FA Cup ปี 2012",
       "sourceIds": [
-        "founding"
-      ]
+        "e2-carroll",
+        "e2-dalglish2"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "FA Cup · นัดชิง",
+        "year": 2012,
+        "left": "Liverpool",
+        "score": "1–2",
+        "right": "?",
+        "caption": "Wembley · ลิเวอร์พูลตามหลัง 0–2 ก่อนไล่มาหนึ่งลูก",
+        "altTh": "สกอร์บอร์ดนัดชิง FA Cup ปี 2012: Liverpool 1–2 ทีมปริศนา ที่ Wembley ลิเวอร์พูลตามหลัง 0–2 ก่อนไล่มาหนึ่งลูก"
+      }
     },
     {
-      "id": "B02",
-      "mode": "blitz",
-      "era": "1914",
+      "id": "I33",
+      "mode": "image",
+      "era": "2014",
       "difficulty": "hard",
-      "prompt": "ลิเวอร์พูลแพ้สโมสรใดในนัดชิง FA Cup ปี 1914?",
+      "prompt": "ลิเวอร์พูลนำ 4–0 ภายใน 20 นาทีที่ Anfield และชนะจ่าฝูงลีกขณะนั้น 5–1 คู่แข่งคือใคร?",
       "hints": [
-        "เป็นนัดชิงก่อนสงครามโลกครั้งที่หนึ่ง",
-        "ลิเวอร์พูลกลับเข้าชิงอีกครั้งปี 1950 และเจอ Arsenal",
-        "ชื่ออังกฤษของทีมปริศนาขึ้นต้นด้วย Bur"
+        "เป็นสโมสรจากลอนดอน",
+        "ประตูปลอบใจมาจากจุดโทษของ Mikel Arteta",
+        "คุมทีมโดย Arsène Wenger"
       ],
-      "answer": "Burnley",
+      "answer": "Arsenal",
       "aliases": [
-        "เบิร์นลีย์",
-        "เบิร์นลี่ย์",
-        "เบิร์นลี",
-        "Burnley FC"
+        "Arsenal FC",
+        "อาร์เซนอล",
+        "The Gunners"
       ],
-      "explanation": "ลิเวอร์พูลแพ้เบิร์นลีย์ในนัดชิง FA Cup ปี 1914 ก่อนจะได้แชมป์ครั้งแรกในปี 1965",
+      "explanation": "ลิเวอร์พูลถล่ม Arsenal 5–1 ในเดือนกุมภาพันธ์ 2014 ระหว่างการลุ้นแชมป์ลีกของ Brendan Rodgers",
       "sourceIds": [
-        "fa-cup"
-      ]
+        "e2-arsenal-5-1"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "Premier League",
+        "year": 2014,
+        "left": "Liverpool",
+        "score": "5–1",
+        "right": "?",
+        "caption": "Anfield · กุมภาพันธ์ 2014 · นำ 4–0 ใน 20 นาที",
+        "altTh": "สกอร์บอร์ดพรีเมียร์ลีกปี 2014: Liverpool 5–1 ทีมปริศนา ที่ Anfield เดือนกุมภาพันธ์ ลิเวอร์พูลนำ 4–0 ภายใน 20 นาที"
+      }
     },
     {
-      "id": "B03",
-      "mode": "blitz",
-      "era": "2001",
-      "difficulty": "hard",
-      "prompt": "ลิเวอร์พูลชนะทีมใดด้วยจุดโทษ 5–4 ในนัดชิง League Cup ปี 2001?",
+      "id": "I34",
+      "mode": "image",
+      "era": "2015",
+      "difficulty": "expert",
+      "prompt": "รอบรองชนะเลิศ FA Cup ปี 2015 ที่ Wembley ลิเวอร์พูลแพ้ 1–2 แม้ Philippe Coutinho จะยิงได้ คู่แข่งคือใคร?",
       "hints": [
-        "แข่งที่ Millennium Stadium เมืองคาร์ดิฟฟ์",
-        "เกมเสมอ 1–1 หลังต่อเวลา",
-        "Sander Westerveld เซฟลูกตัดสิน"
+        "เป็นสโมสรจากเมือง Birmingham",
+        "เคยเป็นแชมป์ยุโรปในปี 1982",
+        "สีประจำทีมคือเลือดหมูและฟ้า"
       ],
-      "answer": "Birmingham City",
+      "answer": "Aston Villa",
       "aliases": [
-        "เบอร์มิงแฮม ซิตี",
-        "เบอร์มิงแฮม ซิตี้",
-        "เบอร์มิงแฮม",
-        "Birmingham"
+        "Villa",
+        "แอสตัน วิลล่า",
+        "วิลล่า"
       ],
-      "explanation": "ลิเวอร์พูลชนะเบอร์มิงแฮม ซิตี 5–4 ในการดวลจุดโทษเพื่อประเดิมแชมป์บอลถ้วยปีนั้น",
+      "explanation": "ลิเวอร์พูลแพ้ Aston Villa 1–2 ในรอบรองชนะเลิศ FA Cup ปี 2015 ทำให้ Steven Gerrard ไม่ได้ลงนัดชิงในวันเกิดอายุ 35 ปี",
       "sourceIds": [
-        "league-95",
-        "westerveld"
-      ]
+        "e2-coutinho",
+        "e2-gerrard"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "FA Cup · รอบรองชนะเลิศ",
+        "year": 2015,
+        "left": "Liverpool",
+        "score": "1–2",
+        "right": "?",
+        "caption": "Wembley · Coutinho ยิงให้ลิเวอร์พูล",
+        "altTh": "สกอร์บอร์ดรอบรองชนะเลิศ FA Cup ปี 2015: Liverpool 1–2 ทีมปริศนา ที่ Wembley Coutinho ยิงให้ลิเวอร์พูล"
+      }
+    },
+    {
+      "id": "I51",
+      "mode": "image",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "สกอร์บอร์ดนัดชิงลีกคัพนัดแรกในยุค Klopp ที่ Wembley — ทีมที่ถูกซ่อนคือใคร?",
+      "hints": [
+        "เป็นทีมจากพรีเมียร์ลีก",
+        "ลิเวอร์พูลตามหลัง 1–0 จน Coutinho ตีเสมอนาทีที่ 83",
+        "ทีมนี้ชนะการดวลจุดโทษ"
+      ],
+      "answer": "Manchester City",
+      "aliases": [
+        "Man City",
+        "City",
+        "แมนเชสเตอร์ ซิตี้",
+        "แมนซิตี้"
+      ],
+      "explanation": "Manchester City ชนะจุดโทษลิเวอร์พูลในนัดชิงลีกคัพปี 2016 หลังเสมอ 1–1 โดย Coutinho ยิงตีเสมอช่วงท้ายเกม",
+      "sourceIds": [
+        "e3-lfc-m-mancity-lc-2016",
+        "e3-lfc-kop10-lc"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "League Cup · นัดชิง",
+        "year": 2016,
+        "left": "Liverpool",
+        "score": "1–1",
+        "right": "?",
+        "caption": "Wembley · ลิเวอร์พูลแพ้ดวลจุดโทษ",
+        "altTh": "สกอร์บอร์ดนัดชิงลีกคัพปี 2016 ที่ Wembley ลิเวอร์พูลเสมอทีมปริศนา 1–1 และแพ้ดวลจุดโทษ"
+      }
+    },
+    {
+      "id": "I52",
+      "mode": "image",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "สกอร์บอร์ดนัดชิงยูโรปาลีก 2016 ที่บาเซิล — ทีมที่ถูกซ่อนคือใคร?",
+      "hints": [
+        "เป็นสโมสรจากสเปน",
+        "ลิเวอร์พูลนำ 1–0 ในครึ่งแรกแต่โดนยิงสามลูกในครึ่งหลัง",
+        "เกมนี้เป็นนัดชิงยุโรปนัดแรกของ Klopp กับลิเวอร์พูล"
+      ],
+      "answer": "Sevilla",
+      "aliases": [
+        "Sevilla FC",
+        "เซบีย่า",
+        "เซวิยา"
+      ],
+      "explanation": "ลิเวอร์พูลของ Klopp แพ้ Sevilla 1–3 ในนัดชิงยูโรปาลีกปี 2016 ที่ St. Jakob-Park บาเซิล",
+      "sourceIds": [
+        "e3-lfc-m-sevilla-2016",
+        "e3-lfc-honours-uefacup",
+        "e3-lfc-lovren"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "Europa League · นัดชิง",
+        "year": 2016,
+        "left": "Liverpool",
+        "score": "1–3",
+        "right": "?",
+        "caption": "St. Jakob-Park, Basel",
+        "altTh": "สกอร์บอร์ดนัดชิงยูโรปาลีกปี 2016 ที่ St. Jakob-Park บาเซิล ลิเวอร์พูลแพ้ทีมปริศนา 1–3"
+      }
+    },
+    {
+      "id": "I53",
+      "mode": "image",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "สกอร์บอร์ดนัดชิงแชมเปียนส์ลีก 2018 ที่เคียฟ — ทีมที่ถูกซ่อนคือใคร?",
+      "hints": [
+        "เป็นแชมป์เก่าที่ป้องกันแชมป์ได้ในปีนั้น",
+        "Sadio Mané ยิงประตูเดียวของลิเวอร์พูล",
+        "เคยแพ้ลิเวอร์พูล 0–1 ในนัดชิงถ้วยยุโรปที่ปารีส (ประตูของ Alan Kennedy)"
+      ],
+      "answer": "Real Madrid",
+      "aliases": [
+        "Real",
+        "Madrid",
+        "เรอัล มาดริด",
+        "เรอัล"
+      ],
+      "explanation": "ลิเวอร์พูลแพ้ Real Madrid 1–3 ในนัดชิง UCL 2018 ที่ NSC Olimpiyskiy เคียฟ",
+      "sourceIds": [
+        "e3-lfc-m-realmadrid-2018",
+        "e3-lfc-klopp",
+        "e3-lfc-mane-greatest",
+        "e3-lfc-honours-ucl"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "Champions League · นัดชิง",
+        "year": 2018,
+        "left": "Liverpool",
+        "score": "1–3",
+        "right": "?",
+        "caption": "NSC Olimpiyskiy, Kyiv",
+        "altTh": "สกอร์บอร์ดนัดชิงแชมเปียนส์ลีกปี 2018 ที่ NSC Olimpiyskiy เคียฟ ลิเวอร์พูลแพ้ทีมปริศนา 1–3"
+      }
+    },
+    {
+      "id": "I54",
+      "mode": "image",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "สกอร์บอร์ดนัดชิงฟีฟ่า คลับเวิลด์คัพ 2019 ที่โดฮา — ทีมที่ถูกซ่อนคือใคร?",
+      "hints": [
+        "เป็นสโมสรจากบราซิล",
+        "เป็นแชมป์ Copa Libertadores ในปีนั้น",
+        "เคยชนะลิเวอร์พูล 3–0 ในศึกชิงแชมป์สโมสรโลกที่โตเกียวปี 1981"
+      ],
+      "answer": "Flamengo",
+      "aliases": [
+        "CR Flamengo",
+        "ฟลาเมงโก",
+        "ฟลาเมนโก"
+      ],
+      "explanation": "ลิเวอร์พูลชนะ Flamengo 1–0 ในต่อเวลาพิเศษ คว้าแชมป์สโมสรโลกครั้งแรกในปี 2019",
+      "sourceIds": [
+        "e3-lfc-m-flamengo-2019",
+        "e3-lfc-honours-cwc"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "FIFA Club World Cup · นัดชิง",
+        "year": 2019,
+        "left": "Liverpool",
+        "score": "1–0",
+        "right": "?",
+        "caption": "Khalifa International Stadium · ต่อเวลาพิเศษ",
+        "altTh": "สกอร์บอร์ดนัดชิงฟีฟ่า คลับเวิลด์คัพปี 2019 ที่ Khalifa International Stadium ลิเวอร์พูลชนะทีมปริศนา 1–0 ในต่อเวลาพิเศษ"
+      }
+    },
+    {
+      "id": "I71",
+      "mode": "image",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "กราฟิกสกอร์บอร์ดนัดชิงลีกคัพ 2022 — ใครคือผู้ยิงลูกโทษชี้ขาด?",
+      "hints": [
+        "เป็นผู้รักษาประตู",
+        "มาจากอคาเดมีของลิเวอร์พูล บ้านเกิดอยู่ที่เมือง Cork",
+        "สถิติชนะดวลจุดโทษ 4 ครั้งมากที่สุดของนายด่านลิเวอร์พูล"
+      ],
+      "answer": "Caoimhín Kelleher",
+      "aliases": [
+        "คูวีน เคลเลเฮอร์",
+        "เคลเลเฮอร์",
+        "Kelleher",
+        "Caoimhin Kelleher"
+      ],
+      "explanation": "Caoimhín Kelleher ยิงจุดโทษลูกชี้ขาดให้ลิเวอร์พูลชนะ Chelsea 11–10 ในนัดชิง Carabao Cup 2022 ที่ Wembley",
+      "sourceIds": [
+        "e4-kelleher-moments",
+        "e4-kelleher-info"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "League Cup · นัดชิง",
+        "year": 2022,
+        "left": "Liverpool",
+        "score": "0–0",
+        "right": "Chelsea",
+        "caption": "ชนะจุดโทษ 11–10 · ผู้ยิงลูกตัดสิน: ?",
+        "altTh": "สกอร์บอร์ดนัดชิงลีกคัพ 2022 Liverpool 0–0 Chelsea ลิเวอร์พูลชนะจุดโทษ 11–10 ผู้ยิงลูกตัดสินถูกซ่อนไว้"
+      }
+    },
+    {
+      "id": "I72",
+      "mode": "image",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "กราฟิกสกอร์บอร์ดนัดชิงแชมเปียนส์ลีก 2022 ที่ปารีส — ใครคือผู้ยิงประตูเดียวของเกม?",
+      "hints": [
+        "เป็นนักเตะของ Real Madrid",
+        "ประตูเกิดในครึ่งหลัง ก่อนครบชั่วโมงเพียงนาทีเดียว",
+        "ปีกชาวบราซิล"
+      ],
+      "answer": "Vinícius Júnior",
+      "aliases": [
+        "วินิซิอุส จูเนียร์",
+        "วินิซิอุส",
+        "Vinicius Junior",
+        "Vinícius",
+        "Vini Jr"
+      ],
+      "explanation": "Vinícius Júnior ยิงประตูเดียวในครึ่งหลังที่ Stade de France ทำให้ Real Madrid ชนะลิเวอร์พูล 1–0",
+      "sourceIds": [
+        "e4-ucl2022-report"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "Champions League · นัดชิง",
+        "year": 2022,
+        "left": "Liverpool",
+        "score": "0–1",
+        "right": "Real Madrid",
+        "caption": "Stade de France · ประตู: ? (59')",
+        "altTh": "สกอร์บอร์ดนัดชิงแชมเปียนส์ลีก 2022 ที่ Stade de France Liverpool 0–1 Real Madrid ผู้ยิงประตูนาที 59 ถูกซ่อนไว้"
+      }
+    },
+    {
+      "id": "I73",
+      "mode": "image",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "กราฟิกสกอร์บอร์ดนัดชิงลีกคัพ 2025 ที่ Wembley — คู่แข่งของลิเวอร์พูลคือทีมใด?",
+      "hints": [
+        "เป็นนัดชิงถ้วยแรกในฤดูกาลแรกของ Arne Slot",
+        "ทีมนี้คุมทีมโดย Eddie Howe",
+        "สโมสรจากภาคตะวันออกเฉียงเหนือของอังกฤษ ฉายาสาลิกาดง"
+      ],
+      "answer": "Newcastle United",
+      "aliases": [
+        "นิวคาสเซิล ยูไนเต็ด",
+        "นิวคาสเซิล",
+        "Newcastle",
+        "NUFC"
+      ],
+      "explanation": "ลิเวอร์พูลแพ้ Newcastle United 1–2 ในนัดชิง Carabao Cup 2025 ที่ Wembley",
+      "sourceIds": [
+        "e4-lcf2025-report",
+        "e4-slot-info"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "League Cup · นัดชิง",
+        "year": 2025,
+        "left": "Liverpool",
+        "score": "1–2",
+        "right": "?",
+        "caption": "Wembley · คู่แข่งคือใคร?",
+        "altTh": "สกอร์บอร์ดนัดชิงลีกคัพ 2025 ที่ Wembley Liverpool 1–2 ทีมคู่แข่งที่ถูกซ่อนไว้"
+      }
+    },
+    {
+      "id": "I74",
+      "mode": "image",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "กราฟิกสกอร์บอร์ดพรีเมียร์ลีก เมษายน 2025 ที่ Anfield — ลิเวอร์พูลถล่มทีมใดจนการันตีแชมป์ลีกสมัยที่ 20?",
+      "hints": [
+        "ลิเวอร์พูลการันตีแชมป์โดยเหลืออีก 4 นัด",
+        "ทีมเยือนขึ้นนำก่อน แต่โดนแซงจนจบเกมยังทำเข้าประตูตัวเองอีกลูก",
+        "สโมสรจากลอนดอนเหนือ"
+      ],
+      "answer": "Tottenham Hotspur",
+      "aliases": [
+        "ท็อตแนม ฮ็อทสเปอร์",
+        "สเปอร์ส",
+        "Tottenham",
+        "Spurs"
+      ],
+      "explanation": "ลิเวอร์พูลชนะ Tottenham Hotspur 5–1 ที่ Anfield และคว้าแชมป์พรีเมียร์ลีก 2024–25 โดยเหลืออีก 4 นัด",
+      "sourceIds": [
+        "e4-spurs-title-report",
+        "e4-title-official"
+      ],
+      "visual": {
+        "kind": "scoreboard",
+        "competition": "Premier League",
+        "year": 2025,
+        "left": "Liverpool",
+        "score": "5–1",
+        "right": "?",
+        "caption": "Anfield · นัดคว้าแชมป์ลีกสมัยที่ 20 — คู่แข่งคือใคร?",
+        "altTh": "สกอร์บอร์ดพรีเมียร์ลีกปี 2025 ที่ Anfield Liverpool 5–1 ทีมคู่แข่งที่ถูกซ่อนไว้ นัดที่คว้าแชมป์ลีกสมัยที่ 20"
+      }
     },
     {
       "id": "B04",
@@ -1569,6 +2312,375 @@
       "explanation": "กัปตัน Van Dijk โหม่งลูกเตะมุมเข้าในช่วงต่อเวลาให้ลิเวอร์พูลคว้าแชมป์",
       "sourceIds": [
         "league-24"
+      ]
+    },
+    {
+      "id": "B11",
+      "mode": "blitz",
+      "era": "2004–2010",
+      "difficulty": "hard",
+      "prompt": "ใครคือผู้จัดการทีมที่พา Liverpool พลิกจากตามหลัง 0–3 จนคว้าแชมป์ยุโรปปี 2005?",
+      "hints": [
+        "รับงานต่อจาก Gérard Houllier ในปี 2004",
+        "ย้ายมาจาก Valencia",
+        "ชาวสเปน คุมทีมถึงปี 2010"
+      ],
+      "answer": "Rafael Benítez",
+      "aliases": [
+        "Benitez",
+        "Rafa Benítez",
+        "ราฟาเอล เบนิเตซ",
+        "ราฟา"
+      ],
+      "explanation": "Rafael Benítez คว้าแชมป์ยุโรปตั้งแต่ซีซั่นแรกที่คุม Liverpool",
+      "sourceIds": [
+        "e1-lfc-benitez"
+      ]
+    },
+    {
+      "id": "B12",
+      "mode": "blitz",
+      "era": "2006",
+      "difficulty": "hard",
+      "prompt": "ใครคือนักเตะบราซิลคนแรกที่เซ็นสัญญากับ Liverpool (กรกฎาคม 2006)?",
+      "hints": [
+        "เป็นแบ็กซ้ายเท้าซ้าย",
+        "เคยร่วมงานกับ Benítez ที่ Valencia",
+        "ยิงฟรีคิกผ่าน van der Sar ในเกมชนะ 4–1 ที่ Old Trafford"
+      ],
+      "answer": "Fábio Aurélio",
+      "aliases": [
+        "Fabio Aurelio",
+        "Aurelio",
+        "ฟาบิโอ อูเรลิโอ",
+        "อูเรลิโอ"
+      ],
+      "explanation": "Fábio Aurélio ย้ายมาแบบไร้ค่าตัวในปี 2006 และเป็นชาวบราซิลคนแรกของสโมสร",
+      "sourceIds": [
+        "e1-lfc-aurelio"
+      ]
+    },
+    {
+      "id": "B13",
+      "mode": "blitz",
+      "era": "2007",
+      "difficulty": "hard",
+      "prompt": "Fernando Torres อยู่กับสโมสรบ้านเกิดสโมสรใดมา 12 ปีก่อนย้ายมา Liverpool?",
+      "hints": [
+        "เป็นสโมสรจากเมืองหลวงของสเปน",
+        "ไม่ใช่ Real Madrid",
+        "Luis García ก็เคยเล่นให้สโมสรนี้ทั้งก่อนและหลังอยู่ Liverpool"
+      ],
+      "answer": "Atlético Madrid",
+      "aliases": [
+        "Atletico Madrid",
+        "Atlético de Madrid",
+        "แอตเลติโก มาดริด",
+        "แอตเลติโก"
+      ],
+      "explanation": "Torres อยู่กับ Atlético Madrid มา 12 ปีก่อนย้ายมา Liverpool ด้วยค่าตัวสถิติสโมสรในปี 2007",
+      "sourceIds": [
+        "e1-lfc-torres",
+        "e1-lfc-luisgarcia"
+      ]
+    },
+    {
+      "id": "B14",
+      "mode": "blitz",
+      "era": "2004",
+      "difficulty": "hard",
+      "prompt": "กองหน้า Liverpool คนใดยิง 5 ประตูให้ทีมชาติในศึกยูโร 2004?",
+      "hints": [
+        "ทีมชาติสาธารณรัฐเช็ก",
+        "สวมเบอร์ 5 ในเส้นทางสู่ Istanbul",
+        "ย้ายไป Aston Villa หลังได้แชมป์ยุโรป"
+      ],
+      "answer": "Milan Baroš",
+      "aliases": [
+        "Milan Baros",
+        "Baros",
+        "มิลาน บารอช",
+        "บารอช"
+      ],
+      "explanation": "Milan Baroš ยิง 5 ประตูในยูโร 2004 ก่อนเป็นตัวหลักแนวรุกในเส้นทางแชมป์ยุโรป 2005",
+      "sourceIds": [
+        "e1-lfc-baros"
+      ]
+    },
+    {
+      "id": "B15",
+      "mode": "blitz",
+      "era": "2003",
+      "difficulty": "hard",
+      "prompt": "Steven Gerrard รับปลอกแขนกัปตัน Liverpool ในปี 2003 ต่อจากใคร?",
+      "hints": [
+        "เป็นเซ็นเตอร์แบ็กที่ Houllier ซื้อมาในราคา 2.5 ล้านปอนด์",
+        "เป็นคนชูถ้วย League Cup ปี 2003",
+        "ทีมชาติฟินแลนด์"
+      ],
+      "answer": "Sami Hyypiä",
+      "aliases": [
+        "Hyypia",
+        "Sami Hyypia",
+        "ซามี่ ฮูเปีย",
+        "ฮูเปีย"
+      ],
+      "explanation": "Sami Hyypiä ยอมสละปลอกแขนกัปตันให้ Gerrard ในปี 2003 และอยู่กับสโมสรจนถึงปี 2009",
+      "sourceIds": [
+        "e1-lfc-hyypia"
+      ]
+    },
+    {
+      "id": "B31",
+      "mode": "blitz",
+      "era": "2011",
+      "difficulty": "hard",
+      "prompt": "เดือนมกราคม 2011 Kenny Dalglish กลับมาคุมลิเวอร์พูลแทนผู้จัดการทีมคนใด?",
+      "hints": [
+        "เป็นชาวอังกฤษ",
+        "เพิ่งพา Fulham เข้าชิง Europa League ก่อนมาลิเวอร์พูล",
+        "ภายหลังได้คุมทีมชาติอังกฤษ"
+      ],
+      "answer": "Roy Hodgson",
+      "aliases": [
+        "Hodgson",
+        "รอย ฮ็อดจ์สัน",
+        "ฮ็อดจ์สัน"
+      ],
+      "explanation": "Kenny Dalglish เข้ามาคุมทีมชั่วคราวในเดือนมกราคม 2011 หลัง Roy Hodgson แยกทางกับสโมสร",
+      "sourceIds": [
+        "e2-dalglish2",
+        "e2-hodgson"
+      ]
+    },
+    {
+      "id": "B32",
+      "mode": "blitz",
+      "era": "2012",
+      "difficulty": "hard",
+      "prompt": "Brendan Rodgers ย้ายมาคุมลิเวอร์พูลในเดือนมิถุนายน 2012 จากสโมสรใด?",
+      "hints": [
+        "เป็นสโมสรจากเวลส์",
+        "เขาพาทีมนี้เลื่อนชั้นผ่านเพลย์ออฟ Championship",
+        "ฉายา The Swans"
+      ],
+      "answer": "Swansea City",
+      "aliases": [
+        "Swansea",
+        "สวอนซี",
+        "สวอนซี ซิตี้"
+      ],
+      "explanation": "Brendan Rodgers พา Swansea City เลื่อนชั้นและเล่นฟุตบอลครองบอลจนลิเวอร์พูลดึงตัวมาแทน Kenny Dalglish",
+      "sourceIds": [
+        "e2-rodgers"
+      ]
+    },
+    {
+      "id": "B33",
+      "mode": "blitz",
+      "era": "2013–14",
+      "difficulty": "hard",
+      "prompt": "ฤดูกาล 2013–14 Luis Suárez ยิงสี่ประตูในเกมเดียวใส่ทีมใด?",
+      "hints": [
+        "เป็นสโมสรจากอีสต์แองเกลีย",
+        "Suárez เคยยิงแฮตทริกที่สนามของทีมนี้ในฤดูกาล 2011–12 ด้วย",
+        "เล่นที่ Carrow Road"
+      ],
+      "answer": "Norwich City",
+      "aliases": [
+        "Norwich",
+        "นอริช",
+        "นอริช ซิตี้"
+      ],
+      "explanation": "Luis Suárez ยิงสี่ประตูใส่ Norwich City ในฤดูกาล 2013–14 ซึ่งเป็นฤดูกาลที่เขายิงในลีก 31 ประตู",
+      "sourceIds": [
+        "e2-suarez"
+      ]
+    },
+    {
+      "id": "B34",
+      "mode": "blitz",
+      "era": "2010",
+      "difficulty": "expert",
+      "prompt": "เดือนกันยายน 2010 ยุค Roy Hodgson ลิเวอร์พูลตกรอบแรก League Cup ด้วยการดวลจุดโทษที่ Anfield ให้ทีมจาก League Two ทีมใด?",
+      "hints": [
+        "อยู่ในลีกระดับที่สี่ของอังกฤษตอนนั้น",
+        "เป็นสโมสรจากมิดแลนด์สตะวันออก",
+        "ฉายา The Cobblers"
+      ],
+      "answer": "Northampton Town",
+      "aliases": [
+        "Northampton",
+        "นอร์ธแธมป์ตัน",
+        "นอร์ธแธมป์ตัน ทาวน์"
+      ],
+      "explanation": "ลิเวอร์พูลตกรอบ League Cup ด้วยการดวลจุดโทษให้ Northampton Town จาก League Two ที่ Anfield ในเดือนกันยายน 2010",
+      "sourceIds": [
+        "e2-hodgson"
+      ]
+    },
+    {
+      "id": "B51",
+      "mode": "blitz",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "ลิเวอร์พูลจบพรีเมียร์ลีก 2019–20 ด้วยกี่คะแนน (สถิติสโมสร)?",
+      "hints": [
+        "มากกว่าฤดูกาลก่อนหน้าที่ได้ 97 คะแนน",
+        "ห่างอันดับสอง 18 คะแนน",
+        "ขาดอีกแค่ 1 คะแนนจะครบ 100"
+      ],
+      "answer": "99",
+      "aliases": [
+        "99 คะแนน",
+        "99 points",
+        "เก้าสิบเก้า"
+      ],
+      "explanation": "ลิเวอร์พูลเก็บได้ 99 คะแนนในฤดูกาล 2019–20 ซึ่งเป็นสถิติสูงสุดของสโมสร",
+      "sourceIds": [
+        "e3-lfc-honours-league",
+        "e3-lfc-shaqiri",
+        "e3-lfc-milner"
+      ]
+    },
+    {
+      "id": "B52",
+      "mode": "blitz",
+      "era": "2016–2020",
+      "difficulty": "hard",
+      "prompt": "แชมป์ลีกปี 2020 ยุติการรอคอยแชมป์ลีกสูงสุดของลิเวอร์พูลที่ยาวนานกี่ปี?",
+      "hints": [
+        "ยืนยันแชมป์เมื่อ 25 มิถุนายน 2020 หลังลีกหยุดพักเพราะโควิด-19",
+        "เป็นแชมป์ลีกสมัยที่ 19 ของสโมสร",
+        "ยาวนานสามทศวรรษ"
+      ],
+      "answer": "30",
+      "aliases": [
+        "30 ปี",
+        "30 years",
+        "สามสิบปี"
+      ],
+      "explanation": "แชมป์พรีเมียร์ลีก 2019–20 ยุติการรอคอยแชมป์ลีก 30 ปีของลิเวอร์พูล",
+      "sourceIds": [
+        "e3-lfc-honours-league",
+        "e3-lfc-klopp"
+      ]
+    },
+    {
+      "id": "B53",
+      "mode": "blitz",
+      "era": "2016–2020",
+      "difficulty": "expert",
+      "prompt": "Sadio Mané ยิงในพรีเมียร์ลีก 2018–19 ไปกี่ประตู จนได้รองเท้าทองคำร่วม?",
+      "hints": [
+        "เป็นฤดูกาลพรีเมียร์ลีกที่ดีที่สุดของเขา",
+        "Salah และ Aubameyang ยิงได้เท่ากัน",
+        "มากกว่า 20 ประตู"
+      ],
+      "answer": "22",
+      "aliases": [
+        "22 ประตู",
+        "22 goals",
+        "ยี่สิบสอง"
+      ],
+      "explanation": "Mané ยิง 22 ประตูในพรีเมียร์ลีก 2018–19 และได้รองเท้าทองคำร่วมกับ Salah และ Aubameyang",
+      "sourceIds": [
+        "e3-lfc-mane"
+      ]
+    },
+    {
+      "id": "B71",
+      "mode": "blitz",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "ใครรับตำแหน่งเฮดโค้ชลิเวอร์พูลต่อจาก Jürgen Klopp ในปี 2024?",
+      "hints": [
+        "เป็นชาวดัตช์",
+        "ย้ายมาจาก Feyenoord",
+        "พาทีมคว้าแชมป์ลีก 2024–25 ในฤดูกาลแรก"
+      ],
+      "answer": "Arne Slot",
+      "aliases": [
+        "อาร์เน่ สล็อต",
+        "สล็อต",
+        "Slot",
+        "Arne Slot"
+      ],
+      "explanation": "Arne Slot รับงานต่อจาก Klopp เมื่อ 1 มิถุนายน 2024 และพาทีมคว้าแชมป์ลีกสมัยที่ 20 ทันทีในฤดูกาลแรก",
+      "sourceIds": [
+        "e4-slot-appointed",
+        "e4-slot-info"
+      ]
+    },
+    {
+      "id": "B72",
+      "mode": "blitz",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "expert",
+      "prompt": "ใครคือเฮดโค้ชที่ลิเวอร์พูลแต่งตั้งต่อจาก Arne Slot ก่อนฤดูกาล 2026–27?",
+      "hints": [
+        "เป็นชาวสเปน",
+        "ก่อนหน้านี้คุมทีมในพรีเมียร์ลีกมา 3 ฤดูกาล",
+        "พา AFC Bournemouth ไปเล่นฟุตบอลยุโรปครั้งแรกในประวัติศาสตร์"
+      ],
+      "answer": "Andoni Iraola",
+      "aliases": [
+        "อันโดนี อิราโอล่า",
+        "อิราโอล่า",
+        "Iraola",
+        "Andoni Iraola"
+      ],
+      "explanation": "Andoni Iraola ย้ายจาก AFC Bournemouth มารับตำแหน่งเฮดโค้ชลิเวอร์พูลต่อจาก Arne Slot ก่อนฤดูกาล 2026–27",
+      "sourceIds": [
+        "e4-iraola-appointed",
+        "e4-slot-info"
+      ]
+    },
+    {
+      "id": "B73",
+      "mode": "blitz",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "ในเกมถล่ม Manchester United 7–0 เมื่อ 5 มีนาคม 2023 ใครยิงประตูแรก?",
+      "hints": [
+        "ประตูเกิดก่อนหมดครึ่งแรกไม่นาน",
+        "นักเตะทีมชาติเนเธอร์แลนด์",
+        "ย้ายมาจาก PSV Eindhoven ในเดือนมกราคม 2023"
+      ],
+      "answer": "Cody Gakpo",
+      "aliases": [
+        "โคดี้ กักโป",
+        "กักโป",
+        "Gakpo",
+        "Cody Gakpo"
+      ],
+      "explanation": "Cody Gakpo เปิดสกอร์ก่อนหมดครึ่งแรกในเกมที่ลิเวอร์พูลชนะ Manchester United 7–0 ชัยชนะที่ขาดที่สุดในเกมระหว่างสองทีม",
+      "sourceIds": [
+        "e4-mu70-highlights",
+        "e4-gakpo-agreement"
+      ]
+    },
+    {
+      "id": "B74",
+      "mode": "blitz",
+      "era": "2021–ปัจจุบัน",
+      "difficulty": "hard",
+      "prompt": "ใครโหม่งประตูชัยช่วงทดเจ็บ ทำให้ลิเวอร์พูลชนะ West Brom 2–1 ในการลุ้นโควตาแชมเปียนส์ลีกปี 2021?",
+      "hints": [
+        "เขาไม่ใช่กองหน้า และไม่ใช่กองหลัง",
+        "ชาวบราซิล",
+        "สวมเสื้อหมายเลข 1"
+      ],
+      "answer": "Alisson Becker",
+      "aliases": [
+        "อลิสซง เบ็คเกอร์",
+        "อลิสซง",
+        "Alisson",
+        "Becker"
+      ],
+      "explanation": "นายด่าน Alisson Becker โหม่งประตูชัยในช่วงทดเจ็บ พาลิเวอร์พูลชนะ West Brom 2–1 ในการลุ้นท็อปโฟร์",
+      "sourceIds": [
+        "e4-alisson-wba"
       ]
     }
   ]

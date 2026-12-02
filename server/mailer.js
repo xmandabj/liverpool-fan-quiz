@@ -31,12 +31,13 @@ export function mailConfig(env) {
 /** เนื้อหาอีเมล plain text สร้างจากผลที่เซิร์ฟเวอร์บันทึกไว้เท่านั้น */
 export function reportText(p) {
   const lines = [
-    'รายงานผลแมตช์หลัก · ลิเวอร์พูลแฟนพันธุ์แท้: คืนสอบที่แอนฟิลด์',
+    'รายงานผลแมตช์หลัก · ลิเวอร์พูลแฟนพันธุ์แท้: แกตายแน่ 555',
     p.nickname ? `ชื่อเล่น: ${p.nickname}` : 'ชื่อเล่น: (ไม่ได้ระบุ)',
     `วันเวลาที่จบ: ${p.finishedAt}`,
     `ผล: ${p.passed ? 'ผ่าน' : 'ไม่ผ่าน'}`,
     `คะแนนรวม: ${p.correct}/${p.total} (${p.percent}%)`,
     `จำนวนคำใบ้ที่เปิด: ${p.hints}`,
+    `จำนวนครั้งที่เพิ่มเวลา: ${p.extends ?? 0}`,
     'คะแนนแยกโหมด:',
     ...Object.entries(p.byMode).map(([m, v]) => `  - ${MODE_LABEL[m] || m}: ${v.correct}/${v.total}`),
   ];
