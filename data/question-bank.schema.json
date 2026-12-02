@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Liverpool Hardcore Quiz Question Bank (Thai)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "version", "language", "checkedOn", "match", "sources", "questions"],
+  "properties": {
+    "$schema": { "const": "./question-bank.schema.json" },
+    "version": { "const": "1.0.0" },
+    "language": { "const": "th" },
+    "checkedOn": { "type": "string", "format": "date" },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passPercent", "pointsPerCorrect", "modeOrder", "questionsByMode", "secondsByMode"],
+      "properties": {
+        "passPercent": { "const": 90 },
+        "pointsPerCorrect": { "const": 1 },
+        "modeOrder": { "const": ["player", "match", "image", "blitz"] },
+        "questionsByMode": { "$ref": "#/$defs/modeNumbers" },
+        "secondsByMode": { "$ref": "#/$defs/modeNumbers" }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/sourceId" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["publisher", "title", "url"],
+        "properties": {
+          "publisher": { "$ref": "#/$defs/text" },
+          "title": { "$ref": "#/$defs/text" },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+        }
+      }
+    },
+    "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "questionId": { "type": "string", "pattern": "^[A-Z][0-9]{2,}$" },
+    "sourceId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "modeNumbers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player", "match", "image", "blitz"],
+      "properties": {
+        "player": { "type": "integer", "minimum": 1 },
+        "match": { "type": "integer", "minimum": 1 },
+        "image": { "type": "integer", "minimum": 1 },
+        "blitz": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mode", "era", "difficulty", "prompt", "hints", "answer", "aliases", "explanation", "sourceIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/questionId" },
+        "mode": { "enum": ["player", "match", "image", "blitz"] },
+        "era": { "$ref": "#/$defs/text" },
+        "difficulty": { "enum": ["hard", "expert"] },
+        "prompt": { "$ref": "#/$defs/text" },
+        "hints": { "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+        "answer": { "$ref": "#/$defs/text" },
+        "aliases": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+        "explanation": { "$ref": "#/$defs/text" },
+        "sourceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/sourceId" } },
+        "visual": { "oneOf": [{ "$ref": "#/$defs/scoreboard" }, { "$ref": "#/$defs/licensedPhoto" }] }
+      },
+      "if": { "properties": { "mode": { "const": "image" } } },
+      "then": { "required": ["visual"] },
+      "else": { "not": { "required": ["visual"] } }
+    },
+    "scoreboard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "competition", "year", "left", "score", "right", "caption", "altTh"],
+      "properties": {
+        "kind": { "const": "scoreboard" },
+        "competition": { "$ref": "#/$defs/text" },
+        "year": { "type": "integer", "minimum": 1892 },
+        "left": { "$ref": "#/$defs/text" },
+        "score": { "type": "string", "pattern": "^[0-9]+[–-][0-9]+$" },
+        "right": { "$ref": "#/$defs/text" },
+        "caption": { "$ref": "#/$defs/text" },
+        "altTh": { "$ref": "#/$defs/text" }
+      },
+      "anyOf": [
+        { "properties": { "left": { "const": "?" } } },
+        { "properties": { "right": { "const": "?" } } },
+        { "properties": { "caption": { "pattern": "\\?" } } }
+      ]
+    },
+    "licensedPhoto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "assetPath", "altTh", "credit", "rights", "sourceUrl", "cropAllowed", "fallbackQuestionId"],
+      "properties": {
+        "kind": { "const": "licensed_photo" },
+        "assetPath": { "type": "string", "pattern": "^assets/quiz/[a-zA-Z0-9_-]+\\.(avif|webp|jpg|jpeg|png)$" },
+        "altTh": { "$ref": "#/$defs/text" },
+        "credit": { "$ref": "#/$defs/text" },
+        "rights": { "$ref": "#/$defs/text" },
+        "sourceUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "cropAllowed": { "type": "boolean" },
+        "fallbackQuestionId": { "$ref": "#/$defs/questionId" }
+      }
+    }
+  }
+}

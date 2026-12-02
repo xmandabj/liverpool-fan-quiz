@@ -1,0 +1,400 @@
+// ตรรกะเกมกลาง ใช้ร่วมกันทั้งเบราว์เซอร์ (โหมดในเครื่อง) และเซิร์ฟเวอร์ (โหมดรายงาน)
+// ทุกฟังก์ชันรับเวลา `now` จากผู้เรียก เพื่อให้ทดสอบเส้นตายได้แน่นอน
+
+export const MODE_LABEL = {
+  player: 'แฟ้มอดีตนักเตะ',
+  match: 'คืนที่แอนฟิลด์จำได้',
+  image: 'ห้องภาพปริศนา',
+  blitz: 'วัดใจ 12 วินาที',
+};
+export const MODES = ['player', 'match', 'image', 'blitz'];
+export const TIMINGS = ['standard', 'extended', 'untimed'];
+export const HISTORY_LIMIT = 20;
+
+const LATIN_FOLD = { ø: 'o', đ: 'd', ł: 'l', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', þ: 'th', ð: 'd' };
+
+/** ปรับรูปคำตอบ: ใช้กฎเดียวกันทั้งฝั่งผู้เล่นและคลัง */
+export function normalizeAnswer(input) {
+  if (typeof input !== 'string') return '';
+  return input
+    .normalize('NFKC')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '') // เครื่องหมายกำกับเสียงละติน (สระ/วรรณยุกต์ไทยอยู่ช่วง U+0E00 จึงไม่ถูกลบ)
+    .replace(/[øđłßæœıþð]/g, (c) => LATIN_FOLD[c])
+    .replace(/[​-‍﻿­]/g, '')
+    .replace(/[.'’‘`´ʼ"“”]/g, '')
+    .replace(/[-‐-―_/,·]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function answerKeys(q) {
+  return new Set([q.answer, ...q.aliases].map(normalizeAnswer).filter(Boolean));
+}
+
+export function isCorrect(q, text) {
+  const n = normalizeAnswer(text);
+  return n !== '' && answerKeys(q).has(n);
+}
+
+/** เกณฑ์ผ่าน: เทียบจำนวนเต็ม ไม่ใช้เปอร์เซ็นต์ที่ปัดเศษ */
+export function passes(correct, total, passPercent = 90) {
+  return total > 0 && 100 * correct >= passPercent * total;
+}
+export function neededToPass(total, passPercent = 90) {
+  return Math.ceil((passPercent * total) / 100);
+}
+/** เปอร์เซ็นต์สำหรับแสดงผล ตัดทศนิยม 2 ตำแหน่ง (ไม่ปัดขึ้น) จึงไม่มีทางเห็น 90.00 ทั้งที่ค่าจริงต่ำกว่า */
+export function percentText(correct, total) {
+  if (!(total > 0)) return '0.00';
+  return (Math.floor((correct * 10000) / total) / 100).toFixed(2);
+}
+
+export function cleanNickname(input) {
+  if (typeof input !== 'string') return '';
+  return input.normalize('NFKC').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+}
+
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle(list, rng) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const indexCache = new WeakMap();
+export function indexBank(bank) {
+  let idx = indexCache.get(bank);
+  if (!idx) {
+    idx = { byId: new Map(bank.questions.map((q) => [q.id, q])), conflicts: findConflicts(bank.questions) };
+    indexCache.set(bank, idx);
+  }
+  return idx;
+}
+const getQ = (bank, id) => indexBank(bank).byId.get(id);
+
+function questionText(q) {
+  const v = q.visual || {};
+  const parts = [q.prompt, ...q.hints, q.explanation, v.competition, v.left, v.right, v.caption, v.altTh];
+  return ` ${normalizeAnswer(parts.filter(Boolean).join(' | '))} `;
+}
+
+/** หาคู่คำถามที่เนื้อหาของข้อหนึ่งเปิดเผยคำตอบของอีกข้อ */
+export function findConflicts(questions) {
+  const texts = new Map(questions.map((q) => [q.id, questionText(q)]));
+  const keys = new Map(questions.map((q) => [q.id, [...answerKeys(q)].filter((k) => k.length >= 4)]));
+  const conflicts = new Map(questions.map((q) => [q.id, new Set()]));
+  const reveals = (text, key) => (/^[\x00-\x7f]+$/.test(key) ? text.includes(` ${key} `) : text.includes(key));
+  for (const a of questions) {
+    for (const b of questions) {
+      if (a.id === b.id) continue;
+      if (keys.get(b.id).some((k) => reveals(texts.get(a.id), k))) {
+        conflicts.get(a.id).add(b.id);
+        conflicts.get(b.id).add(a.id);
+      }
+    }
+  }
+  return conflicts;
+}
+
+const eraBucket = (q) => {
+  const m = /\d{4}/.exec(q.era);
+  return m ? Math.floor(Number(m[0]) / 10) : -1;
+};
+const isPhoto = (q) => q.visual && q.visual.kind === 'licensed_photo';
+const isScoreboard = (q) => q.visual && q.visual.kind === 'scoreboard';
+
+/**
+ * สุ่มชุดคำถาม: ไม่ซ้ำ ตามโควตาและลำดับโหมด กระจายยุค เลี่ยงข้อที่เฉลยกัน
+ * และให้ข้อที่เพิ่งเล่น (recent) มาทีหลังเพื่อสลับคลังระหว่างการเล่นซ้ำ
+ */
+export function pickQuestions(bank, { type = 'main', mode = null, rng = Math.random, recent = [] } = {}) {
+  const { byId, conflicts } = indexBank(bank);
+  const modes = type === 'main' ? bank.match.modeOrder : [mode];
+  const recentSet = new Set(recent);
+  const chosen = [];
+  const picked = new Map(modes.map((m) => [m, []]));
+  const blocked = new Set(); // ข้อที่เลือกแล้ว + ข้อสำรองที่จองไว้
+  const bucketCount = new Map();
+  const pools = new Map(modes.map((m) => [m, shuffle(bank.questions.filter((q) => q.mode === m), rng)]));
+  const slack = (m) => pools.get(m).length - bank.match.questionsByMode[m];
+
+  // เลือกโหมดที่คลังเหลือน้อยที่สุดก่อน เพื่อให้เลี่ยงคู่ที่เฉลยกันได้ครบทุกโหมด แล้วค่อยเรียงผลตามลำดับโหมดจริง
+  for (const m of [...modes].sort((a, b) => slack(a) - slack(b))) {
+    const pool = pools.get(m);
+    const quota = Math.min(bank.match.questionsByMode[m], pool.length);
+    for (let n = 0; n < quota; n++) {
+      const usable = pool.filter((q) => {
+        if (blocked.has(q.id)) return false;
+        if (isPhoto(q)) {
+          const fb = byId.get(q.visual.fallbackQuestionId);
+          if (!fb || !isScoreboard(fb) || blocked.has(fb.id)) return false;
+        }
+        return true;
+      });
+      if (!usable.length) break;
+      const clean = usable.filter((q) => !chosen.some((id) => conflicts.get(q.id).has(id)));
+      const candidates = clean.length ? clean : usable;
+      let best = null;
+      let bestScore = Infinity;
+      candidates.forEach((q, order) => {
+        const score = (recentSet.has(q.id) ? 1e6 : 0) + (bucketCount.get(eraBucket(q)) || 0) * 1e3 + order;
+        if (score < bestScore) { best = q; bestScore = score; }
+      });
+      chosen.push(best.id);
+      picked.get(m).push(best.id);
+      blocked.add(best.id);
+      if (isPhoto(best)) blocked.add(best.visual.fallbackQuestionId);
+      bucketCount.set(eraBucket(best), (bucketCount.get(eraBucket(best)) || 0) + 1);
+    }
+  }
+  return modes.flatMap((m) => picked.get(m));
+}
+
+export function createSession(bank, opts, now, rng = Math.random) {
+  const type = opts.type === 'practice' ? 'practice' : 'main';
+  const mode = type === 'practice' && MODES.includes(opts.mode) ? opts.mode : null;
+  if (type === 'practice' && !mode) throw new Error('practice mode required');
+  const timing = type === 'practice' && TIMINGS.includes(opts.timing) ? opts.timing : 'standard';
+  const recent = Array.isArray(opts.recent) ? opts.recent.filter((x) => typeof x === 'string').slice(0, 200) : [];
+  const ids = pickQuestions(bank, { type, mode, rng, recent });
+  const s = {
+    v: 1,
+    id: String(opts.id),
+    source: opts.source === 'server' ? 'server' : 'local',
+    type,
+    practiceMode: mode,
+    timing,
+    nickname: cleanNickname(opts.nickname),
+    storeGiven: opts.storeGiven !== false,
+    createdAt: now,
+    finishedAt: null,
+    slots: ids.map((qid) => ({ qid, plannedQid: qid, usedFallback: false })),
+    index: 0,
+    phase: 'locked',
+    startedAt: null,
+    deadline: null,
+    hints: 0,
+    results: [],
+  };
+  s.index = -1;
+  advance(bank, s, now);
+  return s;
+}
+
+function limitMs(bank, s, q) {
+  if (s.timing === 'untimed') return null;
+  return bank.match.secondsByMode[q.mode] * 1000 * (s.timing === 'extended' ? 2 : 1);
+}
+
+function activate(bank, s, now) {
+  const q = getQ(bank, s.slots[s.index].qid);
+  const limit = limitMs(bank, s, q);
+  s.phase = 'active';
+  s.startedAt = now;
+  s.hints = 0;
+  s.deadline = limit === null ? null : now + limit;
+}
+
+function advance(bank, s, now) {
+  s.index += 1;
+  if (s.index >= s.slots.length) {
+    s.phase = 'done';
+    s.finishedAt = now;
+    s.deadline = null;
+    return;
+  }
+  const q = getQ(bank, s.slots[s.index].qid);
+  if (isPhoto(q)) {
+    // รูปถ่ายต้องพร้อมก่อนเริ่มเวลา: รอให้ไคลเอนต์ยืนยันผ่าน begin()
+    s.phase = 'prepare';
+    s.startedAt = null;
+    s.deadline = null;
+    s.hints = 0;
+  } else {
+    activate(bank, s, now);
+  }
+}
+
+function lock(bank, s, outcome, now, given) {
+  const slot = s.slots[s.index];
+  const q = getQ(bank, slot.qid);
+  const limit = limitMs(bank, s, q);
+  let ms = Math.max(0, now - s.startedAt);
+  if (limit !== null) ms = Math.min(ms, limit);
+  const r = { qid: slot.qid, mode: q.mode, outcome, hints: s.hints, ms };
+  if (s.storeGiven && typeof given === 'string') r.given = given.slice(0, 80);
+  s.results.push(r);
+  s.phase = 'locked';
+  s.deadline = null;
+}
+
+/** บันทึกหมดเวลาเมื่อเลยเส้นตาย (เกิดได้ครั้งเดียวเพราะตรวจ phase) */
+export function tick(bank, s, now) {
+  if (s.phase === 'active' && s.deadline !== null && now >= s.deadline) {
+    lock(bank, s, 'timeout', s.deadline);
+    return true;
+  }
+  return false;
+}
+
+/** เริ่มเวลาของข้อรูปถ่ายหลังไคลเอนต์โหลดรูปเสร็จ ถ้ารูปไม่พร้อมให้สลับข้อสำรองก่อนเริ่มเวลา */
+export function begin(bank, s, now, { assetOk = true } = {}) {
+  if (s.phase !== 'prepare') return { ok: false, reason: 'phase' };
+  const slot = s.slots[s.index];
+  if (!assetOk) {
+    slot.qid = getQ(bank, slot.qid).visual.fallbackQuestionId;
+    slot.usedFallback = true;
+  }
+  activate(bank, s, now);
+  return { ok: true };
+}
+
+export function openHint(bank, s, now) {
+  tick(bank, s, now);
+  if (s.phase !== 'active') return { ok: false, reason: 'phase' };
+  if (s.hints >= 3) return { ok: false, reason: 'max' };
+  s.hints += 1;
+  return { ok: true };
+}
+
+export function submit(bank, s, text, now) {
+  tick(bank, s, now); // คำตอบที่มาถึงเส้นตายหรือหลังเส้นตายถือว่าหมดเวลา
+  if (s.phase !== 'active') return { ok: false, reason: 'phase' };
+  if (typeof text !== 'string' || text.trim() === '') return { ok: false, reason: 'empty' };
+  const q = getQ(bank, s.slots[s.index].qid);
+  lock(bank, s, isCorrect(q, text) ? 'correct' : 'wrong', now, text.trim());
+  return { ok: true };
+}
+
+export function skip(bank, s, now) {
+  tick(bank, s, now);
+  if (s.phase !== 'active') return { ok: false, reason: 'phase' };
+  lock(bank, s, 'skip', now);
+  return { ok: true };
+}
+
+export function next(bank, s, now) {
+  tick(bank, s, now);
+  if (s.phase !== 'locked') return { ok: false, reason: 'phase' };
+  advance(bank, s, now);
+  return { ok: true };
+}
+
+const sourcesOf = (bank, q) => q.sourceIds.map((id) => bank.sources[id]).filter(Boolean)
+  .map(({ publisher, title, url }) => ({ publisher, title, url }));
+
+function publicVisual(q, revealed) {
+  const v = q.visual;
+  if (!v) return null;
+  if (v.kind === 'scoreboard') {
+    const { kind, competition, year, left, score, right, caption, altTh } = v;
+    return { kind, competition, year, left, score, right, caption, altTh };
+  }
+  // รูปถ่าย: ไม่ส่ง sourceUrl/rights ก่อนเฉลย เพราะอาจบอกใบ้ตัวบุคคล
+  const out = { kind: v.kind, assetPath: v.assetPath, altTh: v.altTh, cropAllowed: v.cropAllowed };
+  if (revealed) Object.assign(out, { credit: v.credit, rights: v.rights, sourceUrl: v.sourceUrl });
+  return out;
+}
+
+/** มุมมองที่ผู้เล่นควรเห็นในสถานะปัจจุบันเท่านั้น (ไม่มีเฉลยหรือใบ้ที่ยังไม่เปิด) */
+export function view(bank, s, now) {
+  tick(bank, s, now);
+  const total = s.slots.length;
+  const correct = s.results.filter((r) => r.outcome === 'correct').length;
+  const base = {
+    id: s.id, source: s.source, type: s.type, practiceMode: s.practiceMode, timing: s.timing,
+    nickname: s.nickname, phase: s.phase, index: Math.min(s.index, total - 1), total, correct,
+    outcomes: s.results.map((r) => r.outcome),
+    modePlan: s.slots.map((slot) => getQ(bank, slot.qid).mode),
+  };
+  if (s.phase === 'done') return { ...base, summary: summarize(bank, s) };
+  const q = getQ(bank, s.slots[s.index].qid);
+  const limit = limitMs(bank, s, q);
+  const question = { mode: q.mode, era: q.era, difficulty: q.difficulty, limitMs: limit };
+  if (s.phase === 'prepare') {
+    return { ...base, question: { ...question, visual: publicVisual(q, false) } };
+  }
+  Object.assign(question, {
+    prompt: q.prompt,
+    visual: publicVisual(q, s.phase === 'locked'),
+    hints: q.hints.slice(0, s.hints),
+    hintsTotal: q.hints.length,
+  });
+  if (s.phase === 'active') {
+    return { ...base, question, remainingMs: s.deadline === null ? null : Math.max(0, s.deadline - now) };
+  }
+  const r = s.results[s.results.length - 1];
+  return {
+    ...base,
+    question,
+    locked: {
+      outcome: r.outcome, ms: r.ms, hints: r.hints, given: r.given ?? null,
+      answer: q.answer, explanation: q.explanation, sources: sourcesOf(bank, q),
+      isLast: s.index === total - 1,
+    },
+  };
+}
+
+export function summarize(bank, s) {
+  const total = s.slots.length; // ตัวหารคือจำนวนข้อที่กำหนดทั้งรอบ รวมข้ามและหมดเวลา
+  const correct = s.results.filter((r) => r.outcome === 'correct').length;
+  const byMode = {};
+  for (const slot of s.slots) {
+    const m = getQ(bank, slot.qid).mode;
+    byMode[m] ??= { correct: 0, total: 0, hints: 0, ms: 0 };
+    byMode[m].total += 1;
+  }
+  for (const r of s.results) {
+    byMode[r.mode].hints += r.hints;
+    byMode[r.mode].ms += r.ms;
+    if (r.outcome === 'correct') byMode[r.mode].correct += 1;
+  }
+  const passPercent = bank.match.passPercent;
+  return {
+    id: s.id, source: s.source, type: s.type, practiceMode: s.practiceMode, timing: s.timing,
+    nickname: s.nickname, startedAt: s.createdAt, finishedAt: s.finishedAt,
+    correct, total, passPercent,
+    passed: passes(correct, total, passPercent),
+    needed: neededToPass(total, passPercent),
+    percent: percentText(correct, total),
+    hints: s.results.reduce((n, r) => n + r.hints, 0),
+    timeMs: s.results.reduce((n, r) => n + r.ms, 0),
+    byMode,
+    items: s.results.map((r, i) => {
+      const q = getQ(bank, r.qid);
+      return {
+        no: i + 1, qid: r.qid, mode: r.mode, era: q.era, prompt: q.prompt, outcome: r.outcome,
+        hints: r.hints, ms: r.ms, given: r.given ?? null, answer: q.answer, explanation: q.explanation,
+        usedFallback: s.slots[i].usedFallback, plannedQid: s.slots[i].plannedQid,
+        sources: sourcesOf(bank, q),
+      };
+    }),
+  };
+}
+
+/** ข้อมูลที่จะส่งให้ผู้จัดเกม: ไม่มีคำตอบที่พิมพ์ อีเมล ไอพี หรือข้อมูลเครื่อง */
+export function reportPayload(summary) {
+  const out = {
+    finishedAt: new Date(summary.finishedAt).toISOString(),
+    correct: summary.correct, total: summary.total, percent: summary.percent,
+    passed: summary.passed, hints: summary.hints,
+    byMode: Object.fromEntries(Object.entries(summary.byMode).map(([m, v]) => [m, { correct: v.correct, total: v.total }])),
+  };
+  if (summary.nickname) out.nickname = summary.nickname;
+  return out;
+}

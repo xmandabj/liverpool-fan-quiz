@@ -1,0 +1,20 @@
+{
+  "name": "liverpool-fan-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ลิเวอร์พูลแฟนพันธุ์แท้: คืนสอบที่แอนฟิลด์ — เกมควิซภาษาไทย",
+  "scripts": {
+    "sync": "node scripts/sync-bank.mjs",
+    "validate": "node scripts/validate-bank.mjs",
+    "test": "node --test",
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}
