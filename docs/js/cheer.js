@@ -2,8 +2,8 @@
 // - เริ่มเงียบเสมอ: ไม่โหลด iframe จนกว่าผู้เล่นจะกดเล่นเอง
 // - ตัวเล่นมองเห็นตลอดเวลาที่เล่น (ปิดแผง = ถอดตัวเล่นออก ไม่มีการซ่อนแล้วเล่นต่อ)
 // - โมดูลนี้ไม่แตะสถานะเกม เวลา หรือคะแนน ถ้าคลิปโหลดไม่ขึ้น ควิซเล่นต่อได้ตามปกติ
-import { h } from './dom.js';
-import { RECOMMENDED, EMBED_ORIGIN, parseYouTubeId, watchUrl, embedUrl } from './cheer-util.js';
+import { h } from './dom.js?v=202612022214';
+import { RECOMMENDED, EMBED_ORIGIN, parseYouTubeId, watchUrl, embedUrl } from './cheer-util.js?v=202612022214';
 
 const READY_TIMEOUT_MS = 10000;
 const YT_ERROR = {

@@ -1,11 +1,11 @@
-import { MODE_LABEL, MODES, cleanNickname } from './core.js';
-import { h, extLink } from './dom.js';
-import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js';
-import { createMascot } from './mascot.js';
-import { sfx } from './audio.js';
-import { setupCheer } from './cheer.js';
-import { createDucks } from './ducks.js';
-import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js';
+import { MODE_LABEL, MODES, cleanNickname } from './core.js?v=202612022214';
+import { h, extLink } from './dom.js?v=202612022214';
+import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js?v=202612022214';
+import { createMascot } from './mascot.js?v=202612022214';
+import { sfx } from './audio.js?v=202612022214';
+import { setupCheer } from './cheer.js?v=202612022214';
+import { createDucks } from './ducks.js?v=202612022214';
+import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js?v=202612022214';
 
 const app = document.getElementById('app');
 const livePolite = document.getElementById('live-polite');
@@ -466,7 +466,7 @@ async function boot() {
   if (config) {
     driver = new RemoteDriver(store, config);
   } else {
-    const bank = await (await fetch('data/question-bank.th.json')).json();
+    const bank = await (await fetch('data/question-bank.th.json?v=202612022214')).json();
     driver = new LocalDriver(bank, store);
   }
   const resumed = await driver.resume();
