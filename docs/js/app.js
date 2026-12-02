@@ -2,7 +2,8 @@ import { MODE_LABEL, MODES, cleanNickname } from './core.js';
 import { h, extLink } from './dom.js';
 import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js';
 import { createMascot } from './mascot.js';
-import { setupMusic, sfx } from './audio.js';
+import { sfx } from './audio.js';
+import { setupCheer } from './cheer.js';
 import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js';
 
 const app = document.getElementById('app');
@@ -38,7 +39,9 @@ const fmtDuration = (ms) => {
 const fmtDate = (t) => new Date(t).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
 const reducedMotion = () => settings.reduce || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function mount(...nodes) {
+/** screen: 'home' = แผงเพลงอยู่เหนือเนื้อหา, 'play' = แผงเพลงอยู่ใต้การ์ดโจทย์ (จอแคบ) */
+function mount(screen, ...nodes) {
+  document.body.dataset.screen = screen;
   app.replaceChildren(...nodes);
 }
 function focusFirst(el) {
@@ -74,7 +77,7 @@ function setupSettings() {
   reduce.addEventListener('change', () => { settings.reduce = reduce.checked; saveSettings(store, settings); applySettings(); });
   sfxBox.addEventListener('change', () => { settings.sfx = sfxBox.checked; saveSettings(store, settings); });
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', applySettings);
-  setupMusic();
+  setupCheer();
   applySettings();
 }
 
@@ -83,18 +86,13 @@ function renderHome() {
   stopTimer();
   view = null;
   mascot.react('idle');
-  let timing = 'standard';
   const nick = h('input', { id: 'nick', type: 'text', maxlength: 24, autocomplete: 'off', value: settings.nickname || '', placeholder: 'เว้นว่างได้' });
   const start = (opts) => guard(async () => {
     settings.nickname = cleanNickname(nick.value);
     saveSettings(store, settings);
     show(await driver.start({ ...opts, nickname: settings.nickname }));
   });
-  const timingRadios = Object.entries(TIMING_LABEL).map(([value, label]) =>
-    h('label', { class: 'check' },
-      h('input', { type: 'radio', name: 'timing', value, checked: value === timing, onchange: () => { timing = value; } }), label));
-
-  mount(
+  mount('home',
     h('section', { class: 'card', 'aria-labelledby': 'rules-title' },
       h('h2', { id: 'rules-title' }, 'กติกาคืนสอบ'),
       h('ul', { class: 'rules' },
@@ -110,12 +108,6 @@ function renderHome() {
       h('p', { class: 'small' }, driver.kind === 'server'
         ? 'โหมดเซิร์ฟเวอร์: คำถาม เวลา และคะแนนตรวจที่เซิร์ฟเวอร์'
         : 'โหมดในเครื่อง: ผลเก็บในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งข้อมูลออก')),
-    h('section', { class: 'card', 'aria-labelledby': 'practice-title' },
-      h('h2', { id: 'practice-title' }, 'ซ้อมทีละโหมด'),
-      h('p', { class: 'small' }, 'ผลซ้อมแยกจากแมตช์หลัก เลือกเวลาได้'),
-      h('fieldset', { class: 'inline' }, h('legend', {}, 'เวลาในการซ้อม'), timingRadios),
-      h('div', { class: 'grid' }, MODES.map((mode) =>
-        h('button', { type: 'button', class: 'btn', onclick: () => start({ type: 'practice', mode, timing }) }, `ซ้อม: ${MODE_LABEL[mode]}`)))),
     h('section', { class: 'card' },
       h('button', { type: 'button', class: 'btn ghost', onclick: renderHistory }, `ดูผลย้อนหลัง (${historyOf(store).length} รอบ)`)));
 }
@@ -235,7 +227,7 @@ function renderPlay(prevInput) {
     }),
   }, hintsLeft === 0 ? 'เปิดคำใบ้ครบ 3/3 แล้ว' : `เปิดคำใบ้ ${q.hints.length + 1}/${q.hintsTotal}`);
 
-  mount(
+  mount('play',
     h('section', { class: 'card play', 'aria-labelledby': 'prompt' },
       header(),
       timed
@@ -260,7 +252,7 @@ function renderPlay(prevInput) {
 async function renderPrepare() {
   stopTimer();
   const v = view.question.visual;
-  mount(h('section', { class: 'card play' }, header(), h('p', { class: 'loading', role: 'status' }, 'กำลังเตรียมภาพ เวลายังไม่เริ่ม…')));
+  mount('play', h('section', { class: 'card play' }, header(), h('p', { class: 'loading', role: 'status' }, 'กำลังเตรียมภาพ เวลายังไม่เริ่ม…')));
   const ok = await preloadPhoto(v.assetPath);
   guard(async () => show(await driver.begin(ok)));
 }
@@ -282,7 +274,7 @@ function renderLocked() {
     onclick: () => guard(async () => { mascot.react('idle'); show(await driver.next()); }),
   }, L.isLast ? 'ดูสรุปผล' : 'ข้อต่อไป');
 
-  mount(
+  mount('play',
     h('section', { class: 'card play', 'aria-labelledby': 'prompt' },
       header(),
       h('p', { class: `verdict verdict-${L.outcome}` }, h('span', { class: 'verdict-icon', 'aria-hidden': 'true' }, o.icon), o.text,
@@ -354,7 +346,7 @@ function renderSummary(s, { fresh = false } = {}) {
   }
   const missed = s.items.filter((i) => i.outcome !== 'correct');
   const title = h('h2', { id: 'sum-title', tabindex: -1 }, s.type === 'main' ? 'สรุปผลแมตช์หลัก' : `สรุปผลซ้อม · ${MODE_LABEL[s.practiceMode]}`);
-  mount(
+  mount('home',
     h('section', { class: 'card', 'aria-labelledby': 'sum-title' },
       title,
       h('p', { class: `result ${s.passed ? 'pass' : 'fail'}` },
@@ -410,12 +402,12 @@ function renderHistory() {
       h('li', {},
         h('button', { type: 'button', class: 'linklike', onclick: () => renderSummary(s) },
           `${s.passed ? '★ ผ่าน' : '✗ ไม่ผ่าน'} · ${s.correct}/${s.total} (${s.percent}%) · ${s.type === 'practice' ? `${MODE_LABEL[s.practiceMode]} · ` : ''}${fmtDate(s.finishedAt)}${s.nickname ? ` · ${s.nickname}` : ''}`)))));
-  mount(
+  mount('home',
     h('section', { class: 'card', 'aria-labelledby': 'hist-title' },
       title,
       h('p', { class: 'small' }, `เก็บ ${list.length} จากสูงสุด 20 รอบล่าสุด ในเบราว์เซอร์นี้เท่านั้น`),
       section('แมตช์หลัก', list.filter((s) => s.type === 'main')),
-      section('ผลซ้อม', list.filter((s) => s.type === 'practice')),
+      list.some((s) => s.type === 'practice') ? section('ผลซ้อม', list.filter((s) => s.type === 'practice')) : null,
       h('div', { class: 'row' },
         h('button', { type: 'button', class: 'btn primary', onclick: () => { renderHome(); focusFirst(); } }, 'กลับหน้าแรก'),
         h('button', { type: 'button', class: 'btn', disabled: list.length === 0, onclick: () => downloadJson(list, 'lfc-quiz-history.json') }, 'ส่งออก JSON ทั้งหมด'),
@@ -452,6 +444,6 @@ async function boot() {
 
 boot().catch((err) => {
   console.error(err);
-  mount(h('section', { class: 'card' }, h('h2', {}, 'เปิดเกมไม่สำเร็จ'),
+  mount('home', h('section', { class: 'card' }, h('h2', {}, 'เปิดเกมไม่สำเร็จ'),
     h('p', {}, 'โหลดคลังคำถามไม่ได้ ตรวจว่าเปิดผ่านเว็บเซิร์ฟเวอร์ (ไม่ใช่เปิดไฟล์ตรง ๆ) แล้วลองรีเฟรช')));
 });
