@@ -103,9 +103,9 @@ test('เซิร์ฟเวอร์: เวลาเป็นของเซ
     const c = await s.client();
     let { body } = await c.call('sessions', 'POST', { type: 'practice', mode: 'blitz' });
     const id = body.view.id;
-    assert.equal(body.view.remainingMs, 60000);
+    assert.equal(body.view.remainingMs, 90000);
     const q = bank.questions.find((x) => x.prompt === body.view.question.prompt);
-    s.clock.t += 60000;
+    s.clock.t += 90000;
     ({ body } = await c.call(`sessions/${id}/answer`, 'POST', { text: q.answer }));
     assert.equal(body.view.locked.outcome, 'timeout');
     assert.equal((await c.call(`results/${id}/preview`)).status, 409); // ยังไม่จบ และผลซ้อมไม่ส่งรายงาน

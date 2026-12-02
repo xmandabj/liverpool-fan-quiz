@@ -197,7 +197,7 @@ test('ตอบได้ครั้งเดียว: ส่งรัว ช�
   assert.equal(v.locked.answer, cur.answer);
   assert.ok(v.locked.sources.length >= 1 && v.locked.sources.every((x) => x.url.startsWith('https://')));
   core.next(bank, s, T0 + 2000);
-  assert.equal(s.deadline, T0 + 2000 + 60000); // ข้อต่อไปเริ่มเวลาใหม่
+  assert.equal(s.deadline, T0 + 2000 + 90000); // ข้อต่อไปเริ่มเวลาใหม่
   core.skip(bank, s, T0 + 3000);
   assert.equal(s.results[1].outcome, 'skip');
 });
@@ -205,16 +205,16 @@ test('ตอบได้ครั้งเดียว: ส่งรัว ช�
 test('เวลา: ถึงเส้นตายพอดีถือว่าหมดเวลา และบันทึกครั้งเดียว', () => {
   const s = newSession();
   const cur = current(s);
-  assert.equal(s.deadline, T0 + 60000);
-  assert.equal(core.submit(bank, s, cur.answer, T0 + 60000).ok, false);
+  assert.equal(s.deadline, T0 + 90000);
+  assert.equal(core.submit(bank, s, cur.answer, T0 + 90000).ok, false);
   assert.equal(s.results[0].outcome, 'timeout');
-  assert.equal(s.results[0].ms, 60000);
+  assert.equal(s.results[0].ms, 90000);
   core.tick(bank, s, T0 + 99000);
   core.view(bank, s, T0 + 99000);
   assert.equal(s.results.length, 1);
   // ก่อนเส้นตาย 1 ms ยังส่งได้
   const s2 = newSession();
-  assert.equal(core.submit(bank, s2, current(s2).answer, T0 + 59999).ok, true);
+  assert.equal(core.submit(bank, s2, current(s2).answer, T0 + 89999).ok, true);
   assert.equal(s2.results[0].outcome, 'correct');
 });
 
@@ -227,7 +227,7 @@ test('กู้สถานะ: รีเฟรช/กลับจากแท�
   let v = core.view(bank, restored, T0 + 12000);
   assert.equal(v.index, 1);
   assert.equal(v.question.hints.length, 1);
-  assert.equal(v.remainingMs, 60000 - 10000);
+  assert.equal(v.remainingMs, 90000 - 10000);
   assert.deepEqual(v.outcomes, ['correct']);
   const late = JSON.parse(JSON.stringify(restored));
   v = core.view(bank, late, T0 + 500000); // กลับมาหลังเลยเส้นตาย
@@ -330,7 +330,7 @@ test('รูปถ่าย: รอรูปก่อนเริ่มเวล
   v = core.view(only, missing, T0 + 61000);
   assert.equal(v.phase, 'active');
   assert.equal(v.question.visual.kind, 'scoreboard');
-  assert.equal(v.remainingMs, 60000);
+  assert.equal(v.remainingMs, 90000);
   assert.equal(core.begin(only, missing, T0 + 62000, { assetOk: true }).ok, false); // สลับได้ก่อนเริ่มเวลาเท่านั้น
   core.submit(only, missing, 'AC Milan', T0 + 63000);
   core.next(only, missing, T0 + 64000);
@@ -345,40 +345,73 @@ test('รูปถ่าย: รอรูปก่อนเริ่มเวล
   assert.equal(v.question.prompt, 'นักเตะในภาพคือใคร?');
 });
 
-test('เพิ่มเวลา: +30 วิ สูงสุด 5 ครั้งต่อข้อ ครั้งที่ 6 ถูกปฏิเสธ ขึ้นข้อใหม่ได้สิทธิ์ใหม่ ไม่กระทบคะแนน', () => {
+test('เพิ่มเวลา: +60 วิ สูงสุด 5 ครั้งต่อข้อ ครั้งที่ 6 ถูกปฏิเสธ ขึ้นข้อใหม่ได้สิทธิ์ใหม่ ไม่กระทบคะแนน', () => {
   const s = newSession();
   let t = T0;
-  assert.equal(s.deadline, T0 + 60000);
+  assert.equal(s.deadline, T0 + 90000); // ทุกข้อเริ่ม 90 วิ
   for (let i = 1; i <= 5; i++) {
     const d = s.deadline;
     assert.equal(core.extendTime(bank, s, t + i * 1000).ok, true, `ครั้งที่ ${i}`);
-    assert.equal(s.deadline, d + 30000); // บวกจากเวลาที่เหลือ
+    assert.equal(s.deadline, d + 60000); // บวกจากเวลาที่เหลือ
     const v = core.view(bank, s, t + i * 1000);
     assert.equal(v.extendsUsed, i);
     assert.equal(v.extendsLeft, 5 - i);
   }
   assert.deepEqual(core.extendTime(bank, s, t + 6000), { ok: false, reason: 'max' }); // ครั้งที่ 6
-  assert.equal(s.deadline, T0 + 210000); // สูงสุด 3 นาที 30 วิ ต่อข้อ
+  assert.equal(s.deadline, T0 + 390000); // สูงสุด 6 นาที 30 วิ ต่อข้อ
   let v = core.view(bank, s, t + 6000);
-  assert.equal(v.question.limitMs, 210000);
+  assert.equal(v.question.limitMs, 390000);
   assert.equal(v.canExtend, false);
-  // รีเฟรช (อ่านสถานะกลับจากที่จัดเก็บ) แล้วยังกดเกิน 5 ไม่ได้
-  const restored = JSON.parse(JSON.stringify(s));
+  const restored = JSON.parse(JSON.stringify(s)); // รีเฟรชแล้วยังกดเกิน 5 ไม่ได้
   assert.equal(core.extendTime(bank, restored, t + 7000).ok, false);
-  // ตอบหลังเส้นตายเดิม (60 วิ) แต่ก่อนเส้นตายใหม่ยังนับ
-  assert.equal(core.submit(bank, s, current(s).answer, t + 200000).ok, true);
+  assert.equal(core.submit(bank, s, current(s).answer, t + 380000).ok, true); // หลังเส้นตายเดิมแต่ก่อนเส้นตายใหม่
   assert.equal(s.results[0].outcome, 'correct');
-  assert.equal(s.results[0].ms, 200000);
+  assert.equal(s.results[0].ms, 380000);
   assert.equal(s.results[0].extends, 5);
-  assert.equal(core.extendTime(bank, s, t + 200001).ok, false); // หลังล็อกคำตอบเพิ่มไม่ได้
-  t += 300000;
+  assert.equal(core.extendTime(bank, s, t + 380001).ok, false); // หลังล็อกคำตอบเพิ่มไม่ได้
+  t += 500000;
   core.next(bank, s, t);
   v = core.view(bank, s, t);
-  assert.equal(v.extendsLeft, 5); // ข้อใหม่สิทธิ์ใหม่
-  assert.equal(v.remainingMs, 60000);
-  assert.equal(core.extendTime(bank, s, t + 60000).ok, false); // หลังหมดเวลาเพิ่มไม่ได้
+  assert.equal(v.extendsLeft, 5);
+  assert.equal(v.remainingMs, 90000);
+  assert.equal(core.extendTime(bank, s, t + 90000).ok, false); // หลังหมดเวลาเพิ่มไม่ได้
   assert.equal(s.results[1].outcome, 'timeout');
   const sum = playOut(s, 0);
   assert.equal(sum.extendsUsed, 5);
   assert.equal(sum.correct, 1);
+});
+
+test('คำใบ้พิเศษ: ต้องเปิดคำใบ้ปกติครบ 3 ก่อน ข้อละครั้ง รวม 5 ข้อต่อแมตช์ ข้อที่ 6 ถูกปฏิเสธ ไม่หักคะแนน', () => {
+  assert.equal(core.bonusHintText('Xabi Alonso'), 'X··· A····· (2 คำ: 4 + 6 ตัวอักษร)');
+  assert.equal(core.bonusHintText('Trent Alexander-Arnold'), 'T···· A·············· (2 คำ: 5 + 15 ตัวอักษร)');
+  assert.equal(core.bonusHintText('99'), 'เป็นตัวเลข 2 หลัก ขึ้นต้นด้วย 9');
+  const s = newSession();
+  let t = T0;
+  for (let i = 1; i <= 6; i++) {
+    const cur = current(s);
+    assert.deepEqual(core.openBonusHint(bank, s, t + 100), { ok: false, reason: 'hints-first' });
+    core.openHint(bank, s, t + 200); core.openHint(bank, s, t + 300); core.openHint(bank, s, t + 400);
+    const r = core.openBonusHint(bank, s, t + 500);
+    if (i <= 5) {
+      assert.equal(r.ok, true, `ข้อที่ ${i}`);
+      const v = core.view(bank, s, t + 600);
+      assert.equal(v.question.bonusHint, core.bonusHintText(cur.answer));
+      assert.ok(!JSON.stringify(v).includes(`"${cur.answer}"`)); // ยังไม่เผยเฉลยเต็ม
+      assert.equal(v.bonusUsed, i);
+      assert.deepEqual(core.openBonusHint(bank, s, t + 700), { ok: false, reason: 'already' });
+    } else {
+      assert.deepEqual(r, { ok: false, reason: 'max' }); // ข้อที่ 6
+      assert.equal(core.view(bank, s, t + 600).canBonus, false);
+    }
+    core.submit(bank, s, cur.answer, t + 1000);
+    assert.equal(s.results.at(-1).outcome, 'correct'); // ไม่หักคะแนน
+    t += 2000;
+    core.next(bank, s, t);
+  }
+  const restored = JSON.parse(JSON.stringify(s)); // รีเฟรชแล้วยังใช้เกิน 5 ไม่ได้
+  core.openHint(bank, restored, t + 1); core.openHint(bank, restored, t + 2); core.openHint(bank, restored, t + 3);
+  assert.equal(core.openBonusHint(bank, restored, t + 4).ok, false);
+  const sum = playOut(s, 0);
+  assert.equal(sum.bonusUsed, 5);
+  assert.equal(sum.correct, 6);
 });

@@ -19,10 +19,10 @@
       "blitz": 6
     },
     "secondsByMode": {
-      "player": 60,
-      "match": 60,
-      "image": 60,
-      "blitz": 60
+      "player": 90,
+      "match": 90,
+      "image": 90,
+      "blitz": 90
     }
   },
   "sources": {

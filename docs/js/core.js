@@ -10,8 +10,10 @@ export const MODE_LABEL = {
 export const MODES = ['player', 'match', 'image', 'blitz'];
 export const TIMINGS = ['standard', 'extended', 'untimed'];
 export const HISTORY_LIMIT = 20;
-export const EXTEND_MAX = 5;      // เพิ่มเวลาได้สูงสุด 5 ครั้งต่อข้อ (60 วิ + 5×30 วิ = สูงสุด 3 นาที 30 วิ ต่อข้อ)
-export const EXTEND_MS = 30000;   // ครั้งละ 30 วินาที บวกจากเวลาที่เหลือ
+export const EXTEND_MAX = 5;      // เพิ่มเวลาได้สูงสุด 5 ครั้งต่อข้อ (90 วิ + 5×60 วิ = สูงสุด 6 นาที 30 วิ ต่อข้อ)
+export const EXTEND_MS = 60000;   // ครั้งละ 60 วินาที บวกจากเวลาที่เหลือ
+export const BONUS_MAX = 5;       // คำใบ้พิเศษใช้ได้ 5 ข้อต่อแมตช์ (ข้อละครั้ง หลังเปิดคำใบ้ปกติครบ 3)
+export const BONUS_DUCKS = 5;     // ใช้คำใบ้พิเศษหนึ่งครั้ง เป็ดล้มตาย 5 ตัว (แค่เอฟเฟกต์ ไม่หักคะแนน)
 
 const LATIN_FOLD = { ø: 'o', đ: 'd', ł: 'l', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', þ: 'th', ð: 'd' };
 
@@ -288,6 +290,8 @@ export function createSession(bank, opts, now, rng = Math.random) {
     deadline: null,
     hints: 0,
     extends: 0,
+    bonus: false,
+    bonusUsed: 0,
     results: [],
   };
   s.index = -1;
@@ -307,6 +311,7 @@ function activate(bank, s, now) {
   s.startedAt = now;
   s.hints = 0;
   s.extends = 0;
+  s.bonus = false;
   s.deadline = limit === null ? null : now + limit;
 }
 
@@ -326,6 +331,7 @@ function advance(bank, s, now) {
     s.deadline = null;
     s.hints = 0;
     s.extends = 0;
+    s.bonus = false;
   } else {
     activate(bank, s, now);
   }
@@ -339,6 +345,7 @@ function lock(bank, s, outcome, now, given) {
   if (limit !== null) ms = Math.min(ms, limit + (s.extends || 0) * EXTEND_MS);
   const r = { qid: slot.qid, mode: q.mode, outcome, hints: s.hints, ms };
   if (s.extends) r.extends = s.extends;
+  if (s.bonus) r.bonus = true;
   if (s.storeGiven && typeof given === 'string') r.given = given.slice(0, 80);
   s.results.push(r);
   s.phase = 'locked';
@@ -366,13 +373,35 @@ export function begin(bank, s, now, { assetOk = true } = {}) {
   return { ok: true };
 }
 
-/** เพิ่มเวลา 30 วินาทีให้ข้อที่กำลังเล่น: สูงสุด 5 ครั้งต่อข้อ ต้องกดก่อนหมดเวลาและก่อนล็อกคำตอบ */
+/** เพิ่มเวลา 60 วินาทีให้ข้อที่กำลังเล่น: สูงสุด 5 ครั้งต่อข้อ ต้องกดก่อนหมดเวลาและก่อนล็อกคำตอบ */
 export function extendTime(bank, s, now) {
   tick(bank, s, now);
   if (s.phase !== 'active' || s.deadline === null) return { ok: false, reason: 'phase' };
   if ((s.extends || 0) >= EXTEND_MAX) return { ok: false, reason: 'max' };
   s.extends = (s.extends || 0) + 1;
   s.deadline += EXTEND_MS;
+  return { ok: true };
+}
+
+/** คำใบ้พิเศษสร้างจากเฉลย: บอกตัวอักษรแรกของแต่ละคำและจำนวนตัวอักษร (ไม่บอกชื่อเต็ม) */
+export function bonusHintText(answer) {
+  const text = String(answer).trim();
+  if (/^\d+$/.test(text)) return `เป็นตัวเลข ${text.length} หลัก ขึ้นต้นด้วย ${text[0]}`;
+  const words = text.split(/\s+/);
+  const letters = (w) => [...w.replace(/[^\p{L}\p{N}]/gu, '')];
+  const masked = words.map((w) => { const l = letters(w); return l.length ? l[0] + '·'.repeat(l.length - 1) : w; }).join(' ');
+  return `${masked} (${words.length} คำ: ${words.map((w) => letters(w).length).join(' + ')} ตัวอักษร)`;
+}
+
+/** เปิดคำใบ้พิเศษ: ต้องเปิดคำใบ้ปกติครบ 3 ก่อน ใช้ได้ข้อละครั้ง รวม 5 ครั้งต่อแมตช์ */
+export function openBonusHint(bank, s, now) {
+  tick(bank, s, now);
+  if (s.phase !== 'active') return { ok: false, reason: 'phase' };
+  if (s.hints < 3) return { ok: false, reason: 'hints-first' };
+  if (s.bonus) return { ok: false, reason: 'already' };
+  if ((s.bonusUsed || 0) >= BONUS_MAX) return { ok: false, reason: 'max' };
+  s.bonus = true;
+  s.bonusUsed = (s.bonusUsed || 0) + 1;
   return { ok: true };
 }
 
@@ -432,6 +461,7 @@ export function view(bank, s, now) {
     id: s.id, source: s.source, type: s.type, practiceMode: s.practiceMode, timing: s.timing,
     nickname: s.nickname, phase: s.phase, index: Math.min(s.index, total - 1), total, correct,
     outcomes: s.results.map((r) => r.outcome),
+    bonusUsed: s.bonusUsed || 0, bonusLeft: BONUS_MAX - (s.bonusUsed || 0),
     modePlan: s.slots.map((slot) => getQ(bank, slot.qid).mode),
   };
   if (s.phase === 'done') return { ...base, summary: summarize(bank, s) };
@@ -445,6 +475,7 @@ export function view(bank, s, now) {
     prompt: q.prompt,
     visual: publicVisual(q, s.phase === 'locked'),
     hints: q.hints.slice(0, s.hints),
+    bonusHint: s.bonus ? bonusHintText(q.answer) : null,
     hintsTotal: q.hints.length,
   });
   if (s.phase === 'active') {
@@ -452,6 +483,7 @@ export function view(bank, s, now) {
       ...base, question, remainingMs: s.deadline === null ? null : Math.max(0, s.deadline - now),
       extendsUsed: s.extends || 0, extendsLeft: EXTEND_MAX - (s.extends || 0),
       canExtend: s.deadline !== null && (s.extends || 0) < EXTEND_MAX,
+      canBonus: s.hints >= 3 && !s.bonus && (s.bonusUsed || 0) < BONUS_MAX,
     };
   }
   const r = s.results[s.results.length - 1];
@@ -490,6 +522,7 @@ export function summarize(bank, s) {
     percent: percentText(correct, total),
     hints: s.results.reduce((n, r) => n + r.hints, 0),
     extendsUsed: s.results.reduce((n, r) => n + (r.extends || 0), 0),
+    bonusUsed: s.bonusUsed || 0,
     timeMs: s.results.reduce((n, r) => n + r.ms, 0),
     byMode,
     items: s.results.map((r, i) => {

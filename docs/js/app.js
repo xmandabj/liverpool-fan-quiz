@@ -1,11 +1,11 @@
-import { MODE_LABEL, MODES, cleanNickname, EXTEND_MAX, neededToPass } from './core.js?v=20261202225624';
-import { h, extLink } from './dom.js?v=20261202225624';
-import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js?v=20261202225624';
-import { createMascot } from './mascot.js?v=20261202225624';
-import { sfx } from './audio.js?v=20261202225624';
-import { setupCheer } from './cheer.js?v=20261202225624';
-import { createDucks } from './ducks.js?v=20261202225624';
-import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js?v=20261202225624';
+import { MODE_LABEL, MODES, cleanNickname, EXTEND_MAX, BONUS_MAX, BONUS_DUCKS, neededToPass } from './core.js?v=20261202230220';
+import { h, extLink } from './dom.js?v=20261202230220';
+import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js?v=20261202230220';
+import { createMascot } from './mascot.js?v=20261202230220';
+import { sfx } from './audio.js?v=20261202230220';
+import { setupCheer } from './cheer.js?v=20261202230220';
+import { createDucks } from './ducks.js?v=20261202230220';
+import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js?v=20261202230220';
 
 const app = document.getElementById('app');
 const livePolite = document.getElementById('live-polite');
@@ -108,10 +108,11 @@ function renderHome() {
     h('section', { class: 'card', 'aria-labelledby': 'rules-title' },
       h('h2', { id: 'rules-title' }, 'กติกาคืนสอบ'),
       h('ul', { class: 'rules' },
-        h('li', {}, 'คำถามยุค 2003–ปัจจุบัน แมตช์หลัก 30 ข้อ สุ่มจากคลังไม่ซ้ำ เรียง 4 ช่วง: แฟ้มนักเตะ 10 · คืนที่แอนฟิลด์จำได้ 7 · ห้องภาพปริศนา 7 · วัดใจสายฟ้าแลบ 6 · ข้อละ 60 วินาที'),
+        h('li', {}, 'คำถามยุค 2003–ปัจจุบัน แมตช์หลัก 30 ข้อ สุ่มจากคลังไม่ซ้ำ เรียง 4 ช่วง: แฟ้มนักเตะ 10 · คืนที่แอนฟิลด์จำได้ 7 · ห้องภาพปริศนา 7 · วัดใจสายฟ้าแลบ 6 · ข้อละ 90 วินาที'),
         h('li', {}, 'พิมพ์คำตอบเป็นไทยหรืออังกฤษ พิมพ์ไม่ครบหรือสะกดผิดเล็กน้อยก็นับ ถ้าชี้ไปที่คนเดียวกันชัดเจน ตอบได้ครั้งเดียวต่อข้อ ถูกได้ 1 คะแนน ผิด ข้าม หรือหมดเวลาได้ 0'),
         h('li', {}, 'ทุกข้อเปิดคำใบ้ได้ 3 ขั้นโดยไม่หักคะแนน แต่เวลาเดินต่อ'),
-        h('li', {}, h('strong', {}, `เพิ่มเวลาได้ ${EXTEND_MAX} ครั้งต่อข้อ`), ' ครั้งละ +30 วินาที (ข้อละไม่เกิน 3 นาที 30 วินาที) ขึ้นข้อใหม่ได้สิทธิ์ใหม่ — แต่ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ 😉'),
+        h('li', {}, h('strong', {}, `คำใบ้พิเศษใช้ได้ ${BONUS_MAX} ข้อต่อแมตช์`), ` (เปิดได้หลังคำใบ้ปกติครบ 3) บอกตัวอักษรแรกและความยาวของเฉลย ไม่หักคะแนน แต่เป็ดจะล้มตายทีละ ${BONUS_DUCKS} ตัว 🦆💀`),
+        h('li', {}, h('strong', {}, `เพิ่มเวลาได้ ${EXTEND_MAX} ครั้งต่อข้อ`), ' ครั้งละ +60 วินาที (ข้อละไม่เกิน 6 นาที 30 วินาที) ขึ้นข้อใหม่ได้สิทธิ์ใหม่ — แต่ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ 😉'),
         h('li', {}, h('strong', {}, `ต้องถูกอย่างน้อย ${neededToPass(30, PASS)} จาก 30 ข้อ (${PASS}%) จึงผ่าน`), ` — ${neededToPass(30, PASS) - 1} ข้อถือว่ายังไม่ผ่าน`),
         h('li', {}, 'เวลาเริ่มเดินเมื่อโจทย์ขึ้นจอ และเดินต่อแม้สลับแท็บ ถ้ารีเฟรชหรือปิดหน้า รอบนั้นจะถูกทิ้งและเริ่มใหม่ที่ข้อ 1'))),
     h('section', { class: 'card', 'aria-labelledby': 'start-title' },
@@ -244,7 +245,20 @@ function renderPlay(prevInput) {
     }),
   }, hintsLeft === 0 ? 'เปิดคำใบ้ครบ 3/3 แล้ว' : `เปิดคำใบ้ ${q.hints.length + 1}/${q.hintsTotal}`);
 
-  ducks.setPile(view.outcomes.filter((o) => o === 'wrong').length);
+  const carcasses = () => view.outcomes.filter((o) => o === 'wrong').length + BONUS_DUCKS * view.bonusUsed;
+  ducks.setPile(carcasses());
+  const bonusBtn = q.hints.length >= q.hintsTotal && !q.bonusHint ? h('button', {
+    type: 'button', class: 'btn bonus-btn', disabled: !view.canBonus,
+    onclick: () => guard(async () => {
+      const before = view.bonusUsed;
+      show(await driver.bonus(), { keepInput: true });
+      if (view.bonusUsed > before) {
+        ducks.sacrifice(view.outcomes.filter((o) => o === 'wrong').length + BONUS_DUCKS * view.bonusUsed);
+        say(`คำใบ้พิเศษ: ${view.question.bonusHint} · เป็ดสังเวยไป ${BONUS_DUCKS} ตัว`);
+      }
+      document.getElementById('answer')?.focus({ preventScroll: true });
+    }),
+  }, view.bonusLeft > 0 ? `คำใบ้พิเศษ 🦆×${BONUS_DUCKS} (เหลือ ${view.bonusLeft}/${BONUS_MAX} ข้อในแมตช์)` : `ใช้คำใบ้พิเศษครบ ${BONUS_MAX} ข้อแล้ว`) : null;
   mount('play',
     h('section', { class: 'card play', 'aria-labelledby': 'prompt' },
       header(),
@@ -259,10 +273,10 @@ function renderPlay(prevInput) {
                 onclick: () => guard(async () => {
                   const before = view.extendsLeft;
                   show(await driver.extend(), { keepInput: true });
-                  if (view.extendsLeft < before) say('เพิ่มเวลา 30 วินาทีแล้ว · ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ');
+                  if (view.extendsLeft < before) say('เพิ่มเวลา 60 วินาทีแล้ว · ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ');
                   document.getElementById('answer')?.focus({ preventScroll: true });
                 }),
-              }, view.extendsLeft > 0 ? `เพิ่มเวลา +30 วิ (เหลือ ${view.extendsLeft}/${EXTEND_MAX} ครั้งในข้อนี้)` : `ใช้สิทธิ์เพิ่มเวลาครบ ${EXTEND_MAX} ครั้งในข้อนี้แล้ว`),
+              }, view.extendsLeft > 0 ? `เพิ่มเวลา +60 วิ (เหลือ ${view.extendsLeft}/${EXTEND_MAX} ครั้งในข้อนี้)` : `ใช้สิทธิ์เพิ่มเวลาครบ ${EXTEND_MAX} ครั้งในข้อนี้แล้ว`),
               view.extendsUsed ? h('p', { class: 'ben-note' }, `⏱ เพิ่มไปแล้ว ${view.extendsUsed} ครั้ง · ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ 💸`) : null),
             h('div', { id: 'duck-slot', class: 'duck-slot' }))
         : h('p', { class: 'timer untimed' }, 'ซ้อมแบบไม่จับเวลา'),
@@ -273,7 +287,9 @@ function renderPlay(prevInput) {
         q.hints.length
           ? h('ol', {}, q.hints.map((t) => h('li', {}, t)))
           : h('p', { class: 'small' }, 'ยังไม่ได้เปิดคำใบ้ เปิดได้โดยไม่หักคะแนน'),
-        hintBtn),
+        q.bonusHint ? h('p', { class: 'bonus-hint' }, `🦆 คำใบ้พิเศษ: ${q.bonusHint}`) : null,
+        h('div', { class: 'row' }, hintBtn, bonusBtn),
+        q.bonusHint ? h('p', { class: 'small bonus-note' }, `แลกมาด้วยเป็ด ${BONUS_DUCKS} ตัว · ซากเป็ดแมตช์นี้ ${carcasses()} ตัว`) : null),
       form));
   startTimer();
   input.focus({ preventScroll: prevInput !== null && prevInput !== undefined });
@@ -295,9 +311,9 @@ function renderLocked() {
   const key = `${view.id}:${view.index}`;
   const fresh = lastLockKey !== key;
   const wrongCount = view.outcomes.filter((o) => o === 'wrong').length;
-  ducks.setPile(wrongCount, fresh && L.outcome === 'wrong');
+  ducks.setPile(wrongCount + BONUS_DUCKS * view.bonusUsed, fresh && L.outcome === 'wrong');
   const nearMiss = L.outcome === 'correct' && q.limitMs !== null && q.limitMs - L.ms <= 7000;
-  const strip = ducks.lockedStrip({ outcome: L.outcome, nearMiss, wrongCount, fresh });
+  const strip = ducks.lockedStrip({ outcome: L.outcome, nearMiss, wrongCount: wrongCount + BONUS_DUCKS * view.bonusUsed, fresh });
   if (fresh) {
     lastLockKey = key;
     mascot.react(L.outcome, { hold: reducedMotion() });
@@ -376,7 +392,7 @@ function reportSection(summary) {
 
 function renderSummary(s, { fresh = false } = {}) {
   stopTimer();
-  ducks.setPile(s.items.filter((i) => i.outcome === 'wrong').length);
+  ducks.setPile(s.items.filter((i) => i.outcome === 'wrong').length + BONUS_DUCKS * (s.bonusUsed || 0));
   const cam = fresh && s.type === 'main' ? ducks.summaryCam(s.passed) : null;
   if (fresh) {
     mascot.react(s.passed ? 'pass' : 'fail', { hold: true });
@@ -393,7 +409,7 @@ function renderSummary(s, { fresh = false } = {}) {
       cam,
       h('p', { class: 'score' }, h('b', {}, `${s.correct}/${s.total}`), ` ข้อ · ${s.percent}%`),
       h('p', { class: 'small' }, `เกณฑ์ผ่าน ${s.passPercent}% คือต้องถูกอย่างน้อย ${s.needed} จาก ${s.total} ข้อ ตัดสินจากจำนวนข้อจริง ไม่ใช้เปอร์เซ็นต์ที่ปัดเศษ (ตัวเลข % ด้านบนตัดทศนิยมที่ 2 ไม่ปัดขึ้น)`),
-      h('p', {}, `${s.nickname ? `ผู้เล่น ${s.nickname} · ` : ''}${fmtDate(s.finishedAt)} · เวลารวม ${fmtDuration(s.timeMs)} · เปิดคำใบ้รวม ${s.hints} ขั้น · เพิ่มเวลารวม ${s.extendsUsed ?? 0} ครั้ง${s.extendsUsed ? ' (อย่าลืมตามใจเบญ อิอิ)' : ''} · ${s.source === 'server' ? 'ผลจากเซิร์ฟเวอร์' : 'ผลในเครื่อง'}${s.type === 'practice' ? ` · ${TIMING_LABEL[s.timing]}` : ''}`),
+      h('p', {}, `${s.nickname ? `ผู้เล่น ${s.nickname} · ` : ''}${fmtDate(s.finishedAt)} · เวลารวม ${fmtDuration(s.timeMs)} · เปิดคำใบ้รวม ${s.hints} ขั้น · เพิ่มเวลารวม ${s.extendsUsed ?? 0} ครั้ง · คำใบ้พิเศษ ${s.bonusUsed ?? 0}/${BONUS_MAX} ข้อ (เป็ดสังเวย ${BONUS_DUCKS * (s.bonusUsed ?? 0)} ตัว)${s.extendsUsed ? ' (อย่าลืมตามใจเบญ อิอิ)' : ''} · ${s.source === 'server' ? 'ผลจากเซิร์ฟเวอร์' : 'ผลในเครื่อง'}${s.type === 'practice' ? ` · ${TIMING_LABEL[s.timing]}` : ''}`),
       h('table', { class: 'table' },
         h('caption', {}, 'คะแนนแยกโหมด'),
         h('thead', {}, h('tr', {}, ['โหมด', 'ถูก', 'คำใบ้', 'เวลา'].map((t) => h('th', { scope: 'col' }, t)))),
@@ -467,7 +483,7 @@ async function boot() {
   if (config) {
     driver = new RemoteDriver(store, config);
   } else {
-    const bank = await (await fetch('data/question-bank.th.json?v=20261202225624')).json();
+    const bank = await (await fetch('data/question-bank.th.json?v=20261202230220')).json();
     driver = new LocalDriver(bank, store);
     PASS = bank.match.passPercent;
   }

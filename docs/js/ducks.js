@@ -3,7 +3,7 @@
 // - ฝูงเป็ดอยู่ในชั้นหลังการ์ดและไม่รับการคลิก โจทย์ ตัวเลขเวลา คำใบ้ และช่องตอบจึงเห็นและกดได้ตลอด
 // - แต่ละจังหวะเล่นครั้งเดียวต่อข้อ (จำไว้ในที่จัดเก็บ จึงไม่เล่นซ้ำหลังรีเฟรช)
 // - ซากเป็ดเป็นการ์ตูน: นอนหงาย ตากากบาท เท้าชี้ฟ้า ไม่มีเลือดหรือแผล
-import { h } from './dom.js?v=20261202225624';
+import { h } from './dom.js?v=20261202230220';
 
 export const DUCK_SIGN = 'แกตายแน่ 555 …คะแนนแกอะ!';
 export const DUCK_JOKES = [
@@ -205,10 +205,16 @@ export function createDucks({ store, isReduced, isMuted, mascot }) {
     flockTimer = setTimeout(clearFlock, 3200);
   }
 
-  function setPile(n, animateLast = false) {
+  /** animate: true = ตัวสุดท้ายล้ม, ตัวเลข = จำนวนตัวท้ายที่ล้มพร้อมกัน (เช่น คำใบ้พิเศษ 5 ตัว) */
+  function setPile(n, animate = 0) {
     const shown = Math.min(n, 12);
+    const k = animate === true ? 1 : Number(animate) || 0;
     const items = [];
-    for (let i = 0; i < shown; i++) items.push(duck(`dead${animateLast && i === shown - 1 ? ' fall' : ''}`, 32));
+    for (let i = 0; i < shown; i++) {
+      const d = duck(`dead${i >= shown - k ? ' fall' : ''}`, 32);
+      if (i >= shown - k) d.style.setProperty('--i', String(i - (shown - k)));
+      items.push(d);
+    }
     if (n > shown) items.push(h('span', { class: 'pile-more' }, `+${n - shown}`));
     pile.replaceChildren(...items);
     pile.title = n ? `ซากเป็ดแมตช์นี้ ${n} ตัว` : '';
@@ -262,5 +268,11 @@ export function createDucks({ store, isReduced, isMuted, mascot }) {
       h('p', { class: 'cam-sign' }, 'กองเชียร์รับผลสอบไม่ไหว'));
   }
 
-  return { beat, heckle, panic, clearFlock, setPile, reset, lockedStrip, summaryCam };
+  /** คำใบ้พิเศษ: เป็ดล้มตายพร้อมกัน 5 ตัว */
+  function sacrifice(total) {
+    setPile(total, 5);
+    play('flop');
+  }
+
+  return { beat, heckle, panic, clearFlock, setPile, reset, lockedStrip, summaryCam, sacrifice };
 }

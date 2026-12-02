@@ -1,7 +1,7 @@
 // ตัวขับเกมสองแบบที่มีหน้าตาเดียวกัน:
 //  LocalDriver  — เล่นในเครื่อง เก็บสถานะใน localStorage (ใช้บน GitHub Pages)
 //  RemoteDriver — เซิร์ฟเวอร์เป็นแหล่งข้อมูลของคำถาม เวลา ใบ้ และคะแนน (ใช้เมื่อเปิดรายงานอีเมล)
-import * as core from './core.js?v=20261202225624';
+import * as core from './core.js?v=20261202230220';
 
 const K = { session: 'lfcq.session', history: 'lfcq.history', recent: 'lfcq.recent', settings: 'lfcq.settings', remote: 'lfcq.remote' };
 
@@ -88,6 +88,7 @@ export class LocalDriver {
   async begin(assetOk) { core.begin(this.bank, this.s, Date.now(), { assetOk }); return this.#out(); }
   async hint() { core.openHint(this.bank, this.s, Date.now()); return this.#out(); }
   async extend() { core.extendTime(this.bank, this.s, Date.now()); return this.#out(); }
+  async bonus() { core.openBonusHint(this.bank, this.s, Date.now()); return this.#out(); }
   async answer(text) { core.submit(this.bank, this.s, text, Date.now()); return this.#out(); }
   async skip() { core.skip(this.bank, this.s, Date.now()); return this.#out(); }
   async next() { core.next(this.bank, this.s, Date.now()); return this.#out(); }
@@ -134,6 +135,7 @@ export class RemoteDriver {
   async begin(assetOk) { return this.#out(await this.#api(`sessions/${this.id}/begin`, 'POST', { assetOk })); }
   async hint() { return this.#out(await this.#api(`sessions/${this.id}/hint`, 'POST')); }
   async extend() { return this.#out(await this.#api(`sessions/${this.id}/extend`, 'POST')); }
+  async bonus() { return this.#out(await this.#api(`sessions/${this.id}/bonus`, 'POST')); }
   async answer(text) { return this.#out(await this.#api(`sessions/${this.id}/answer`, 'POST', { text })); }
   async skip() { return this.#out(await this.#api(`sessions/${this.id}/skip`, 'POST')); }
   async next() { return this.#out(await this.#api(`sessions/${this.id}/next`, 'POST')); }
