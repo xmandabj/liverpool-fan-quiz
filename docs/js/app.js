@@ -1,11 +1,11 @@
-import { MODE_LABEL, MODES, cleanNickname, EXTEND_MAX } from './core.js?v=202612022215';
-import { h, extLink } from './dom.js?v=202612022215';
-import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js?v=202612022215';
-import { createMascot } from './mascot.js?v=202612022215';
-import { sfx } from './audio.js?v=202612022215';
-import { setupCheer } from './cheer.js?v=202612022215';
-import { createDucks } from './ducks.js?v=202612022215';
-import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js?v=202612022215';
+import { MODE_LABEL, MODES, cleanNickname, EXTEND_MAX } from './core.js?v=20261202221616';
+import { h, extLink } from './dom.js?v=20261202221616';
+import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js?v=20261202221616';
+import { createMascot } from './mascot.js?v=20261202221616';
+import { sfx } from './audio.js?v=20261202221616';
+import { setupCheer } from './cheer.js?v=20261202221616';
+import { createDucks } from './ducks.js?v=20261202221616';
+import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js?v=20261202221616';
 
 const app = document.getElementById('app');
 const livePolite = document.getElementById('live-polite');
@@ -112,7 +112,7 @@ function renderHome() {
         h('li', {}, 'ทุกข้อเปิดคำใบ้ได้ 3 ขั้นโดยไม่หักคะแนน แต่เวลาเดินต่อ'),
         h('li', {}, h('strong', {}, `เพิ่มเวลาได้ ${EXTEND_MAX} ครั้งต่อแมตช์`), ' ข้อละไม่เกิน 1 ครั้ง ครั้งละ +30 วินาที — แต่ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ 😉'),
         h('li', {}, h('strong', {}, 'ต้องถูกอย่างน้อย 27 จาก 30 ข้อ (90%) จึงผ่าน'), ' — 26 ข้อถือว่ายังไม่ผ่าน'),
-        h('li', {}, 'เวลาเริ่มเดินเมื่อโจทย์ขึ้นจอ และเดินต่อแม้สลับแท็บหรือรีเฟรช'))),
+        h('li', {}, 'เวลาเริ่มเดินเมื่อโจทย์ขึ้นจอ และเดินต่อแม้สลับแท็บ ถ้ารีเฟรชหรือปิดหน้า รอบนั้นจะถูกทิ้งและเริ่มใหม่ที่ข้อ 1'))),
     h('section', { class: 'card', 'aria-labelledby': 'start-title' },
       h('h2', { id: 'start-title' }, 'เริ่มเล่น'),
       h('label', { for: 'nick' }, 'ชื่อเล่น (ไม่บังคับ)'), nick,
@@ -466,16 +466,13 @@ async function boot() {
   if (config) {
     driver = new RemoteDriver(store, config);
   } else {
-    const bank = await (await fetch('data/question-bank.th.json?v=202612022215')).json();
+    const bank = await (await fetch('data/question-bank.th.json?v=20261202221616')).json();
     driver = new LocalDriver(bank, store);
   }
-  const resumed = await driver.resume();
-  if (resumed) {
-    show(resumed);
-    say('กลับมาเล่นต่อจากข้อเดิม เวลาเดินต่อระหว่างที่คุณไม่อยู่');
-  } else {
-    renderHome();
-  }
+  // เปิดเว็บใหม่ทุกครั้งเริ่มที่หน้าแรก รอบที่ค้างไว้ถูกทิ้ง กดเริ่มแล้วได้ข้อ 1 ของแมตช์ใหม่เสมอ
+  await driver.abandon();
+  store.remove('lfcq.duckbeats');
+  renderHome();
   document.addEventListener('visibilitychange', () => { if (!document.hidden && view && view.phase === 'active') sync(); });
   window.addEventListener('pageshow', (e) => { if (e.persisted) sync(); });
 }
