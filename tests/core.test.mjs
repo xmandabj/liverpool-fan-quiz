@@ -65,19 +65,51 @@ test('ตรวจคำตอบ: คงสระและวรรณยุก
   assert.notEqual(core.normalizeAnswer('เคาท์'), core.normalizeAnswer('เคาท'));
   assert.ok(!core.isCorrect(q('M09'), ''));
   assert.ok(!core.isCorrect(q('M09'), '   '));
-  assert.ok(!core.isCorrect(q('M09'), 'Dude'));
-  assert.ok(!core.isCorrect(q('P01'), 'Alex'));
+  assert.ok(!core.isCorrect(q('M09'), 'Du', bank));
+  assert.ok(!core.isCorrect(q('M09'), 'Kuyt', bank));
+});
+
+test('ตรวจคำตอบแบบค้นหา: พิมพ์ไม่ครบหรือสะกดผิดเล็กน้อยก็นับ ถ้าชี้คนเดียวกันในคลัง', () => {
+  const ok = (id, t) => assert.ok(core.isCorrect(q(id), t, bank), `${id} ควรรับ "${t}"`);
+  const no = (id, t) => assert.ok(!core.isCorrect(q(id), t, bank), `${id} ไม่ควรรับ "${t}"`);
+  ok('I02', 'Dalglsh');           // สะกดตก
+  ok('I02', 'Kenny Dalgish');
+  ok('I02', 'dalg');              // พิมพ์ไม่ครบ
+  ok('B06', 'Firmno');
+  ok('B06', 'Roberto');           // ชื่อต้นอย่างเดียว มีคนเดียวในคลัง
+  ok('M09', 'Dude');
+  ok('M09', 'Jerzy Dudke');       // สลับตัวอักษร
+  ok('P15', 'Biscan');
+  ok('P14', 'Westerfeld');
+  ok('B08', 'vandijk');           // ลืมเว้นวรรค
+  ok('B08', 'Virgil van Dijck');
+  ok('I12', 'Manchester');
+  ok('I01', 'Gladbch');
+  ok('P06', 'ลิดเดล');            // ไทยสะกดใกล้เคียง
+  ok('B06', 'ฟีร์มีโน');
+  ok('M09', 'ดูเดค');
+  no('P07', 'Ian');               // Ian Callaghan กับ Ian St John
+  no('I12', 'United');            // Newcastle / West Ham / Manchester United
+  no('I03', 'Ray Kennedy');       // คนละคน
+  no('M09', 'Dalglish');          // คำตอบของอีกข้อ
+  no('P01', 'Al');                // สั้นเกินไป
+  no('M02', 'Ca');                // น้อยกว่า 3 ตัวอักษรต้องตรงเป๊ะ
+  ok('M02', 'Cas');               // ต้นคำของ Case มีคนเดียวในคลัง
 });
 
 test('ตรวจคำตอบ: ชื่อพ้อง Kennedy และ McAllister / Mac Allister', () => {
   assert.ok(core.isCorrect(q('I03'), 'Alan Kennedy'));
-  assert.ok(!core.isCorrect(q('I03'), 'Ray Kennedy'));
-  assert.ok(!core.isCorrect(q('I03'), 'Kennedy')); // นามสกุลเดี่ยวไม่อยู่ในรายการที่รับ
+  assert.ok(!core.isCorrect(q('I03'), 'Ray Kennedy', bank));
+  assert.ok(core.isCorrect(q('I03'), 'Kennedy', bank)); // มี Kennedy คนเดียวในคลัง
   const gary = { answer: 'Gary McAllister', aliases: ['แกรี แม็คอัลลิสเตอร์'] };
+  const alexis = { id: 'X02', answer: 'Alexis Mac Allister', aliases: ['อเล็กซิส แม็ค อัลลิสเตอร์'] };
+  const both = { questions: [{ id: 'X01', ...gary }, alexis] };
   assert.ok(core.isCorrect(gary, 'gary mcallister'));
   assert.ok(!core.isCorrect(gary, 'Alexis Mac Allister'));
   assert.ok(!core.isCorrect(gary, 'Mac Allister'));
-  assert.ok(!core.isCorrect(gary, 'McAllister'));
+  assert.ok(core.isCorrect(both.questions[0], 'McAlister', both));      // สะกดผิดแต่ใกล้ Gary ที่สุด
+  assert.ok(!core.isCorrect(both.questions[0], 'Mac Allister', both));  // ตรง Alexis มากกว่า
+  assert.ok(core.isCorrect(alexis, 'Alexis', both));
 });
 
 test('เกณฑ์ผ่าน: 27/30 ผ่าน 26/30 แพ้ และไม่ใช้เปอร์เซ็นต์ปัดเศษ', () => {
@@ -161,7 +193,7 @@ test('ตอบได้ครั้งเดียว: ส่งรัว ช�
   assert.equal(v.locked.answer, cur.answer);
   assert.ok(v.locked.sources.length >= 1 && v.locked.sources.every((x) => x.url.startsWith('https://')));
   core.next(bank, s, T0 + 2000);
-  assert.equal(s.deadline, T0 + 2000 + 28000); // ข้อต่อไปเริ่มเวลาใหม่
+  assert.equal(s.deadline, T0 + 2000 + 60000); // ข้อต่อไปเริ่มเวลาใหม่
   core.skip(bank, s, T0 + 3000);
   assert.equal(s.results[1].outcome, 'skip');
 });
@@ -169,16 +201,16 @@ test('ตอบได้ครั้งเดียว: ส่งรัว ช�
 test('เวลา: ถึงเส้นตายพอดีถือว่าหมดเวลา และบันทึกครั้งเดียว', () => {
   const s = newSession();
   const cur = current(s);
-  assert.equal(s.deadline, T0 + 28000);
-  assert.equal(core.submit(bank, s, cur.answer, T0 + 28000).ok, false);
+  assert.equal(s.deadline, T0 + 60000);
+  assert.equal(core.submit(bank, s, cur.answer, T0 + 60000).ok, false);
   assert.equal(s.results[0].outcome, 'timeout');
-  assert.equal(s.results[0].ms, 28000);
+  assert.equal(s.results[0].ms, 60000);
   core.tick(bank, s, T0 + 99000);
   core.view(bank, s, T0 + 99000);
   assert.equal(s.results.length, 1);
   // ก่อนเส้นตาย 1 ms ยังส่งได้
   const s2 = newSession();
-  assert.equal(core.submit(bank, s2, current(s2).answer, T0 + 27999).ok, true);
+  assert.equal(core.submit(bank, s2, current(s2).answer, T0 + 59999).ok, true);
   assert.equal(s2.results[0].outcome, 'correct');
 });
 
@@ -191,7 +223,7 @@ test('กู้สถานะ: รีเฟรช/กลับจากแท�
   let v = core.view(bank, restored, T0 + 12000);
   assert.equal(v.index, 1);
   assert.equal(v.question.hints.length, 1);
-  assert.equal(v.remainingMs, 28000 - 10000);
+  assert.equal(v.remainingMs, 60000 - 10000);
   assert.deepEqual(v.outcomes, ['correct']);
   const late = JSON.parse(JSON.stringify(restored));
   v = core.view(bank, late, T0 + 500000); // กลับมาหลังเลยเส้นตาย
@@ -297,7 +329,7 @@ test('รูปถ่าย: รอรูปก่อนเริ่มเวล
   v = core.view(only, missing, T0 + 61000);
   assert.equal(v.phase, 'active');
   assert.equal(v.question.visual.kind, 'scoreboard');
-  assert.equal(v.remainingMs, 22000);
+  assert.equal(v.remainingMs, 60000);
   assert.equal(core.begin(only, missing, T0 + 62000, { assetOk: true }).ok, false); // สลับได้ก่อนเริ่มเวลาเท่านั้น
   core.submit(only, missing, 'Gladbach', T0 + 63000);
   core.next(only, missing, T0 + 64000);
@@ -310,4 +342,38 @@ test('รูปถ่าย: รอรูปก่อนเริ่มเวล
   v = core.view(only, s, T0 + 61000);
   assert.equal(v.question.visual.kind, 'licensed_photo');
   assert.equal(v.question.prompt, 'นักเตะในภาพคือใคร?');
+});
+
+test('เพิ่มเวลา: +30 วิ ข้อละครั้ง รวม 5 ครั้งต่อแมตช์ ไม่กระทบคะแนน', () => {
+  const s = newSession();
+  let t = T0;
+  assert.equal(core.view(bank, s, t).canExtend, true);
+  for (let i = 0; i < 6; i++) {
+    const d = s.deadline;
+    const r = core.extendTime(bank, s, t + 1000);
+    if (i < 5) {
+      assert.equal(r.ok, true);
+      assert.equal(s.deadline, d + 30000);
+      assert.deepEqual(core.extendTime(bank, s, t + 1100), { ok: false, reason: 'already' }); // ข้อละครั้ง
+      const v = core.view(bank, s, t + 1200);
+      assert.equal(v.question.limitMs, 90000);
+      assert.equal(v.extendsLeft, 4 - i);
+      // ตอบหลังเส้นตายเดิมแต่ก่อนเส้นตายใหม่ยังนับ
+      assert.equal(core.submit(bank, s, current(s).answer, t + 75000).ok, true);
+      assert.equal(s.results.at(-1).outcome, 'correct');
+      assert.equal(s.results.at(-1).ms, 75000);
+      assert.equal(s.results.at(-1).extended, true);
+    } else {
+      assert.deepEqual(r, { ok: false, reason: 'max' });
+      assert.equal(core.view(bank, s, t + 1200).canExtend, false);
+      core.submit(bank, s, current(s).answer, t + 2000);
+    }
+    t += 100000;
+    core.next(bank, s, t);
+  }
+  assert.equal(core.extendTime(bank, s, t + 60000).ok, false); // หลังเส้นตายเพิ่มไม่ได้
+  assert.equal(s.extendsUsed, 5);
+  const sum = playOut(s, 0);
+  assert.equal(sum.extendsUsed, 5);
+  assert.equal(sum.correct, 6);
 });

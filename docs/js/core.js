@@ -5,11 +5,13 @@ export const MODE_LABEL = {
   player: 'แฟ้มอดีตนักเตะ',
   match: 'คืนที่แอนฟิลด์จำได้',
   image: 'ห้องภาพปริศนา',
-  blitz: 'วัดใจ 12 วินาที',
+  blitz: 'วัดใจสายฟ้าแลบ',
 };
 export const MODES = ['player', 'match', 'image', 'blitz'];
 export const TIMINGS = ['standard', 'extended', 'untimed'];
 export const HISTORY_LIMIT = 20;
+export const EXTEND_MAX = 5;      // เพิ่มเวลาได้ 5 ครั้งต่อแมตช์
+export const EXTEND_MS = 30000;   // ครั้งละ 30 วินาที (ข้อละไม่เกิน 1 ครั้ง)
 
 const LATIN_FOLD = { ø: 'o', đ: 'd', ł: 'l', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', þ: 'th', ð: 'd' };
 
@@ -29,13 +31,100 @@ export function normalizeAnswer(input) {
     .trim();
 }
 
+const keyCache = new WeakMap();
 export function answerKeys(q) {
-  return new Set([q.answer, ...q.aliases].map(normalizeAnswer).filter(Boolean));
+  let keys = keyCache.get(q);
+  if (!keys) {
+    keys = new Set([q.answer, ...q.aliases].map(normalizeAnswer).filter(Boolean));
+    keyCache.set(q, keys);
+  }
+  return keys;
 }
 
-export function isCorrect(q, text) {
+/** ระยะแก้ไข (Damerau แบบสลับตัวติดกัน) หยุดเร็วเมื่อเกิน max */
+export function editDistance(a, b, max = Infinity) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2 = null;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      cur[j] = v;
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > max) return max + 1;
+    prev2 = prev;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+// จำนวนตัวอักษรที่สะกดผิดได้ ตามความยาวคำ (คำสั้นต้องตรงเป๊ะ)
+const typoAllowance = (len) => (len <= 4 ? 0 : len <= 7 ? 1 : len <= 11 ? 2 : 3);
+
+function tokenQuality(a, b) {
+  if (a === b) return 1;
+  if (a.length >= 3 && b.startsWith(a)) return 0.8; // พิมพ์ไม่ครบ เช่น "dalg" → dalglish
+  const max = typoAllowance(b.length);
+  if (max && editDistance(a, b, max) <= max) return 0.7; // สะกดผิดเล็กน้อย
+  const pmax = typoAllowance(a.length);
+  if (pmax && a.length < b.length && editDistance(a, b.slice(0, a.length), pmax) <= pmax) return 0.6; // ไม่ครบ + ผิดนิดหน่อย
+  return 0;
+}
+
+function keyScore(n, key) {
+  if (n === key) return 2;
+  const max = typoAllowance(key.length);
+  // ทั้งข้อความสะกดใกล้เคียง (เช่นลืมเว้นวรรค) ต้องขึ้นต้นด้วยตัวเดียวกัน กัน "Ray Kennedy" ≈ "Alan Kennedy"
+  if (max && n[0] === key[0] && editDistance(n, key, max) <= max) return 1.5;
+  const it = n.split(' ');
+  const kt = key.split(' ');
+  if (it.join('').length < 3) return 0;
+  const used = new Set();
+  let sum = 0;
+  for (const a of it) {
+    let best = 0;
+    let bi = -1;
+    kt.forEach((b, i) => {
+      if (used.has(i)) return;
+      const v = tokenQuality(a, b);
+      if (v > best) { best = v; bi = i; }
+    });
+    if (!best) return 0; // ทุกคำที่พิมพ์ต้องเข้ากับชื่อ จึงกัน "Ray Kennedy" ไม่ให้ตรงกับ "Alan Kennedy"
+    used.add(bi);
+    sum += best;
+  }
+  return (sum / it.length) * (0.8 + (0.2 * used.size) / kt.length);
+}
+
+/** คะแนนความใกล้ของข้อความกับคำตอบของข้อ (0 = ไม่เข้า, 2 = ตรงเป๊ะ) */
+export function matchScore(q, normalized) {
+  let best = 0;
+  for (const key of answerKeys(q)) best = Math.max(best, keyScore(normalized, key));
+  return best;
+}
+
+/**
+ * ตรวจคำตอบแบบค้นหา: ตรงเป๊ะ พิมพ์ไม่ครบ หรือสะกดผิดเล็กน้อยก็ได้
+ * ถ้าส่ง bank มาด้วย คำตอบต้องชี้ไปที่ข้อนี้ชัดเจนกว่าคำตอบอื่นในคลัง (เช่น "Ian" หรือ "United" ชี้ได้หลายคน จึงไม่นับ)
+ */
+export function isCorrect(q, text, bank = null) {
   const n = normalizeAnswer(text);
-  return n !== '' && answerKeys(q).has(n);
+  if (!n) return false;
+  if (answerKeys(q).has(n)) return true;
+  const mine = matchScore(q, n);
+  if (mine <= 0) return false;
+  if (bank) {
+    for (const other of bank.questions) {
+      // ข้ออื่นเข้าใกล้พอ ๆ กัน (ภายใน 10%) ถือว่ากำกวม ไม่นับ
+      if (other.id !== q.id && matchScore(other, n) >= mine * 0.9) return false;
+    }
+  }
+  return true;
 }
 
 /** เกณฑ์ผ่าน: เทียบจำนวนเต็ม ไม่ใช้เปอร์เซ็นต์ที่ปัดเศษ */
@@ -189,6 +278,8 @@ export function createSession(bank, opts, now, rng = Math.random) {
     startedAt: null,
     deadline: null,
     hints: 0,
+    extended: false,
+    extendsUsed: 0,
     results: [],
   };
   s.index = -1;
@@ -207,6 +298,7 @@ function activate(bank, s, now) {
   s.phase = 'active';
   s.startedAt = now;
   s.hints = 0;
+  s.extended = false;
   s.deadline = limit === null ? null : now + limit;
 }
 
@@ -225,6 +317,7 @@ function advance(bank, s, now) {
     s.startedAt = null;
     s.deadline = null;
     s.hints = 0;
+    s.extended = false;
   } else {
     activate(bank, s, now);
   }
@@ -235,8 +328,9 @@ function lock(bank, s, outcome, now, given) {
   const q = getQ(bank, slot.qid);
   const limit = limitMs(bank, s, q);
   let ms = Math.max(0, now - s.startedAt);
-  if (limit !== null) ms = Math.min(ms, limit);
+  if (limit !== null) ms = Math.min(ms, limit + (s.extended ? EXTEND_MS : 0));
   const r = { qid: slot.qid, mode: q.mode, outcome, hints: s.hints, ms };
+  if (s.extended) r.extended = true;
   if (s.storeGiven && typeof given === 'string') r.given = given.slice(0, 80);
   s.results.push(r);
   s.phase = 'locked';
@@ -264,6 +358,18 @@ export function begin(bank, s, now, { assetOk = true } = {}) {
   return { ok: true };
 }
 
+/** เพิ่มเวลา 30 วินาทีให้ข้อที่กำลังเล่น: ใช้ได้ 5 ครั้งต่อแมตช์ ข้อละครั้ง ต้องกดก่อนเส้นตาย */
+export function extendTime(bank, s, now) {
+  tick(bank, s, now);
+  if (s.phase !== 'active' || s.deadline === null) return { ok: false, reason: 'phase' };
+  if (s.extended) return { ok: false, reason: 'already' };
+  if ((s.extendsUsed || 0) >= EXTEND_MAX) return { ok: false, reason: 'max' };
+  s.extended = true;
+  s.extendsUsed = (s.extendsUsed || 0) + 1;
+  s.deadline += EXTEND_MS;
+  return { ok: true };
+}
+
 export function openHint(bank, s, now) {
   tick(bank, s, now);
   if (s.phase !== 'active') return { ok: false, reason: 'phase' };
@@ -277,7 +383,7 @@ export function submit(bank, s, text, now) {
   if (s.phase !== 'active') return { ok: false, reason: 'phase' };
   if (typeof text !== 'string' || text.trim() === '') return { ok: false, reason: 'empty' };
   const q = getQ(bank, s.slots[s.index].qid);
-  lock(bank, s, isCorrect(q, text) ? 'correct' : 'wrong', now, text.trim());
+  lock(bank, s, isCorrect(q, text, bank) ? 'correct' : 'wrong', now, text.trim());
   return { ok: true };
 }
 
@@ -320,12 +426,13 @@ export function view(bank, s, now) {
     id: s.id, source: s.source, type: s.type, practiceMode: s.practiceMode, timing: s.timing,
     nickname: s.nickname, phase: s.phase, index: Math.min(s.index, total - 1), total, correct,
     outcomes: s.results.map((r) => r.outcome),
+    extendsLeft: EXTEND_MAX - (s.extendsUsed || 0),
     modePlan: s.slots.map((slot) => getQ(bank, slot.qid).mode),
   };
   if (s.phase === 'done') return { ...base, summary: summarize(bank, s) };
   const q = getQ(bank, s.slots[s.index].qid);
   const limit = limitMs(bank, s, q);
-  const question = { mode: q.mode, era: q.era, difficulty: q.difficulty, limitMs: limit };
+  const question = { mode: q.mode, era: q.era, difficulty: q.difficulty, limitMs: limit === null ? null : limit + (s.extended ? EXTEND_MS : 0) };
   if (s.phase === 'prepare') {
     return { ...base, question: { ...question, visual: publicVisual(q, false) } };
   }
@@ -336,7 +443,10 @@ export function view(bank, s, now) {
     hintsTotal: q.hints.length,
   });
   if (s.phase === 'active') {
-    return { ...base, question, remainingMs: s.deadline === null ? null : Math.max(0, s.deadline - now) };
+    return {
+      ...base, question, remainingMs: s.deadline === null ? null : Math.max(0, s.deadline - now),
+      extendedNow: Boolean(s.extended), canExtend: s.deadline !== null && !s.extended && (s.extendsUsed || 0) < EXTEND_MAX,
+    };
   }
   const r = s.results[s.results.length - 1];
   return {
@@ -373,6 +483,7 @@ export function summarize(bank, s) {
     needed: neededToPass(total, passPercent),
     percent: percentText(correct, total),
     hints: s.results.reduce((n, r) => n + r.hints, 0),
+    extendsUsed: s.extendsUsed || 0,
     timeMs: s.results.reduce((n, r) => n + r.ms, 0),
     byMode,
     items: s.results.map((r, i) => {

@@ -4,6 +4,7 @@ import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js';
 import { createMascot } from './mascot.js';
 import { sfx } from './audio.js';
 import { setupCheer } from './cheer.js';
+import { createDucks } from './ducks.js';
 import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js';
 
 const app = document.getElementById('app');
@@ -12,6 +13,8 @@ const liveAlert = document.getElementById('live-alert');
 const store = createStore();
 const settings = settingsOf(store);
 const mascot = createMascot(document.getElementById('swan-host'), document.getElementById('swan-status'));
+const reducedMotionNow = () => settings.reduce || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ducks = createDucks({ store, isReduced: reducedMotionNow, isMuted: () => settings.duckMute === true, mascot });
 
 let driver = null;
 let view = null;
@@ -78,6 +81,13 @@ function setupSettings() {
   sfxBox.addEventListener('change', () => { settings.sfx = sfxBox.checked; saveSettings(store, settings); });
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', applySettings);
   setupCheer();
+  const duckMute = document.getElementById('duck-mute');
+  const paintDuckMute = () => {
+    duckMute.textContent = settings.duckMute ? 'เปิดเสียงเป็ด' : 'ปิดเสียงเป็ด';
+    duckMute.setAttribute('aria-pressed', String(settings.duckMute === true));
+  };
+  duckMute.addEventListener('click', () => { settings.duckMute = !settings.duckMute; saveSettings(store, settings); paintDuckMute(); say(settings.duckMute ? 'ปิดเสียงเป็ดแล้ว' : 'เปิดเสียงเป็ดแล้ว'); });
+  paintDuckMute();
   applySettings();
 }
 
@@ -86,6 +96,7 @@ function renderHome() {
   stopTimer();
   view = null;
   mascot.react('idle');
+  ducks.reset();
   const nick = h('input', { id: 'nick', type: 'text', maxlength: 24, autocomplete: 'off', value: settings.nickname || '', placeholder: 'เว้นว่างได้' });
   const start = (opts) => guard(async () => {
     settings.nickname = cleanNickname(nick.value);
@@ -96,9 +107,10 @@ function renderHome() {
     h('section', { class: 'card', 'aria-labelledby': 'rules-title' },
       h('h2', { id: 'rules-title' }, 'กติกาคืนสอบ'),
       h('ul', { class: 'rules' },
-        h('li', {}, 'แมตช์หลัก 30 ข้อ สุ่มจากคลังไม่ซ้ำ เรียง 4 ช่วง: แฟ้มอดีตนักเตะ 10 · คืนที่แอนฟิลด์จำได้ 7 · ห้องภาพปริศนา 7 · วัดใจ 12 วินาที 6'),
-        h('li', {}, 'พิมพ์คำตอบเป็นไทยหรืออังกฤษ ตอบได้ครั้งเดียวต่อข้อ ถูกได้ 1 คะแนน ผิด ข้าม หรือหมดเวลาได้ 0'),
+        h('li', {}, 'แมตช์หลัก 30 ข้อ สุ่มจากคลังไม่ซ้ำ เรียง 4 ช่วง: แฟ้มอดีตนักเตะ 10 · คืนที่แอนฟิลด์จำได้ 7 · ห้องภาพปริศนา 7 · วัดใจสายฟ้าแลบ 6 · ข้อละ 60 วินาที'),
+        h('li', {}, 'พิมพ์คำตอบเป็นไทยหรืออังกฤษ พิมพ์ไม่ครบหรือสะกดผิดเล็กน้อยก็นับ ถ้าชี้ไปที่คนเดียวกันชัดเจน ตอบได้ครั้งเดียวต่อข้อ ถูกได้ 1 คะแนน ผิด ข้าม หรือหมดเวลาได้ 0'),
         h('li', {}, 'ทุกข้อเปิดคำใบ้ได้ 3 ขั้นโดยไม่หักคะแนน แต่เวลาเดินต่อ'),
+        h('li', {}, h('strong', {}, 'เพิ่มเวลาได้ 5 ครั้งต่อแมตช์'), ' ข้อละไม่เกิน 1 ครั้ง ครั้งละ +30 วินาที — แต่ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ 😉'),
         h('li', {}, h('strong', {}, 'ต้องถูกอย่างน้อย 27 จาก 30 ข้อ (90%) จึงผ่าน'), ' — 26 ข้อถือว่ายังไม่ผ่าน'),
         h('li', {}, 'เวลาเริ่มเดินเมื่อโจทย์ขึ้นจอ และเดินต่อแม้สลับแท็บหรือรีเฟรช'))),
     h('section', { class: 'card', 'aria-labelledby': 'start-title' },
@@ -136,6 +148,10 @@ function paintTimer() {
   el.classList.toggle('low', low);
   const bar = document.getElementById('timer-bar');
   if (bar) bar.style.setProperty('--left', String(Math.min(1, left / view.question.limitMs)));
+  // เป็ดแตกตื่น: แค่แสดงผล ไม่แตะเวลา/คะแนน และเล่นครั้งเดียวต่อข้อ
+  const v = view;
+  if (left > 0 && left <= 7000) ducks.beat(v, 'warn7', () => ducks.heckle(document.getElementById('duck-slot'), { canExtend: v.canExtend }));
+  if (left > 0 && left <= 3000) ducks.beat(v, 'panic3', () => ducks.panic());
   if (low && !warned && left > 0) {
     warned = true; // ประกาศครั้งเดียว ไม่ประกาศทุกวินาที
     alertOnce(`เหลือเวลาอีก ${secs} วินาที`);
@@ -200,7 +216,7 @@ function renderPlay(prevInput) {
     },
   });
   if (prevInput) input.value = prevInput;
-  const help = h('p', { id: 'answer-help', class: 'small' }, 'พิมพ์ไทยหรืออังกฤษ กด Enter เพื่อยืนยัน ตอบได้ครั้งเดียว');
+  const help = h('p', { id: 'answer-help', class: 'small' }, 'พิมพ์ไทยหรืออังกฤษ ไม่ต้องสะกดเป๊ะ กด Enter เพื่อยืนยัน ตอบได้ครั้งเดียว');
   const form = h('form', {
     class: 'answer-form', novalidate: true,
     onsubmit: (e) => {
@@ -227,6 +243,7 @@ function renderPlay(prevInput) {
     }),
   }, hintsLeft === 0 ? 'เปิดคำใบ้ครบ 3/3 แล้ว' : `เปิดคำใบ้ ${q.hints.length + 1}/${q.hintsTotal}`);
 
+  ducks.setPile(view.outcomes.filter((o) => o === 'wrong').length);
   mount('play',
     h('section', { class: 'card play', 'aria-labelledby': 'prompt' },
       header(),
@@ -234,7 +251,19 @@ function renderPlay(prevInput) {
         ? h('div', { class: 'timer-wrap' },
             h('div', { id: 'timer', class: 'timer', role: 'timer', 'aria-live': 'off', 'aria-label': 'เวลาที่เหลือ' },
               h('span', { class: 'timer-icon', 'aria-hidden': 'true' }, '⏱'), h('span', { class: 'timer-num' }, ''), h('span', { class: 'timer-note' }, 'วินาที')),
-            h('div', { id: 'timer-bar', class: 'timer-bar', 'aria-hidden': 'true' }))
+            h('div', { id: 'timer-bar', class: 'timer-bar', 'aria-hidden': 'true' }),
+            h('div', { class: 'extend-row' },
+              h('button', {
+                type: 'button', class: 'btn extend-btn', disabled: !view.canExtend,
+                onclick: () => guard(async () => {
+                  const before = view.extendsLeft;
+                  show(await driver.extend(), { keepInput: true });
+                  if (view.extendsLeft < before) say('เพิ่มเวลา 30 วินาทีแล้ว · ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ');
+                  document.getElementById('answer')?.focus({ preventScroll: true });
+                }),
+              }, view.extendedNow ? 'ข้อนี้เพิ่มเวลาแล้ว' : view.extendsLeft > 0 ? `เพิ่มเวลา +30 วิ (เหลือ ${view.extendsLeft} ครั้ง)` : 'ใช้สิทธิ์เพิ่มเวลาครบ 5 ครั้งแล้ว'),
+              view.extendedNow ? h('p', { class: 'ben-note' }, '⏱ +30 วินาทีแล้ว · ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ 💸') : null),
+            h('div', { id: 'duck-slot', class: 'duck-slot' }))
         : h('p', { class: 'timer untimed' }, 'ซ้อมแบบไม่จับเวลา'),
       h('h2', { id: 'prompt', class: 'prompt' }, q.prompt),
       visualNode(),
@@ -263,7 +292,12 @@ function renderLocked() {
   const L = view.locked;
   const o = OUTCOME[L.outcome];
   const key = `${view.id}:${view.index}`;
-  if (lastLockKey !== key) {
+  const fresh = lastLockKey !== key;
+  const wrongCount = view.outcomes.filter((o) => o === 'wrong').length;
+  ducks.setPile(wrongCount, fresh && L.outcome === 'wrong');
+  const nearMiss = L.outcome === 'correct' && q.limitMs !== null && q.limitMs - L.ms <= 7000;
+  const strip = ducks.lockedStrip({ outcome: L.outcome, nearMiss, wrongCount, fresh });
+  if (fresh) {
     lastLockKey = key;
     mascot.react(L.outcome, { hold: reducedMotion() });
     if (settings.sfx) sfx(L.outcome === 'skip' ? 'wrong' : L.outcome);
@@ -279,6 +313,7 @@ function renderLocked() {
       header(),
       h('p', { class: `verdict verdict-${L.outcome}` }, h('span', { class: 'verdict-icon', 'aria-hidden': 'true' }, o.icon), o.text,
         L.outcome === 'correct' ? ' · +1 คะแนน' : ' · 0 คะแนน'),
+      strip,
       h('h2', { id: 'prompt', class: 'prompt' }, q.prompt),
       visualNode(L.answer),
       h('dl', { class: 'reveal' },
@@ -340,6 +375,8 @@ function reportSection(summary) {
 
 function renderSummary(s, { fresh = false } = {}) {
   stopTimer();
+  ducks.setPile(s.items.filter((i) => i.outcome === 'wrong').length);
+  const cam = fresh && s.type === 'main' ? ducks.summaryCam(s.passed) : null;
   if (fresh) {
     mascot.react(s.passed ? 'pass' : 'fail', { hold: true });
     say(`${s.passed ? 'ผ่าน' : 'ยังไม่ผ่าน'} ได้ ${s.correct} จาก ${s.total} ข้อ`);
@@ -352,16 +389,17 @@ function renderSummary(s, { fresh = false } = {}) {
       h('p', { class: `result ${s.passed ? 'pass' : 'fail'}` },
         h('span', { class: 'verdict-icon', 'aria-hidden': 'true' }, s.passed ? '★' : '✗'),
         s.passed ? 'ผ่าน — แฟนพันธุ์แท้ตัวจริง' : 'ยังไม่ผ่าน'),
+      cam,
       h('p', { class: 'score' }, h('b', {}, `${s.correct}/${s.total}`), ` ข้อ · ${s.percent}%`),
       h('p', { class: 'small' }, `เกณฑ์ผ่าน ${s.passPercent}% คือต้องถูกอย่างน้อย ${s.needed} จาก ${s.total} ข้อ ตัดสินจากจำนวนข้อจริง ไม่ใช้เปอร์เซ็นต์ที่ปัดเศษ (ตัวเลข % ด้านบนตัดทศนิยมที่ 2 ไม่ปัดขึ้น)`),
-      h('p', {}, `${s.nickname ? `ผู้เล่น ${s.nickname} · ` : ''}${fmtDate(s.finishedAt)} · เวลารวม ${fmtDuration(s.timeMs)} · เปิดคำใบ้รวม ${s.hints} ขั้น · ${s.source === 'server' ? 'ผลจากเซิร์ฟเวอร์' : 'ผลในเครื่อง'}${s.type === 'practice' ? ` · ${TIMING_LABEL[s.timing]}` : ''}`),
+      h('p', {}, `${s.nickname ? `ผู้เล่น ${s.nickname} · ` : ''}${fmtDate(s.finishedAt)} · เวลารวม ${fmtDuration(s.timeMs)} · เปิดคำใบ้รวม ${s.hints} ขั้น · เพิ่มเวลา ${s.extendsUsed ?? 0}/5 ครั้ง${s.extendsUsed ? ' (อย่าลืมตามใจเบญ อิอิ)' : ''} · ${s.source === 'server' ? 'ผลจากเซิร์ฟเวอร์' : 'ผลในเครื่อง'}${s.type === 'practice' ? ` · ${TIMING_LABEL[s.timing]}` : ''}`),
       h('table', { class: 'table' },
         h('caption', {}, 'คะแนนแยกโหมด'),
         h('thead', {}, h('tr', {}, ['โหมด', 'ถูก', 'คำใบ้', 'เวลา'].map((t) => h('th', { scope: 'col' }, t)))),
         h('tbody', {}, Object.entries(s.byMode).map(([m, v]) =>
           h('tr', {}, h('th', { scope: 'row' }, MODE_LABEL[m]), h('td', {}, `${v.correct}/${v.total}`), h('td', {}, v.hints), h('td', {}, fmtDuration(v.ms)))))),
       h('div', { class: 'row' },
-        h('button', { type: 'button', class: 'btn primary', onclick: () => guard(async () => { await driver.abandon(); renderHome(); focusFirst(); }) }, 'เล่นใหม่'),
+        h('button', { type: 'button', class: 'btn primary', onclick: () => guard(async () => { await driver.abandon(); store.remove('lfcq.duckbeats'); renderHome(); focusFirst(); }) }, 'เล่นใหม่'),
         h('button', { type: 'button', class: 'btn', onclick: renderHistory }, 'ดูผลย้อนหลัง'),
         h('button', { type: 'button', class: 'btn', onclick: () => downloadJson(s, `lfc-quiz-result-${new Date(s.finishedAt).toISOString().slice(0, 10)}.json`) }, 'ส่งออก JSON'))),
     fresh ? reportSection(s) : null,

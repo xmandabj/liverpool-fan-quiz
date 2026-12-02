@@ -22,6 +22,7 @@ const SVG = `
 
 const STATUS = {
   idle: 'หงส์แดงบินรออยู่ริมสนาม',
+  calm: 'ฝูงเป็ดแตกตื่น · หงส์แดงบินสวนนิ่ง ๆ เจอแบบนี้ทุกวัน',
   correct: 'ตอบถูก · หงส์แดงบินวนพร้อมดาว',
   wrong: 'ตอบผิด · หงส์แดงหมุนตัวลงเบาะนุ่ม เดี๋ยวก็ลุก',
   skip: 'ข้ามข้อ · หงส์แดงพักปีกบนเบาะ',
@@ -29,7 +30,7 @@ const STATUS = {
   pass: 'ผ่านเกณฑ์ · หงส์แดงบินฉลอง',
   fail: 'ยังไม่ผ่าน · หงส์แดงพักเหนื่อย รอบหน้าเอาใหม่',
 };
-const POSE = { correct: 'correct', pass: 'correct', wrong: 'wrong', skip: 'wrong', timeout: 'timeout', fail: 'timeout', idle: 'idle' };
+const POSE = { correct: 'correct', pass: 'correct', wrong: 'wrong', skip: 'wrong', timeout: 'timeout', fail: 'timeout', idle: 'idle', calm: 'calm' };
 const DURATION = { correct: 2600, wrong: 3200, timeout: 3200 };
 
 export function createMascot(host, statusEl) {

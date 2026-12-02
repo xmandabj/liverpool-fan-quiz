@@ -64,10 +64,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .card .kicker { color: var(--red-deep); font-weight: 700; }
 
 /* แถบท้องฟ้าของหงส์แดง: อยู่เหนือการ์ดโจทย์จึงไม่บังเนื้อหา */
-.sky { position: relative; height: 96px; overflow: hidden; border-bottom: 2px dashed rgba(246, 236, 214, .25); margin-bottom: .8rem; }
+.sky { position: relative; height: 140px; overflow: hidden; border-bottom: 2px dashed rgba(246, 236, 214, .25); margin-bottom: .8rem; }
 #swan-host { position: absolute; inset: 0; }
-.swan { position: absolute; left: 0; bottom: 0; height: 90px; width: 150px; }
-.swan-status { position: absolute; right: 0; bottom: .25rem; margin: 0; max-width: 60%; text-align: right; font-size: .8rem; color: #f3d9b4; }
+.swan { position: absolute; left: 0; bottom: 40px; height: 90px; width: 150px; }
+.swan-status { position: absolute; right: 0; top: .25rem; margin: 0; max-width: 60%; text-align: right; font-size: .8rem; color: #f3d9b4; }
 .swan .fx, .swan .eye-x { opacity: 0; }
 .swan .wing { transform-origin: 66px 50px; transform-box: view-box; }
 .swan .bird { transform-origin: 70px 50px; transform-box: view-box; }
@@ -230,4 +230,119 @@ dialog::backdrop { background: rgba(0, 0, 0, .65); }
   .swan-status { max-width: 52%; font-size: .74rem; }
   .row .btn { flex: 1 1 100%; justify-content: center; }
   .top-actions .btn { flex: 1 1 auto; }
+}
+
+/* ---------- เป็ดแตกตื่น ---------- */
+.top, .stage, .notice { position: relative; z-index: 2; }
+.foot { position: relative; z-index: 2; }
+.duck-wrap { display: inline-block; width: var(--d, 40px); line-height: 0; vertical-align: bottom; }
+.duck { width: 100%; height: auto; overflow: visible; }
+.duck .duck-body, .duck .duck-wing { transform-box: view-box; }
+.duck .duck-body { transform-origin: 32px 30px; }
+.duck .duck-wing { transform-origin: 30px 31px; }
+.duck .duck-x, .duck .duck-scream { opacity: 0; }
+.duck-wrap.dead .duck-body { transform: rotate(180deg) translateY(-4px); }
+.duck-wrap.dead .duck-eye { opacity: 0; }
+.duck-wrap.dead .duck-x { opacity: 1; }
+.duck-wrap.scream .duck-scream { opacity: 1; }
+.duck-wrap.flip .duck { transform: scaleX(-1); }
+.mini-sign { display: inline-block; font-size: .62rem; line-height: 1.2; font-weight: 700; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius: 3px; padding: 0 .3rem; transform: rotate(-4deg); white-space: nowrap; }
+
+/* ลานใต้อัฒจันทร์ในแถบท้องฟ้า */
+.duck-yard { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; display: flex; align-items: flex-end; gap: .4rem; pointer-events: none; }
+.yard-stands { position: relative; width: 110px; flex: none; display: flex; align-items: flex-end; }
+.yard-stands > span:first-child { position: absolute; left: 0; bottom: 0; width: 110px; line-height: 0; opacity: .9; }
+.yard-stands .stands { width: 110px; height: auto; }
+.yard-stands .duck-wrap { position: relative; margin-left: 4px; margin-bottom: -6px; }
+.yard-board .duck-wrap, .duck-pile .duck-wrap { margin-bottom: -6px; }
+.yard-board { display: flex; align-items: flex-end; gap: 2px; flex: none; }
+.yard-board > span:first-child { line-height: 0; }
+.mini-board { width: 56px; height: auto; }
+.duck-pile { display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 1px; min-width: 0; overflow: hidden; }
+.duck-pile .duck-wrap { flex: none; }
+.pile-more { font-size: .75rem; font-weight: 700; color: var(--gold); padding-left: .2rem; }
+.duck-pile .fall .duck-body { animation: plop .7s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes plop { 0% { transform: translateY(-60px) rotate(0); } 60% { transform: translateY(0) rotate(200deg); } 100% { transform: rotate(180deg) translateY(-4px); } }
+.duck-yard.revive .dead .duck-body { transform: none; animation: revive .9s ease-out both, hop .45s .9s ease-in-out 6 alternate; }
+.duck-yard.revive .dead .duck-eye { opacity: 1; }
+.duck-yard.revive .dead .duck-x { opacity: 0; }
+@keyframes revive { from { transform: rotate(180deg) translateY(-4px); } to { transform: none; } }
+@keyframes hop { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+/* เป็ดขอบจอ: อยู่หลังการ์ด เห็นในขอบจอกว้าง */
+#duck-edge { position: fixed; inset: auto 0 0 0; height: 0; z-index: 1; pointer-events: none; }
+#duck-edge .edge-left, #duck-edge .edge-right { position: absolute; bottom: 8px; display: flex; align-items: flex-end; gap: 4px; }
+#duck-edge .edge-left { left: 10px; }
+#duck-edge .edge-right { right: 10px; }
+
+/* ชั้นฝูงเป็ด: อยู่หลังการ์ดและไม่รับคลิก โจทย์/เวลา/คำใบ้/ช่องตอบจึงเห็นและกดได้ตลอด */
+#duck-flock { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+#duck-flock .flyer { position: absolute; left: 0; top: 0; transform: translate(var(--mx), var(--my)); animation: fly var(--dur) var(--delay) linear both; }
+#duck-flock .flyer .duck-wing { animation: flap .14s ease-in-out infinite alternate; }
+@keyframes fly { from { transform: translate(var(--x0), var(--y0)); } to { transform: translate(var(--x1), var(--y1)); } }
+@keyframes duckflap { from { transform: scaleY(1); } to { transform: scaleY(.3); } }
+#duck-flock .flyer .duck-wing { animation-name: duckflap; }
+#duck-flock .feather { position: absolute; left: 0; top: 0; width: 14px; height: 5px; border-radius: 4px; background: #fff7d6; border: 1px solid #2a1a14; transform: translate(var(--fx), calc(var(--fy) + 18vh)) rotate(var(--rot)); animation: drift 2.4s var(--delay) ease-in both; }
+@keyframes drift { from { transform: translate(var(--fx), var(--fy)) rotate(0); opacity: 1; } to { transform: translate(calc(var(--fx) + 6vw), calc(var(--fy) + 22vh)) rotate(var(--rot)); opacity: 0; } }
+#duck-flock .calm-swan-wrap { position: absolute; left: 0; top: 0; width: 110px; line-height: 0; transform: translate(45vw, 42vh); animation: calmfly 3s linear both; }
+#duck-flock .calm-swan { width: 100%; height: auto; transform: scaleX(-1); }
+@keyframes calmfly { from { transform: translate(105vw, 42vh); } to { transform: translate(-20vw, 40vh); } }
+#duck-flock .faller { position: absolute; left: var(--fx); bottom: 6px; animation: fallflat .55s var(--delay) cubic-bezier(.5, 0, .9, .4) both; }
+@keyframes fallflat { from { transform: translateY(-105vh); } to { transform: none; } }
+.pose-calm { left: 0; animation: calmglide 3s linear both; }
+.pose-calm .wing { animation: flap 1.6s ease-in-out infinite alternate; }
+@keyframes calmglide { from { transform: translateX(calc(min(100vw - 1.5rem, 46rem) * .7)); } to { transform: translateX(0); } }
+
+/* เป็ดโผล่ขอบจอที่ 7 วินาที (อยู่ในแถบเวลาที่ติดหัวจอ จึงไม่บังโจทย์หรือช่องตอบ) */
+.duck-slot:empty { display: none; }
+.duck-slot { display: flex; align-items: flex-end; gap: .5rem; overflow: hidden; margin-top: .3rem; }
+.duck-slot .heckler { flex: none; animation: peek .45s cubic-bezier(.2, 1.4, .5, 1) both, shake .12s .45s 4 alternate; }
+@keyframes peek { from { transform: translateX(70vw); } to { transform: none; } }
+@keyframes shake { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.duck-bubble { margin: 0; font-weight: 800; font-size: .95rem; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 1rem 1rem 1rem .2rem; padding: .2rem .7rem; animation: pop .3s .2s ease-out both; }
+.duck-slot .duck-bubble { animation: bubblein .3s .35s ease-out both; }
+@keyframes bubblein { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+
+/* แถบเป็ดหลังล็อกคำตอบ */
+.duck-strip { display: flex; align-items: flex-end; gap: .4rem; flex-wrap: wrap; margin-top: .6rem; padding: .4rem .6rem; border: 1px dashed var(--muted); border-radius: .5rem; background: rgba(255, 250, 240, .85); }
+.strip-text { font-weight: 700; font-size: .9rem; }
+.strip-wrong.play .collapse .duck-body { animation: collapse .8s ease-in both; }
+@keyframes collapse { 0%, 30% { transform: none; } 70% { transform: rotate(200deg) translateY(-4px); } 100% { transform: rotate(180deg) translateY(-4px); } }
+.strip-var.play .drop .duck-body { animation: dropin .5s calc(var(--i) * 0s) cubic-bezier(.5, 0, .9, .4) both; }
+@keyframes dropin { from { transform: translateY(-80px) rotate(180deg); } to { transform: rotate(180deg) translateY(-4px); } }
+.var-holder { display: inline-flex; align-items: flex-end; gap: .3rem; }
+.var-sign { font-weight: 800; font-size: .85rem; color: #fff; background: var(--ink); border: 2px solid var(--gold); border-radius: .3rem; padding: .1rem .5rem; }
+.strip-var.play .var-sign { animation: bubblein .3s .6s ease-out both; }
+.strip-survive .riser .duck-wing { animation: duckflap .15s ease-in-out 10 alternate; }
+.strip-survive.play .riser .duck-body { animation: revive .6s ease-out both; }
+.strip-survive.play .duck-bubble { animation: bubblein .3s .5s ease-out both; }
+.strip-survive.settled .riser .duck-wing { animation: none; }
+
+/* หน้าสรุป */
+.duck-cam { position: relative; overflow: hidden; margin: .6rem 0; border: 3px solid var(--ink); border-radius: .5rem; background: linear-gradient(#3b0a10, #170607); min-height: 120px; }
+.cam-row { display: flex; justify-content: space-around; align-items: flex-end; padding: 1.4rem .5rem .6rem; }
+.cam-pass .reviver .duck-body { animation: hop .4s calc(var(--i) * .08s) ease-in-out 8 alternate; }
+.cam-pass .reviver .duck-wing { animation: duckflap .18s ease-in-out 20 alternate; }
+.cam-pan { width: 230%; transform: translateX(-56%); animation: pan 3.2s ease-in-out both; padding: .6rem 0 2.4rem; }
+@keyframes pan { from { transform: translateX(0); } to { transform: translateX(-56%); } }
+.cam-tier { display: flex; justify-content: space-around; border-bottom: 3px solid #5c1a20; padding: .2rem 0; }
+.cam-sign { position: absolute; left: 0; right: 0; bottom: .5rem; width: fit-content; max-width: calc(100% - 1rem); margin: 0 auto; text-align: center; font-weight: 800; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: .3rem; padding: .15rem .7rem; animation: bubblein .4s 2.8s ease-out both; }
+.cam-pass .cam-sign { animation-delay: .6s; }
+
+.extend-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin-top: .35rem; }
+.extend-btn { min-height: 2.4rem; font-size: .92rem; }
+.ben-note { margin: 0; font-weight: 700; color: var(--red-deep); }
+
+/* ลดการเคลื่อนไหว: รูปเป็ดนิ่ง (ใช้สถานะสุดท้าย) กับมุกเดิม */
+html[data-motion="reduced"] .duck-fx *, html[data-motion="reduced"] .duck-strip *, html[data-motion="reduced"] .duck-cam *, html[data-motion="reduced"] .duck-slot *,
+html[data-motion="reduced"] .duck-yard * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .duck-fx *, .duck-strip *, .duck-cam *, .duck-slot *, .duck-yard * { animation: none !important; }
+}
+@media (max-width: 30rem) {
+  .yard-stands { width: 96px; }
+  .yard-stands > span:first-child, .yard-stands .stands { width: 96px; }
+  .mini-board { width: 44px; }
+  .duck-bubble { font-size: .85rem; }
+  #duck-edge { display: none; }
 }

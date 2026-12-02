@@ -172,6 +172,7 @@ export function createApp({ env = {}, bank, stateFile = null, now = () => Date.n
       if (req.method === 'POST') {
         if (action === 'begin') core.begin(bank, s, t, { assetOk: body.assetOk === true });
         else if (action === 'hint') core.openHint(bank, s, t);
+        else if (action === 'extend') core.extendTime(bank, s, t);
         else if (action === 'answer') core.submit(bank, s, typeof body.text === 'string' ? body.text.slice(0, 200) : '', t);
         else if (action === 'skip') core.skip(bank, s, t);
         else if (action === 'next') core.next(bank, s, t);
