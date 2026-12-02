@@ -1,11 +1,11 @@
-import { MODE_LABEL, MODES, cleanNickname } from './core.js?v=202612022214';
-import { h, extLink } from './dom.js?v=202612022214';
-import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js?v=202612022214';
-import { createMascot } from './mascot.js?v=202612022214';
-import { sfx } from './audio.js?v=202612022214';
-import { setupCheer } from './cheer.js?v=202612022214';
-import { createDucks } from './ducks.js?v=202612022214';
-import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js?v=202612022214';
+import { MODE_LABEL, MODES, cleanNickname, EXTEND_MAX } from './core.js?v=202612022215';
+import { h, extLink } from './dom.js?v=202612022215';
+import { renderScoreboard, renderPhoto, preloadPhoto } from './scoreboard.js?v=202612022215';
+import { createMascot } from './mascot.js?v=202612022215';
+import { sfx } from './audio.js?v=202612022215';
+import { setupCheer } from './cheer.js?v=202612022215';
+import { createDucks } from './ducks.js?v=202612022215';
+import { createStore, settingsOf, saveSettings, historyOf, clearHistory, LocalDriver, RemoteDriver, detectServer } from './drivers.js?v=202612022215';
 
 const app = document.getElementById('app');
 const livePolite = document.getElementById('live-polite');
@@ -110,7 +110,7 @@ function renderHome() {
         h('li', {}, 'แมตช์หลัก 30 ข้อ สุ่มจากคลังไม่ซ้ำ เรียง 4 ช่วง: แฟ้มอดีตนักเตะ 10 · คืนที่แอนฟิลด์จำได้ 7 · ห้องภาพปริศนา 7 · วัดใจสายฟ้าแลบ 6 · ข้อละ 60 วินาที'),
         h('li', {}, 'พิมพ์คำตอบเป็นไทยหรืออังกฤษ พิมพ์ไม่ครบหรือสะกดผิดเล็กน้อยก็นับ ถ้าชี้ไปที่คนเดียวกันชัดเจน ตอบได้ครั้งเดียวต่อข้อ ถูกได้ 1 คะแนน ผิด ข้าม หรือหมดเวลาได้ 0'),
         h('li', {}, 'ทุกข้อเปิดคำใบ้ได้ 3 ขั้นโดยไม่หักคะแนน แต่เวลาเดินต่อ'),
-        h('li', {}, h('strong', {}, 'เพิ่มเวลาได้ 5 ครั้งต่อแมตช์'), ' ข้อละไม่เกิน 1 ครั้ง ครั้งละ +30 วินาที — แต่ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ 😉'),
+        h('li', {}, h('strong', {}, `เพิ่มเวลาได้ ${EXTEND_MAX} ครั้งต่อแมตช์`), ' ข้อละไม่เกิน 1 ครั้ง ครั้งละ +30 วินาที — แต่ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ 😉'),
         h('li', {}, h('strong', {}, 'ต้องถูกอย่างน้อย 27 จาก 30 ข้อ (90%) จึงผ่าน'), ' — 26 ข้อถือว่ายังไม่ผ่าน'),
         h('li', {}, 'เวลาเริ่มเดินเมื่อโจทย์ขึ้นจอ และเดินต่อแม้สลับแท็บหรือรีเฟรช'))),
     h('section', { class: 'card', 'aria-labelledby': 'start-title' },
@@ -261,7 +261,7 @@ function renderPlay(prevInput) {
                   if (view.extendsLeft < before) say('เพิ่มเวลา 30 วินาทีแล้ว · ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ');
                   document.getElementById('answer')?.focus({ preventScroll: true });
                 }),
-              }, view.extendedNow ? 'ข้อนี้เพิ่มเวลาแล้ว' : view.extendsLeft > 0 ? `เพิ่มเวลา +30 วิ (เหลือ ${view.extendsLeft} ครั้ง)` : 'ใช้สิทธิ์เพิ่มเวลาครบ 5 ครั้งแล้ว'),
+              }, view.extendedNow ? 'ข้อนี้เพิ่มเวลาแล้ว' : view.extendsLeft > 0 ? `เพิ่มเวลา +30 วิ (เหลือ ${view.extendsLeft} ครั้ง)` : `ใช้สิทธิ์เพิ่มเวลาครบ ${EXTEND_MAX} ครั้งแล้ว`),
               view.extendedNow ? h('p', { class: 'ben-note' }, '⏱ +30 วินาทีแล้ว · ถ้าเพิ่มเวลา ต้องตามใจเบญเพิ่มอีกนะ อิอิ 💸') : null),
             h('div', { id: 'duck-slot', class: 'duck-slot' }))
         : h('p', { class: 'timer untimed' }, 'ซ้อมแบบไม่จับเวลา'),
@@ -392,7 +392,7 @@ function renderSummary(s, { fresh = false } = {}) {
       cam,
       h('p', { class: 'score' }, h('b', {}, `${s.correct}/${s.total}`), ` ข้อ · ${s.percent}%`),
       h('p', { class: 'small' }, `เกณฑ์ผ่าน ${s.passPercent}% คือต้องถูกอย่างน้อย ${s.needed} จาก ${s.total} ข้อ ตัดสินจากจำนวนข้อจริง ไม่ใช้เปอร์เซ็นต์ที่ปัดเศษ (ตัวเลข % ด้านบนตัดทศนิยมที่ 2 ไม่ปัดขึ้น)`),
-      h('p', {}, `${s.nickname ? `ผู้เล่น ${s.nickname} · ` : ''}${fmtDate(s.finishedAt)} · เวลารวม ${fmtDuration(s.timeMs)} · เปิดคำใบ้รวม ${s.hints} ขั้น · เพิ่มเวลา ${s.extendsUsed ?? 0}/5 ครั้ง${s.extendsUsed ? ' (อย่าลืมตามใจเบญ อิอิ)' : ''} · ${s.source === 'server' ? 'ผลจากเซิร์ฟเวอร์' : 'ผลในเครื่อง'}${s.type === 'practice' ? ` · ${TIMING_LABEL[s.timing]}` : ''}`),
+      h('p', {}, `${s.nickname ? `ผู้เล่น ${s.nickname} · ` : ''}${fmtDate(s.finishedAt)} · เวลารวม ${fmtDuration(s.timeMs)} · เปิดคำใบ้รวม ${s.hints} ขั้น · เพิ่มเวลา ${s.extendsUsed ?? 0}/${EXTEND_MAX} ครั้ง${s.extendsUsed ? ' (อย่าลืมตามใจเบญ อิอิ)' : ''} · ${s.source === 'server' ? 'ผลจากเซิร์ฟเวอร์' : 'ผลในเครื่อง'}${s.type === 'practice' ? ` · ${TIMING_LABEL[s.timing]}` : ''}`),
       h('table', { class: 'table' },
         h('caption', {}, 'คะแนนแยกโหมด'),
         h('thead', {}, h('tr', {}, ['โหมด', 'ถูก', 'คำใบ้', 'เวลา'].map((t) => h('th', { scope: 'col' }, t)))),
@@ -466,7 +466,7 @@ async function boot() {
   if (config) {
     driver = new RemoteDriver(store, config);
   } else {
-    const bank = await (await fetch('data/question-bank.th.json?v=202612022214')).json();
+    const bank = await (await fetch('data/question-bank.th.json?v=202612022215')).json();
     driver = new LocalDriver(bank, store);
   }
   const resumed = await driver.resume();

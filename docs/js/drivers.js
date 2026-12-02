@@ -1,7 +1,7 @@
 // ตัวขับเกมสองแบบที่มีหน้าตาเดียวกัน:
 //  LocalDriver  — เล่นในเครื่อง เก็บสถานะใน localStorage (ใช้บน GitHub Pages)
 //  RemoteDriver — เซิร์ฟเวอร์เป็นแหล่งข้อมูลของคำถาม เวลา ใบ้ และคะแนน (ใช้เมื่อเปิดรายงานอีเมล)
-import * as core from './core.js?v=202612022214';
+import * as core from './core.js?v=202612022215';
 
 const K = { session: 'lfcq.session', history: 'lfcq.history', recent: 'lfcq.recent', settings: 'lfcq.settings', remote: 'lfcq.remote' };
 

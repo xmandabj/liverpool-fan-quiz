@@ -10,7 +10,7 @@ export const MODE_LABEL = {
 export const MODES = ['player', 'match', 'image', 'blitz'];
 export const TIMINGS = ['standard', 'extended', 'untimed'];
 export const HISTORY_LIMIT = 20;
-export const EXTEND_MAX = 5;      // เพิ่มเวลาได้ 5 ครั้งต่อแมตช์
+export const EXTEND_MAX = 3;      // เพิ่มเวลาได้ 3 ครั้งต่อแมตช์
 export const EXTEND_MS = 30000;   // ครั้งละ 30 วินาที (ข้อละไม่เกิน 1 ครั้ง)
 
 const LATIN_FOLD = { ø: 'o', đ: 'd', ł: 'l', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', þ: 'th', ð: 'd' };
@@ -358,7 +358,7 @@ export function begin(bank, s, now, { assetOk = true } = {}) {
   return { ok: true };
 }
 
-/** เพิ่มเวลา 30 วินาทีให้ข้อที่กำลังเล่น: ใช้ได้ 5 ครั้งต่อแมตช์ ข้อละครั้ง ต้องกดก่อนเส้นตาย */
+/** เพิ่มเวลา 30 วินาทีให้ข้อที่กำลังเล่น: ใช้ได้ 3 ครั้งต่อแมตช์ ข้อละครั้ง ต้องกดก่อนเส้นตาย */
 export function extendTime(bank, s, now) {
   tick(bank, s, now);
   if (s.phase !== 'active' || s.deadline === null) return { ok: false, reason: 'phase' };

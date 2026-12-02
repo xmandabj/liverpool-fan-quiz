@@ -344,20 +344,20 @@ test('รูปถ่าย: รอรูปก่อนเริ่มเวล
   assert.equal(v.question.prompt, 'นักเตะในภาพคือใคร?');
 });
 
-test('เพิ่มเวลา: +30 วิ ข้อละครั้ง รวม 5 ครั้งต่อแมตช์ ไม่กระทบคะแนน', () => {
+test('เพิ่มเวลา: +30 วิ ข้อละครั้ง รวม 3 ครั้งต่อแมตช์ ไม่กระทบคะแนน', () => {
   const s = newSession();
   let t = T0;
   assert.equal(core.view(bank, s, t).canExtend, true);
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 4; i++) {
     const d = s.deadline;
     const r = core.extendTime(bank, s, t + 1000);
-    if (i < 5) {
+    if (i < 3) {
       assert.equal(r.ok, true);
       assert.equal(s.deadline, d + 30000);
       assert.deepEqual(core.extendTime(bank, s, t + 1100), { ok: false, reason: 'already' }); // ข้อละครั้ง
       const v = core.view(bank, s, t + 1200);
       assert.equal(v.question.limitMs, 90000);
-      assert.equal(v.extendsLeft, 4 - i);
+      assert.equal(v.extendsLeft, 2 - i);
       // ตอบหลังเส้นตายเดิมแต่ก่อนเส้นตายใหม่ยังนับ
       assert.equal(core.submit(bank, s, current(s).answer, t + 75000).ok, true);
       assert.equal(s.results.at(-1).outcome, 'correct');
@@ -372,8 +372,8 @@ test('เพิ่มเวลา: +30 วิ ข้อละครั้ง ร
     core.next(bank, s, t);
   }
   assert.equal(core.extendTime(bank, s, t + 60000).ok, false); // หลังเส้นตายเพิ่มไม่ได้
-  assert.equal(s.extendsUsed, 5);
+  assert.equal(s.extendsUsed, 3);
   const sum = playOut(s, 0);
-  assert.equal(sum.extendsUsed, 5);
-  assert.equal(sum.correct, 6);
+  assert.equal(sum.extendsUsed, 3);
+  assert.equal(sum.correct, 4);
 });
